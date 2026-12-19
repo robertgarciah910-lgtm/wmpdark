@@ -71,11 +71,41 @@ build.cmd             compilación release en un paso
 `_wmp.mediaCollection` no se usa a propósito: el catálogo de WMP se bloquea en el primer acceso en versiones actuales y congelaba la app durante la investigación. La app mantiene su propio índice:
 
 1. Recorre **solo las carpetas que indiques** en **Administrar carpetas** — no se agrega nada automáticamente, y cada raíz se indexa recursivamente.
-2. En la primera indexación lee la biblioteca de WMP en segundo plano solo para semillas (conteo/reproducción/última vez/rating).
-3. Escribe el índice en `%LOCALAPPDATA%\WmpDark\library.json`. Un inicio en caliente carga el caché primero.
-4. Muestra Canciones con columnas ordenables y filtro de búsqueda; el panel izquierdo navega Artistas/Álbumes/Géneros/Agregados recientemente/Más reproducidos.
-5. Las etiquetas se leen con TagLib#; el conteo/reproducción/última vez viven en `trackstats.json`.
+2. Lee título / artista / álbum / género / año / duración con el **propio lector de etiquetas de WMP** (`newMedia().getItemInfo(...)`), para que los valores coincidan con lo que WMP muestra, y completa cualquier campo que WMP deje vacío con **TagLib#**. Esto importa en WAV: WMP reporta título y duración pero no lee artista ni álbum de su bloque ID3, así que sin la segunda lectura un rip bien etiquetado se indexaría con una suposición por nombre de carpeta en vez de sus propias etiquetas.
+3. Guarda caché en `%LOCALAPPDATA%\WmpDark\library.json` con tamaño y marca de tiempo. Los inicios siguientes solo releen archivos nuevos o cambiados.
 
+Los escaneos se hacen por presupuesto de tiempo (60 ms por tick de UI) para que la ventana siga respondiendo. Medido en una biblioteca de 3181 archivos: **41 s relectura completa, 2 s en caliente**.
+
+La tabla de álbum termina con tres columnas técnicas — **Frecuencia de muestreo**, **Bits** y **Canales** — leídas una vez por archivo al escanear, por el mismo lector que usa la barra de estado. Se colapsan cuando ningún archivo de la vista trae ese dato (un MP3 no trae bit depth, así que **Bits** desaparece ahí). Al agregar estos campos al catálogo, el primer inicio tras el cambio relee los archivos una vez.
+
+El audio ripeado por WMP a veces no trae etiqueta de álbum o artista; el diseño de carpetas (`Artista\Álbum\01 Título.wav`) llena los huecos, y una etiqueta siempre gana. El parser de carpetas espera el orden `Artista - Álbum`, así que una carpeta llamada `Álbum - Artista (Año)` con archivos sin etiquetar se lee al revés: etiqueta esos archivos (o nombra la carpeta `Artista - Álbum`) en vez de depender de la suposición. **Reconstruir biblioteca** descarta el índice y portadas y relee todo.
+
+### Cómo se agrupan los álbumes
+
+Un álbum es **una carpeta de rip**, nunca el artista de la pista. Agrupar por intérprete era lo que hacía que una compilación mostrara una tarjeta por artista; agrupar por la etiqueta de artista del álbum hacía que un solo rip mostrara dos tarjetas, porque esa etiqueta no es confiable entre archivos de una misma carpeta (algunas pistas la traen, otras no, algunas la traen con número de pista pegado — `05. Paulino Bernal` — o en codificación rota):
+
+- **Título**: recortado, espacios colapsados, acentos y mayúsculas normalizados, apóstrofes rectas/curvas unificadas y guiones unificados. `Música Cristiana 3` y `musica cristiana 3` son el mismo álbum. El título mostrado es el que trae la mayoría de los archivos de la carpeta.
+- **Grupo**: la carpeta del archivo — o la carpeta padre cuando la carpeta es `Disc 1` / `CD 2` / `Disco 3`. Los archivos sueltos en un contenedor como `CD Rips` no tienen carpeta de lanzamiento, así que caen al artista del álbum (`WM/AlbumArtist`, Vorbis `ALBUMARTIST`, MP4 `aART`). El artista de la pista nunca forma parte de la clave, así que **Pistas** y **Artistas** no cambian.
+- **Intérprete bajo el álbum**: el artista del álbum que nombra la mayoría de los archivos (se quita un número de pista inicial); si no, `Various artists` cuando la bandera de compilación está activa (ID3v2 `TCMP`, Vorbis `COMPILATION`, MP4 `cpil`, ASF `WM/IsCompilation`) o las pistas nombran más de un intérprete; si no, ese único intérprete.
+- **Dos carpetas son dos álbumes**, aunque tengan el mismo título y artista de álbum: un `Con Manos Vacías` junto a `Con Manos Vacías (1)` son dos rips, y la revisión de álbum los enlaza como versiones cuando comparten la mayoría de sus canciones.
+- **Multi-disco**: el número de disco no forma parte de la clave, y una pista dentro de una carpeta `Disc N` toma el nombre de la carpeta de lanzamiento como título de álbum, así que un set cuyos discos están etiquetados distinto igual queda en un solo álbum. Títulos que difieren solo por un sufijo `, Disc N` dentro de una misma carpeta también se reportan por `--albumreport`, para poder limpiar etiquetas aunque las tarjetas ya estén unidas.
+
+**Agregar carpeta** indexa una raíz más. **Administrar carpetas** lista cada raíz con su conteo de pistas y un botón **Quitar**; quitar una raíz elimina sus pistas de la biblioteca (los archivos quedan en disco, y un archivo cubierto por otra raíz sigue indexado). La biblioteca inicia vacía en una instalación nueva, así que lo primero es agregar las carpetas que realmente quieres — nada bajo `Music` se toma por sí solo.
+
+La ruta del encabezado (`Library › Albums › Search “rock” › <álbum>`) es clickeable: **Library** vuelve a Canciones, el nombre de sección lista el nivel superior de esa sección, y la flecha / `Alt+Left` / `Esc` retroceden un nivel (álbum, luego búsqueda, luego toda la biblioteca). Una búsqueda cuenta como nivel, así que Atrás la limpia; la `✕` en el cuadro de búsqueda hace lo mismo. Hacer clic en la entrada ya resaltada del panel lateral también reinicia su drill-down o búsqueda.
+
+## Etiquetas, portadas y fuentes de metadatos
+
+**Herramientas → Etiquetas y metadatos** (o `Ctrl+T`) lee y escribe etiquetas con **TagLib#** (ID3, Vorbis comments, MP4 atoms y chunks WAV). Campos: título, artista, artista del álbum, álbum, género, año, pista, disco. La portada se incrusta y, si está habilitado, también se escribe como `Folder.jpg` junto a la pista.
+
+| Fuente | Clave necesaria | Notas |
+| --- | --- | --- |
+| **MusicBrainz** | No | Búsqueda de grabación + Cover Art Archive. Limitado a 1 solicitud/segundo. |
+| **Discogs** | Sí — token personal gratuito | Búsqueda de releases; se inspeccionan los mejores releases para coincidir pista/número/duración. Agrega el token en Herramientas → Configuración. |
+| **iTunes Search** | No | Catálogo comercial fuerte, arte 600x600. |
+| **Deezer** | No | API pública, portadas de alta resolución. |
+| **AcoustID** | Sí — clave de aplicación + `fpcalc.exe` | Huella de audio. Pon `fpcalc.exe` junto a la app o en `PATH`; configura la clave en Ajustes. |
+| **GNUDB / freedb** | No | Búsqueda por ID de disco (panel propio). freedb cerró en 2020; GNUDB usa el mismo protocolo. Se busca por ID freedb de 8 caracteres, no por artista/título. |
 ## Reproducción y cola
 
 - **Siguiente / Agregar a la cola.** Menú contextual en Canciones, panel de Álbum o lista de reproducción.
@@ -201,3 +231,4 @@ lang ar:  157 keys, 0 missing
 - Las portadas salen de la imagen embebida en las etiquetas del archivo y de archivos de portada en la carpeta (Folder.jpg, Cover.jpg, ront.jpg, o la imagen más grande junto a las pistas). Si existen ambas, gana la escrita más recientemente (útil tras cambiar portada en un tagger como foobar2000; aparece después de **Reconstruir biblioteca**). No se usan miniaturas del catálogo de WMP.
 - Compartir medios necesita aprobación de administrador (UAC) para iniciar el servicio.
 - La superficie de video es una ventana nativa, por lo que WPF no puede dibujar encima.
+
