@@ -4,6 +4,10 @@
 
 La interfaz es personalizable (skins/temas): la paleta predeterminada **Midnight** puede cambiarse por la apariencia de iTunes, en vivo.
 
+> **Pensado para el coleccionista cristiano y la coleccionista cristiana:** WmpDark se desarrolla con la música y las colecciones cristianas en mente (alabanzas, congregacional, predicaciones, compilaciones, rips de CD), con cuidado en cómo se agrupan los álbumes, las etiquetas y las portadas para que la biblioteca refleje tu colección real.
+
+**Desarrollo:** este proyecto se está desarrollando con **OpenCode**, **Buffy**, y de vez en cuando con la ayuda de **Claude**.
+
 Dos motores, una sola ventana:
 
 | Motor | Se usa para | Lo que habilita |
@@ -231,4 +235,5 @@ lang ar:  157 keys, 0 missing
 - Las portadas salen de la imagen embebida en las etiquetas del archivo y de archivos de portada en la carpeta (Folder.jpg, Cover.jpg, ront.jpg, o la imagen más grande junto a las pistas). Si existen ambas, gana la escrita más recientemente (útil tras cambiar portada en un tagger como foobar2000; aparece después de **Reconstruir biblioteca**). No se usan miniaturas del catálogo de WMP.
 - Compartir medios necesita aprobación de administrador (UAC) para iniciar el servicio.
 - La superficie de video es una ventana nativa, por lo que WPF no puede dibujar encima.
+
 
