@@ -1,0 +1,65 @@
+# Normaliza finales de línea automáticamente para todo lo que Git detecte como texto
+* text=auto
+
+# Código fuente y proyecto (.NET / WPF)
+*.cs        text diff=csharp
+*.csproj    text
+*.props     text
+*.targets   text
+*.xaml      text
+*.resx      text
+*.config    text
+*.json      text
+*.xml       text
+*.editorconfig text
+
+# Solución y scripts de Windows: deben quedar en CRLF
+*.sln       text eol=crlf
+*.cmd       text eol=crlf
+*.bat       text eol=crlf
+*.ps1       text eol=crlf
+
+# Instalador
+*.iss       text
+
+# Archivos que deben quedar en LF (GitHub Actions, scripts de shell)
+*.yml       text eol=lf
+*.yaml      text eol=lf
+*.sh        text eol=lf
+
+# Documentación y metadatos
+*.md        text
+*.txt       text
+LICENSE     text
+.gitignore  text
+.gitattributes text
+
+# Binarios: imágenes e iconos
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.gif       binary
+*.ico       binary
+*.bmp       binary
+
+# Binarios: ejecutables y librerías
+*.exe       binary
+*.dll       binary
+*.pdb       binary
+
+# Binarios: audio, modelos de IA y paquetes
+*.mp3       binary
+*.wav       binary
+*.flac      binary
+*.m4a       binary
+*.ogg       binary
+*.opus      binary
+*.wma       binary
+*.gguf      binary
+*.onnx      binary
+*.zip       binary
+*.7z        binary
+*.nupkg     binary
+
+# Que GitHub no cuente la documentación en las estadísticas de lenguajes
+docs/** linguist-documentation
