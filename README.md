@@ -22,6 +22,25 @@ src/WmpDark/          app WPF (.NET 10, x64)
 build.cmd             compilación release en un paso
 ```
 
+## Capturas
+
+Capturas reales de **WmpDark beta.13** (interfaz en español, tema Midnight) usando la biblioteca del autor: 295 álbumes, 3473 pistas, 150 GB. Están en `docs/capturas/beta13/`.
+
+| Vista | Captura |
+| --- | --- |
+| Biblioteca → Pistas, con la cola de reproducción | ![Biblioteca, vista Pistas](docs/capturas/beta13/01-biblioteca-pistas.png) |
+| Biblioteca → Álbumes en mosaicos (portadas reales) | ![Álbumes en mosaicos](docs/capturas/beta13/02-albumes-mosaicos.png) |
+| Biblioteca → Álbumes en detalles | ![Álbumes en detalles](docs/capturas/beta13/03-albumes-detalles.png) |
+| Álbum abierto: portada, ficha y pistas | ![Álbum abierto](docs/capturas/beta13/04-album-abierto.png) |
+| Reproduciendo una pista (Ahora reproduciendo y fila resaltada) | ![Reproduciendo](docs/capturas/beta13/05-reproduciendo.png) |
+| Herramientas → Ecualizador de 10 bandas (preajuste Jazz) | ![Ecualizador](docs/capturas/beta13/06-ecualizador.png) |
+| Herramientas → Etiquetas, portadas y fuentes de metadatos | ![Etiquetas y metadatos](docs/capturas/beta13/07-etiquetas-metadatos.png) |
+| Herramientas → Album check (revisión de álbumes) | ![Album check](docs/capturas/beta13/08-album-check.png) |
+| Herramientas → Configuración (paleta e idioma) | ![Configuración](docs/capturas/beta13/09-configuracion.png) |
+| Efecto FM KPAS activado (botón FM de la barra superior) | ![FM KPAS](docs/capturas/beta13/10-fm-kpas.png) |
+
+Las capturas anteriores (UI 2.0, noviembre de 2026) se conservan en `docs/capturas/`.
+
 ## Qué se agregó de cada producto
 
 ### Windows Media Player Legacy
@@ -122,7 +141,7 @@ La ruta del encabezado (`Library › Albums › Search “rock” › <álbum>`)
 
 WmpDark incluye un efecto **FM** (port en C# del “FM Radio Simulator” de EffeTune), desactivado por defecto. Es un efecto de escucha pensado para evocar la **nostalgia de la radio FM** de los **70s hasta principios de los 2000s**: ese color y textura de “sonó en la radio” (con su carácter de transmisión), sin pretender ser una simulación técnica exacta de una emisora.
 
-- Se activa/desactiva desde el menú contextual (toggle FM KPAS) y el ajuste se guarda.
+- Se activa/desactiva con el botón **FM** de la barra superior (junto a Herramientas); el ajuste se guarda y el botón se marca en color de acento.
 - Parámetros fijos: pre-énfasis 75 µs, nivel 30 dBµV, estéreo, mezcla 100%.
 - Solo aplica cuando la salida/cadena de audio lo soporta (tasas/canales compatibles); si no, no altera la reproducción.
 - Es opcional y estético: no es procesamiento de masterización ni reemplaza la señal original.
