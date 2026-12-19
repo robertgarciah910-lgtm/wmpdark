@@ -1,0 +1,8 @@
+{
+  "url": "https://api.discogs.com/releases/10065349",
+  "status": 200,
+  "reason": "OK",
+  "bytes": 6879,
+  "sha256": "4a9a329cc5fc7d31e72fda9d7c37e0821f2640f45666b77ae68523df15ef9350",
+  "stamp": "2026-12-12T13:59:52"
+}

@@ -1,0 +1,11 @@
+
+
+
+{
+ "resultCount":1,
+ "results": [
+{"wrapperType":"track", "kind":"song", "artistId":1585434141, "collectionId":1800036967, "trackId":1800036972, "artistName":"Conjunto Bernal", "collectionName":"El Fin del Mundo", "trackName":"El Cordero Inmolado", "collectionCensoredName":"El Fin del Mundo", "trackCensoredName":"El Cordero Inmolado", "artistViewUrl":"https://music.apple.com/us/artist/conjunto-bernal/1585434141?uo=4", "collectionViewUrl":"https://music.apple.com/us/album/el-cordero-inmolado/1800036967?i=1800036972&uo=4", "trackViewUrl":"https://music.apple.com/us/album/el-cordero-inmolado/1800036967?i=1800036972&uo=4", 
+"previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e5/ab/bd/e5abbd3f-32a4-c9f7-9725-2c97f654da7f/mzaf_7129244136059605557.plus.aac.p.m4a", "artworkUrl30":"https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1d/cd/9c/1dcd9c79-a44f-306a-3541-48fa0fad2f13/0.jpg/30x30bb.jpg", "artworkUrl60":"https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1d/cd/9c/1dcd9c79-a44f-306a-3541-48fa0fad2f13/0.jpg/60x60bb.jpg", "artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1d/cd/9c/1dcd9c79-a44f-306a-3541-48fa0fad2f13/0.jpg/100x100bb.jpg", "collectionPrice":10.99, "trackPrice":1.29, "releaseDate":"2025-03-17T12:00:00Z", "collectionExplicitness":"notExplicit", "trackExplicitness":"notExplicit", "discCount":1, "discNumber":1, "trackCount":15, "trackNumber":4, "trackTimeMillis":227120, "country":"USA", "currency":"USD", "primaryGenreName":"Música Mexicana", "isStreamable":true}]
+}
+
+

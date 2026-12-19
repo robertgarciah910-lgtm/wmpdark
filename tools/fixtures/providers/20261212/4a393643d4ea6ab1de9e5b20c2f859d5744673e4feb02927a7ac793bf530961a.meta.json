@@ -1,0 +1,8 @@
+{
+  "url": "https://musicbrainz.org/ws/2/recording?query=recording%3A%22Con%20Cristo%20En%20La%20Familia%22%20AND%20artist%3A%22Conjunto%20Bernal%22\u0026fmt=json\u0026limit=12",
+  "status": 200,
+  "reason": "OK",
+  "bytes": 75,
+  "sha256": "be9105a29648096432d5fa40eefb7a1534187dea9f173957f578631780ba6b1e",
+  "stamp": "2026-12-12T13:59:27"
+}

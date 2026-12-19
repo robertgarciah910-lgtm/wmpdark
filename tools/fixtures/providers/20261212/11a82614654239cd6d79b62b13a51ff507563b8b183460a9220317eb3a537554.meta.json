@@ -1,0 +1,8 @@
+{
+  "url": "https://api.deezer.com/album/722212151",
+  "status": 200,
+  "reason": "OK",
+  "bytes": 25520,
+  "sha256": "8ac8c90ab6a37e7024e4ac23caf877aff0eb97b62a03d42be4b2106b3a27d876",
+  "stamp": "2026-12-12T13:59:46"
+}

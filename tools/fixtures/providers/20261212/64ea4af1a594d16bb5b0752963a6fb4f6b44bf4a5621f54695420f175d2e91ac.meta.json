@@ -1,0 +1,8 @@
+{
+  "url": "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Jorge%20Lozano%20El%20Dios%20De%20Israel%20Es%20Poderoso%20Celebrad",
+  "status": 200,
+  "reason": "OK",
+  "bytes": 1242,
+  "sha256": "7e2c06da4df1850922f2d89e2d163f0e530ac9d6025e9dff780e4d07a3d8dbd0",
+  "stamp": "2026-12-12T13:58:49"
+}

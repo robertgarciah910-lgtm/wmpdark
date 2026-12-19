@@ -1,0 +1,47 @@
+# facet.csv — regla sello -> facet del coleccionista
+# Orden = prioridad. Gana la primera fila que coincide.
+# `patron` es regex sobre el nombre normalizado (minúsculas, sin acentos, sin puntuación).
+# Editar sólo esta tabla; el evaluador no tiene reglas propias.
+patron;facet;grupo;notas
+hosanna;Alabanza y Adoración;Integrity/Hosanna;Cubre Hosanna! Music e Integrity's Hosanna! Music
+integrity;Alabanza y Adoración;Integrity/Hosanna;Cubre Integrity Music e Integrity Asia
+make way;Alabanza y Adoración;Integrity/Hosanna;Graham Kendrick
+heartcry;Alabanza y Adoración;Integrity/Hosanna;
+vineyard;Alabanza y Adoración;Integrity/Hosanna;
+maranatha;Alabanza y Adoración;Integrity/Hosanna;Va antes de word: Word Maranatha es adoración
+canzion;Alabanza y Adoración (Latino);Latino;Incluye CanZion Producciones
+vastago;Alabanza y Adoración (Latino);Latino;
+leche y miel;Alabanza y Adoración (Latino);Latino;
+aliento;Alabanza y Adoración (Latino);Latino;Aliento Producciones
+promarsa;Alabanza y Adoración (Latino);Latino;
+balsamo;Alabanza y Adoración (Latino);Latino;
+piedra angular;Alabanza y Adoración (Latino);Latino;
+vida music;Alabanza y Adoración (Latino);Latino;Distinto de Editorial Vida y Grabaciones Vida
+pneuma;Alabanza y Adoración (Latino);Latino;
+adonai;Alabanza y Adoración (Latino);Latino;
+torre fuerte;Alabanza y Adoración (Latino);Latino;
+adoracion y alabanza;Alabanza y Adoración (Latino);Latino;
+aleluya;Alabanza y Adoración (Latino);Latino;Antes Adoración y Alabanza Producciones
+iesa;Alabanza y Adoración (Latino);Latino;Iglesia Ministerios Elim Santa Ana
+elim music;Alabanza y Adoración (Latino);Latino;
+llamada final;Alabanza y Adoración (Latino);Latino;Incluye Alabanzas Llamada Final, Inc.
+ministerio herramientas;Alabanza y Adoración (Latino);Latino;
+palabra en accion;Alabanza y Adoración (Latino);Latino;
+berrios;Música Cristiana;Música Cristiana;Berríos Records / Corp / Music Group
+bernal;Música Cristiana;Música Cristiana;Bernal Christian Recordings / Bernal Record Co.
+producciones uno;Música Cristiana;Música Cristiana;Sello de Luis Enrique Espinosa
+king music;Música Cristiana;Música Cristiana;Regional cristiano: Letty Briviescas, Jerry Cruz, Kiko Alvarez
+king david;Música Cristiana;Música Cristiana;
+rocio producciones;Música Cristiana;Música Cristiana;
+sparrow;CCM;CCM;
+myrrh;CCM;CCM;
+dayspring;CCM;CCM;
+star song;CCM;CCM;
+reunion;CCM;CCM;
+\bword\b;CCM;CCM;Va después de maranatha
+musivisa;Latino;Latino;
+golondrina;Latino;Latino;
+fama;Latino;Latino;
+emi pops;Latino;Latino;
+discos diana;Latino;Latino;
+\bdlv\b;Latino;Latino;

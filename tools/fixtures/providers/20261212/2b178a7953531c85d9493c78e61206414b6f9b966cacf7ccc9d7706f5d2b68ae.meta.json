@@ -1,0 +1,8 @@
+{
+  "url": "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Jorge%20Lozano%20Celebrad",
+  "status": 200,
+  "reason": "OK",
+  "bytes": 2243,
+  "sha256": "e72d44dbfa0d62b0a997e74d77f0edec320f8fa011d6d3c7687858e7987f3fac",
+  "stamp": "2026-12-12T13:58:43"
+}

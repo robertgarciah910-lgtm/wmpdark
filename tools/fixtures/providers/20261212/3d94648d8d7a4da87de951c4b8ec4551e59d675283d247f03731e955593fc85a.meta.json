@@ -1,0 +1,8 @@
+{
+  "url": "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Conjunto%20Bernal%20Con%20Cristo%20En%20La%20Familia",
+  "status": 200,
+  "reason": "OK",
+  "bytes": 1174,
+  "sha256": "0f15bdd8c0802a5dad0943b53befb2d205417f80588d6b08ff639aaeeb05bf9e",
+  "stamp": "2026-12-12T13:59:26"
+}

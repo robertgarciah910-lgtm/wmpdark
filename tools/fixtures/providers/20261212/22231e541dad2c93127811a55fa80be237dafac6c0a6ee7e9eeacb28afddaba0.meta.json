@@ -1,0 +1,8 @@
+{
+  "url": "https://musicbrainz.org/ws/2/recording?query=recording%3A%22Celebrad%2FAvivamiento%20en%20mi%20Pa%C3%ADs%22%20AND%20artist%3A%22Jorge%20Lozano%22\u0026fmt=json\u0026limit=12",
+  "status": 200,
+  "reason": "OK",
+  "bytes": 75,
+  "sha256": "35b7f218e90a2caa402e07df8fb4a382cd9562b90025fc55fcf5a36bf577ed37",
+  "stamp": "2026-12-12T13:59:32"
+}

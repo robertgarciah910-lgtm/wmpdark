@@ -1,0 +1,17 @@
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
+installer/out/
+reports/
+*.gguf
+*.onnx
+*.pfx
+*.p12
+*.snk
+**/discogs.token
+**/ai_endpoint.key
+library.json
+settings.json

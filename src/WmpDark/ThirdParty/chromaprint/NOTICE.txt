@@ -1,0 +1,23 @@
+WmpDark - bundled audio fingerprint helper
+==========================================
+
+File:      tools/bin/fpcalc.exe
+Version:   Chromaprint 1.6.2
+Source:    https://github.com/acoustid/chromaprint/releases/tag/v1.6.2
+Asset:     chromaprint-fpcalc-1.6.2-windows-x86_64.zip
+SHA-256:   b74369726676670af3ab0eadff45f960cf969fdf4a87a971ba37eaf8d530e874   (del ZIP oficial)
+
+License:   LGPL-2.1. El codigo propio de Chromaprint es MIT; las partes de
+           FFmpeg incluidas son LGPL-2.1. El binario se redistribuye SIN
+           MODIFICAR. Resumen en LICENSE-chromaprint.md; texto completo de la
+           LGPL-2.1 en LICENSE-LGPL-2.1.txt.
+           Los builds oficiales de AcoustID son LGPL (sin --enable-gpl ni
+           --enable-nonfree), asi que no arrastran GPL.
+
+Uso:       WmpDark ejecuta fpcalc como proceso aparte (subprocess) para generar
+           una huella Chromaprint. No se enlaza dentro del codigo Python, de
+           modo que la obligacion LGPL de permitir sustituir la libreria se
+           cumple reemplazando tools/bin/fpcalc.exe por otro build compatible.
+
+Verificar o refrescar:
+    python tools/fetch_fpcalc.py --force

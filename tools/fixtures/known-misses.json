@@ -1,0 +1,20 @@
+{
+  "cassette": "20261212",
+  "cassette_sha": "a3c7cddea8e2dbd71de4f8960446f3cee111e43804201b8091e75b8de2b843ca",
+  "reference": {
+    "edition": 12,
+    "recording_only": 4,
+    "nothing": 0
+  },
+  "misses": [
+    {
+      "id": "0087",
+      "expected": "edition",
+      "observed": "recording_only",
+      "cause": "cobertura: MusicBrainz no dio candidato en la grabacion (8 de sus 16 respuestas fueron 503); iTunes devuelve 'Sesion Acustica' con match de nombre 0 y el ranking, sin cambios, la pone delante de la edicion",
+      "evidence": "reports/beta/drift-20261212.md",
+      "cassette_sha": "a3c7cddea8e2dbd71de4f8960446f3cee111e43804201b8091e75b8de2b843ca",
+      "review_by": "2027-01-12"
+    }
+  ]
+}

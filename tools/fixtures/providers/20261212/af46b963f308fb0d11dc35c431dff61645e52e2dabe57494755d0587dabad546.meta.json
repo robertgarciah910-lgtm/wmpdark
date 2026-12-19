@@ -1,0 +1,8 @@
+{
+  "url": "https://musicbrainz.org/ws/2/recording?query=recording%3A%22Que%20Resuenen%20En%20Si%C3%B3n%20Trompetas%22%20AND%20artist%3A%22Jorge%20Lozano%22\u0026fmt=json\u0026limit=12",
+  "status": 200,
+  "reason": "OK",
+  "bytes": 75,
+  "sha256": "b88eb24070695064fc8099fd222503ac13a1caa2733162381d18bf2701021450",
+  "stamp": "2026-12-12T13:59:12"
+}

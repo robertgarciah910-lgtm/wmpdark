@@ -1,0 +1,8 @@
+{
+  "url": "https://api.deezer.com/search?limit=15\u0026q=Conjunto%20Bernal%20El%20Fin%20del%20Mundo",
+  "status": 200,
+  "reason": "OK",
+  "bytes": 32104,
+  "sha256": "da6c8c638732390b9f530b20dca627b85d4aab32ea9fe4e8805843f0df20a905",
+  "stamp": "2026-12-12T13:59:24"
+}

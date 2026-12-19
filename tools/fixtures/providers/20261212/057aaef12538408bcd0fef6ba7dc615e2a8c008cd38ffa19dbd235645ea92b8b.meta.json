@@ -1,0 +1,8 @@
+{
+  "url": "https://api.deezer.com/search?limit=15\u0026q=Conjunto%20Bernal%20Cantico%20Nuevo",
+  "status": 200,
+  "reason": "OK",
+  "bytes": 4269,
+  "sha256": "5ac4529bf6017545a8d63d083db1b9a9a2d5f71e0fe28879ddca00d92c2f7056",
+  "stamp": "2026-12-12T13:59:34"
+}

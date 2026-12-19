@@ -1,0 +1,8 @@
+{
+  "url": "https://api.deezer.com/search?limit=15\u0026q=Jorge%20Lozano%20Celebrad",
+  "status": 200,
+  "reason": "OK",
+  "bytes": 25618,
+  "sha256": "7ff8fbbcc2308f36aacd48fa87e97c6274085e005304ff004f3adf9357136714",
+  "stamp": "2026-12-12T13:58:43"
+}

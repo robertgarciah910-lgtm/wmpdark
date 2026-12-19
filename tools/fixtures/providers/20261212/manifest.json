@@ -1,0 +1,1222 @@
+﻿{
+    "created":  "2026-12-12T11:12:50",
+    "folder":  "C:\\Users\\adminstrators1\\.config\\freebuff-desktop\\local-projects\\ea8c36bc-3c1c-4546-8cda-2ca661042f72\\tools\\fixtures\\providers\\20261212",
+    "requests":  147,
+    "providers":  [
+                      {
+                          "host":  "api.deezer.com",
+                          "requests":  40,
+                          "ok":  40,
+                          "status":  {
+                                         "200":  40
+                                     },
+                          "exercised":  true
+                      },
+                      {
+                          "host":  "api.discogs.com",
+                          "requests":  48,
+                          "ok":  48,
+                          "status":  {
+                                         "200":  48
+                                     },
+                          "exercised":  true
+                      },
+                      {
+                          "host":  "itunes.apple.com",
+                          "requests":  43,
+                          "ok":  43,
+                          "status":  {
+                                         "200":  43
+                                     },
+                          "exercised":  true
+                      },
+                      {
+                          "host":  "musicbrainz.org",
+                          "requests":  16,
+                          "ok":  8,
+                          "status":  {
+                                         "200":  8,
+                                         "503":  8
+                                     },
+                          "exercised":  true
+                      }
+                  ],
+    "entries":  [
+                    {
+                        "key":  "01823be6552828d1588b2fcfef26de6588152af41fa1e279978988226df52f12",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Conjunto%20Bernal%20Con%20Cristo%20En%20La%20Familia",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  2159,
+                        "sha256":  "289043eea59940327e9b62853d3f976942caa9851a5123ec55d2ee5d890dfe6e"
+                    },
+                    {
+                        "key":  "01bc67e6486c850bda54188cb296ef38b92ce270b7abb8b8719448b3df4e5648",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Jorge%20Lozano%20%26%20Samuel%20Moena%20Que%20Resuenen%20En%20Si%C3%B3n%20Trompetas%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  21,
+                        "sha256":  "93fd5b4feec7a9fd7bd879aabf27c59c8638cfeb001d4a78c2fc033d5b813868"
+                    },
+                    {
+                        "key":  "0318edad1c3682ea09944a2edec3bfde8f9b12ea182e8d26dfbde24c0e114806",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Marcos%20Witt%2001.%20Marcos%20Witt%20-%20Preludio%20Conmemorativo%20%28Instrumental%29",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  4825,
+                        "sha256":  "7bb83e78cf372db291b69998dd33d71243873d6c7dbda2cce31cff0b4380ef37"
+                    },
+                    {
+                        "key":  "03405c8cc18924ba138fa0ed11c095f500ca8923520fc7426cb1a59027bbd07c",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Jorge%20Lozano%20%26%20Samuel%20Moena%20Que%20Resuenen%20En%20Si%C3%B3n%20Trompetas",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  21,
+                        "sha256":  "93fd5b4feec7a9fd7bd879aabf27c59c8638cfeb001d4a78c2fc033d5b813868"
+                    },
+                    {
+                        "key":  "048bd3356fa6c0657122cb45bcddfab9d5e150bf63d0fa9e115d4c6866802789",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Marcos%20Witt%2001.%20Marcos%20Witt%20-%20Preludio%20Conmemorativo%20%28Instrumental%29%2025%20Conmemorativo%20%28Versi%C3%B3n%20extendida%29",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  21,
+                        "sha256":  "93fd5b4feec7a9fd7bd879aabf27c59c8638cfeb001d4a78c2fc033d5b813868"
+                    },
+                    {
+                        "key":  "057aaef12538408bcd0fef6ba7dc615e2a8c008cd38ffa19dbd235645ea92b8b",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Conjunto%20Bernal%20Cantico%20Nuevo",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  4269,
+                        "sha256":  "5ac4529bf6017545a8d63d083db1b9a9a2d5f71e0fe28879ddca00d92c2f7056"
+                    },
+                    {
+                        "key":  "0649ae252eb4dddce6aed06c029f0c175b7f378bd9574ce2327295b2a5910253",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Jorge%20Lozano%20Que%20Resuenen%20En%20Si%C3%B3n%20Trompetas%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  21,
+                        "sha256":  "93fd5b4feec7a9fd7bd879aabf27c59c8638cfeb001d4a78c2fc033d5b813868"
+                    },
+                    {
+                        "key":  "08ece1b27bafcc70e857ef485ac6af8eaaff6e0c79f29fecd12289ac01412069",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Marcos%20Witt%2002.%20Marcos%20Witt%20-%20Canci%C3%B3n%20a%20Dios",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  22676,
+                        "sha256":  "06ab96b689b619f11144a8a2c54a5638f9c73204269e1f1dc28af62b024cff56"
+                    },
+                    {
+                        "key":  "097f8873f0d9d129270e95a5bf220e2ec44b65d56a1a077c4a9c06fb79f64bdf",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Jorge%20Lozano%20%26%20Samuel%20Moena%20Avivamiento%20En%20Mi%20Pa%C3%ADs%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  1242,
+                        "sha256":  "7e2c06da4df1850922f2d89e2d163f0e530ac9d6025e9dff780e4d07a3d8dbd0"
+                    },
+                    {
+                        "key":  "0c00b67fe8932e2e4476340e04a2bc223fb57a58bbc067f873ddf099caa08bdf",
+                        "url":  "https://musicbrainz.org/ws/2/recording?query=recording%3A%2204.%20Marcos%20Witt%20-%20Es%20por%20Ti%22%20AND%20artist%3A%22Marcos%20Witt%22\u0026fmt=json\u0026limit=12",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  75,
+                        "sha256":  "899ca104db3cb0bd93b763c38d514152e5144684dd9dae84938d206bdc6d9c7b"
+                    },
+                    {
+                        "key":  "0d751cfb3a97ac7bbf94142f107afadff803d147aa7c2579d81519c97c166fc3",
+                        "url":  "https://api.discogs.com/releases/13956076",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  8028,
+                        "sha256":  "1129aa2340bc8b2ddcb60f802b370427d317338f013c1d165d134f05082a5cb1"
+                    },
+                    {
+                        "key":  "1096ea0ee8e60d53e201fe29a08f8a96d502736b228b0c0af15868d57e1fe918",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Conjunto%20Bernal%20El%20Cordero%20Inmolado%20El%20Fin%20del%20Mundo",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  2150,
+                        "sha256":  "9fa3fc4ae1c6236dd8c0450d40db7139968dbb072457fbd20f9d7aeb271c8f26"
+                    },
+                    {
+                        "key":  "11a82614654239cd6d79b62b13a51ff507563b8b183460a9220317eb3a537554",
+                        "url":  "https://api.deezer.com/album/722212151",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  25520,
+                        "sha256":  "8ac8c90ab6a37e7024e4ac23caf877aff0eb97b62a03d42be4b2106b3a27d876"
+                    },
+                    {
+                        "key":  "11ad5c910d412772bb71aa8a1842cd92c2784447e6c05c17f2db25fe969a4f4a",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Marcos%20Witt%2001.%20Marcos%20Witt%20-%20Preludio%20Conmemorativo%20%28Instrumental%29%2025%20Conmemorativo%20%28Versi%C3%B3n%20extendida%29",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  81,
+                        "sha256":  "f3c558c5e544d0f7bdf846fc71d2a48bc4753f0beb501b34d9ce02576b7d1fb8"
+                    },
+                    {
+                        "key":  "14df3a19a663ba7a2c8d7175ae82d96f9cdd4f0ef1da262f2c0bd2b702802db6",
+                        "url":  "https://api.discogs.com/releases/14101918",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  9522,
+                        "sha256":  "63e8adcb87e1fb5387814e930398c00e9a6986aaf56091a8d1d3f86cc2a9fcf9"
+                    },
+                    {
+                        "key":  "1a1abd7c3041f1b9511d273ac109d5a17458f0a6bfaf227dbfd518eb98de48ef",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Marcos%20Witt%2004.%20Marcos%20Witt%20-%20Es%20por%20Ti",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  21,
+                        "sha256":  "93fd5b4feec7a9fd7bd879aabf27c59c8638cfeb001d4a78c2fc033d5b813868"
+                    },
+                    {
+                        "key":  "1d71cdcb1138354b7ee555b13977ebbcbd8f3df2c4a1dea210940179a903fe5a",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Jorge%20Lozano%20Que%20Resuenen%20En%20Si%C3%B3n%20Trompetas",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  1242,
+                        "sha256":  "7e2c06da4df1850922f2d89e2d163f0e530ac9d6025e9dff780e4d07a3d8dbd0"
+                    },
+                    {
+                        "key":  "1ffe3d96c37dc537637cc856b0657349fb715ef50589134bb249f77875e489db",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Jorge%20Lozano%20%26%20Samuel%20Moena%20Avivamiento%20En%20Mi%20Pa%C3%ADs",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  1242,
+                        "sha256":  "7e2c06da4df1850922f2d89e2d163f0e530ac9d6025e9dff780e4d07a3d8dbd0"
+                    },
+                    {
+                        "key":  "211efdd894bce2f88b45f4714648f8946ff4e0d2660141032abd62f5667b846b",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Conjunto%20Bernal%20A%C3%B1os%20Mi%20Alma%20En%20Vanidad%20Vivio%20El%20Fin%20del%20Mundo",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  2189,
+                        "sha256":  "806b78443736ffdf78713e85336ca630e553c5e4942a51c534f330ec911d4afe"
+                    },
+                    {
+                        "key":  "22231e541dad2c93127811a55fa80be237dafac6c0a6ee7e9eeacb28afddaba0",
+                        "url":  "https://musicbrainz.org/ws/2/recording?query=recording%3A%22Celebrad%2FAvivamiento%20en%20mi%20Pa%C3%ADs%22%20AND%20artist%3A%22Jorge%20Lozano%22\u0026fmt=json\u0026limit=12",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  75,
+                        "sha256":  "35b7f218e90a2caa402e07df8fb4a382cd9562b90025fc55fcf5a36bf577ed37"
+                    },
+                    {
+                        "key":  "2259c20c3ed653d65ce368f5085ca8d359d8fee99c31bc4d7bca0b71b35df588",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Jorge%20Lozano%20Lev%C3%A1ntate%2C%20Y%20S%C3%A1lvame",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  23224,
+                        "sha256":  "a265bbc28ee0e95f4eb39e86d71561785b2165843f1f2811ad8291a981b05d31"
+                    },
+                    {
+                        "key":  "26cbf5fb4cee95b876dc24dc52164a165a7c6f39f8f53027b71c415402205387",
+                        "url":  "https://itunes.apple.com/lookup?id=444894462\u0026entity=song\u0026limit=200",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  44552,
+                        "sha256":  "9e9306b00160c6909dcd96710da57ce1f9d3587dd3977e172a08acf6193e4555"
+                    },
+                    {
+                        "key":  "27a34c9a43bd811f507e9a1d8cb722f6499351eb3cf9cd764beb1699e5a7372c",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Jorge%20Lozano%20Lev%C3%A1ntate%2C%20Y%20S%C3%A1lvame",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  1242,
+                        "sha256":  "7e2c06da4df1850922f2d89e2d163f0e530ac9d6025e9dff780e4d07a3d8dbd0"
+                    },
+                    {
+                        "key":  "29b5733b2bd067f443b39036a1fa00bf4eb95c0ea6c9487fb808d9a44ea6b7e6",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Jorge%20Lozano%20%26%20Samuel%20Moena%20Lev%C3%A1ntate%2C%20Y%20S%C3%A1lvame",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  21,
+                        "sha256":  "93fd5b4feec7a9fd7bd879aabf27c59c8638cfeb001d4a78c2fc033d5b813868"
+                    },
+                    {
+                        "key":  "2a356627e8de8155014543db2805d948fd206da578c3dda919555d9b6829563e",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Jorge%20Lozano%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  25618,
+                        "sha256":  "7ff8fbbcc2308f36aacd48fa87e97c6274085e005304ff004f3adf9357136714"
+                    },
+                    {
+                        "key":  "2a8f7c9da9c959b76653acb342c8d0da4835d4b09a7e3695505bae9071f4a95b",
+                        "url":  "https://api.discogs.com/releases/10065349",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  6879,
+                        "sha256":  "4a9a329cc5fc7d31e72fda9d7c37e0821f2640f45666b77ae68523df15ef9350"
+                    },
+                    {
+                        "key":  "2b178a7953531c85d9493c78e61206414b6f9b966cacf7ccc9d7706f5d2b68ae",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Jorge%20Lozano%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  2243,
+                        "sha256":  "e72d44dbfa0d62b0a997e74d77f0edec320f8fa011d6d3c7687858e7987f3fac"
+                    },
+                    {
+                        "key":  "2d4704d48a042bdf352984bfc9d6cbe9b1dd57e7cfdee860f9d5457be341627e",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Jorge%20Lozano%20Celebrad%2FAvivamiento%20en%20mi%20Pa%C3%ADs%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  1242,
+                        "sha256":  "7e2c06da4df1850922f2d89e2d163f0e530ac9d6025e9dff780e4d07a3d8dbd0"
+                    },
+                    {
+                        "key":  "2e4f1bd0bf84a45d41c271e06ba1f80bf09a8dda2225f0cbd8b3d0c08277bd24",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Jorge%20Lozano%20%26%20Samuel%20Moena%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  21,
+                        "sha256":  "93fd5b4feec7a9fd7bd879aabf27c59c8638cfeb001d4a78c2fc033d5b813868"
+                    },
+                    {
+                        "key":  "2e674168e243b6ec14983721dd8a513b80f742f08729ca23a9ac1b54f0dabac4",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Jorge%20Lozano%20Celebrad%2FAvivamiento%20en%20mi%20Pa%C3%ADs",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  42,
+                        "sha256":  "7f5ce663b726607eae2fde2a6dc438052ac0d1681e636de7cc3377c0bb77e047"
+                    },
+                    {
+                        "key":  "309f374c8955745217065eaa3ea91512ad5b381c034f7c79b68e82bd35303fa4",
+                        "url":  "https://api.discogs.com/releases/33942891",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  8139,
+                        "sha256":  "243eb58c79ee0a3acadaaab7e5d50ee6525a72efcf7cceef19edc1ac5d90fc1a"
+                    },
+                    {
+                        "key":  "30e842c7ebb95a32979c83c235f1bc0d7c7902bab0ede7b038e42ee6e1ae4a00",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Conjunto%20Bernal%20Cantico%20Nuevo",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  3044,
+                        "sha256":  "89591ea622d9a82fdaafb670808dad79014e00ff865688064ba8d539923145b6"
+                    },
+                    {
+                        "key":  "3279f3df5b901f5ce1aef72cfe7d4b2d7d95e72227b2014fd0124950d429313d",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Marcos%20Witt%2003.%20Marcos%20Witt%20-%20Motivo%20de%20mi%20Canci%C3%B3n",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  21,
+                        "sha256":  "93fd5b4feec7a9fd7bd879aabf27c59c8638cfeb001d4a78c2fc033d5b813868"
+                    },
+                    {
+                        "key":  "33a0b88e1a71a3b9a5731f895b53a195b2d7b2458a435c4512207ded3b10891f",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Marcos%20Witt%2003.%20Marcos%20Witt%20-%20Motivo%20de%20mi%20Canci%C3%B3n%2025%20Conmemorativo%20%28Versi%C3%B3n%20extendida%29",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  21,
+                        "sha256":  "93fd5b4feec7a9fd7bd879aabf27c59c8638cfeb001d4a78c2fc033d5b813868"
+                    },
+                    {
+                        "key":  "34fcfede3fd21c4880ab00d2dd27677cc2bf78c858a8f2ec1043e1724e9ea170",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Jorge%20Lozano%20Que%20Resuenen%20En%20Si%C3%B3n%20Trompetas%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  1242,
+                        "sha256":  "7e2c06da4df1850922f2d89e2d163f0e530ac9d6025e9dff780e4d07a3d8dbd0"
+                    },
+                    {
+                        "key":  "3598bdd249484d0e048c5cdf51ea5888ff6082d3eeafb536dc7aeef4b8da0b8c",
+                        "url":  "https://api.discogs.com/releases/37381032",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  23429,
+                        "sha256":  "053b48fef8c0c0a87282b562abb81ecb66a1ee33e6f9276b5c507546458b0729"
+                    },
+                    {
+                        "key":  "3d94648d8d7a4da87de951c4b8ec4551e59d675283d247f03731e955593fc85a",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Conjunto%20Bernal%20Con%20Cristo%20En%20La%20Familia",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  1174,
+                        "sha256":  "0f15bdd8c0802a5dad0943b53befb2d205417f80588d6b08ff639aaeeb05bf9e"
+                    },
+                    {
+                        "key":  "3e153ea76ab9a05cf6582445158a6dd6d7a1068bf580a3065cffccffe5b1a805",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Jorge%20Lozano%20%26%20Samuel%20Moena%20Avivamiento%20En%20Mi%20Pa%C3%ADs",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  21,
+                        "sha256":  "93fd5b4feec7a9fd7bd879aabf27c59c8638cfeb001d4a78c2fc033d5b813868"
+                    },
+                    {
+                        "key":  "3e440386a040d10778df78d527d114e4f61c82efcf9315fe1d3ed9cbbdec6997",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Jorge%20Lozano%20Celebrad%2FAvivamiento%20en%20mi%20Pa%C3%ADs",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  21,
+                        "sha256":  "93fd5b4feec7a9fd7bd879aabf27c59c8638cfeb001d4a78c2fc033d5b813868"
+                    },
+                    {
+                        "key":  "408d05fcb30eefcdf3fb7effaf65150b5c273c3ce037cf72ffb7034c1c707532",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Jorge%20Lozano%20%26%20Samuel%20Moena%20El%20Dios%20De%20Israel%20Es%20Poderoso",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  42,
+                        "sha256":  "7f5ce663b726607eae2fde2a6dc438052ac0d1681e636de7cc3377c0bb77e047"
+                    },
+                    {
+                        "key":  "409780979e24592654f10cabcf373855f9bf5c266b87df614a033e47871f244f",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Conjunto%20Bernal%20El%20Cordero%20Inmolado",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  2150,
+                        "sha256":  "a43bfcee642bf1f4f151d3172fa9daa9aff3deef987af9aadbcbf3604ccb5be3"
+                    },
+                    {
+                        "key":  "40aea7a651b412d7b2ff9df6e8bc98e40864264ce69395b2a8764ce80b2f317d",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Marcos%20Witt%2025%20Conmemorativo%20%28Versi%C3%B3n%20extendida%29",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  81,
+                        "sha256":  "f3c558c5e544d0f7bdf846fc71d2a48bc4753f0beb501b34d9ce02576b7d1fb8"
+                    },
+                    {
+                        "key":  "439ab6461fde763a25223234045cf2471cd9d86ce32233484bd3d1a7bc59652f",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Conjunto%20Bernal%20El%20Cordero%20Inmolado%20El%20Fin%20del%20Mundo",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  81,
+                        "sha256":  "f3c558c5e544d0f7bdf846fc71d2a48bc4753f0beb501b34d9ce02576b7d1fb8"
+                    },
+                    {
+                        "key":  "44a934b2db176efb476d7ec04ec71f91a79e2dd6a580c01976d1e2c9ba67abcf",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Conjunto%20Bernal%20El%20Fin%20del%20Mundo",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  81,
+                        "sha256":  "f3c558c5e544d0f7bdf846fc71d2a48bc4753f0beb501b34d9ce02576b7d1fb8"
+                    },
+                    {
+                        "key":  "453a2dabd5cb83859e2ddb090e6b0cb5ccfb10167b51e4716b66bd1863f3cd1f",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Jorge%20Lozano%20Lev%C3%A1ntate%2C%20Y%20S%C3%A1lvame%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  21,
+                        "sha256":  "93fd5b4feec7a9fd7bd879aabf27c59c8638cfeb001d4a78c2fc033d5b813868"
+                    },
+                    {
+                        "key":  "480f3a0fc26d0fce36ecfe46eea3152b15fad5e06a7aec4f72b903e469fa7acf",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Jorge%20Lozano%20El%20Dios%20De%20Israel%20Es%20Poderoso",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  1242,
+                        "sha256":  "7e2c06da4df1850922f2d89e2d163f0e530ac9d6025e9dff780e4d07a3d8dbd0"
+                    },
+                    {
+                        "key":  "4a393643d4ea6ab1de9e5b20c2f859d5744673e4feb02927a7ac793bf530961a",
+                        "url":  "https://musicbrainz.org/ws/2/recording?query=recording%3A%22Con%20Cristo%20En%20La%20Familia%22%20AND%20artist%3A%22Conjunto%20Bernal%22\u0026fmt=json\u0026limit=12",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  75,
+                        "sha256":  "be9105a29648096432d5fa40eefb7a1534187dea9f173957f578631780ba6b1e"
+                    },
+                    {
+                        "key":  "4a5812398b5c24d4b754f5c45ac2da92554e5bc657748942712b746295aad550",
+                        "url":  "https://musicbrainz.org/ws/2/recording?query=recording%3A%2202.%20Marcos%20Witt%20-%20Canci%C3%B3n%20a%20Dios%22%20AND%20artist%3A%22Marcos%20Witt%22\u0026fmt=json\u0026limit=12",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  75,
+                        "sha256":  "c06e334093052d65c6fee48ee5200e85db675ccca7382ad48cfa00510ffd5cab"
+                    },
+                    {
+                        "key":  "4ab7b72262d02cfd799195c73dcc6c7af4928c0894fd0f04da8c3380a7ad9c27",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Jorge%20Lozano%20%26%20Samuel%20Moena%20Lev%C3%A1ntate%2C%20Y%20S%C3%A1lvame%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  1242,
+                        "sha256":  "7e2c06da4df1850922f2d89e2d163f0e530ac9d6025e9dff780e4d07a3d8dbd0"
+                    },
+                    {
+                        "key":  "4b7767c8cc9dafe8c972de0f7fcff84f9343cca9d861abfc57d19e24a93e096d",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Jorge%20Lozano%20El%20Dios%20De%20Israel%20Es%20Poderoso%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  42,
+                        "sha256":  "7f5ce663b726607eae2fde2a6dc438052ac0d1681e636de7cc3377c0bb77e047"
+                    },
+                    {
+                        "key":  "4d25e5a81c1d5bcf17964556fdc179f8bd1b02c9e43c368fdd4a2ef1b346d038",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Jorge%20Lozano%20Lev%C3%A1ntate%2C%20Y%20S%C3%A1lvame%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  1242,
+                        "sha256":  "7e2c06da4df1850922f2d89e2d163f0e530ac9d6025e9dff780e4d07a3d8dbd0"
+                    },
+                    {
+                        "key":  "4eb41da1a5fc1fbec2508c7b905537173e7c16d40e145c4bb6bad9fa2a3e4ba3",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Marcos%20Witt%2025%20Conmemorativo%20%28Versi%C3%B3n%20extendida%29",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  32869,
+                        "sha256":  "94bb0341865a7ce3d11d9deb55fc7dc925c7f8a2c29bd9bb6c9bfd8aeca20143"
+                    },
+                    {
+                        "key":  "50eb7da2e1047acf64880055e4679679b644bdd74a7ffdb75c3a1199d7e1fcce",
+                        "url":  "https://itunes.apple.com/lookup?id=1652859026\u0026entity=song\u0026limit=200",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  19230,
+                        "sha256":  "1e2eca0c22893eb25fe3f73607245ed0ee3e9878d14e581b68c306e71211f70e"
+                    },
+                    {
+                        "key":  "53f175cfaf15f46af7da61d645efaed436ed3b44050e565b2101f22f1966f36a",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Conjunto%20Bernal%20A%C3%B1os%20Mi%20Alma%20En%20Vanidad%20Vivio",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  2189,
+                        "sha256":  "998e83a60a1893aea3cc1f0245a27f7da14fa65e9f69130af39392799daa05da"
+                    },
+                    {
+                        "key":  "58caf7711a2ccc83e6b77479de64c753bc41990fbeb18429a80b0499ddbde417",
+                        "url":  "https://api.deezer.com/album/44232171",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  20988,
+                        "sha256":  "d9ff1c376a5cb8d056fe0b97f708944f5f1080cecd36222ecc5b75bcc7324a23"
+                    },
+                    {
+                        "key":  "59a169779bb8889dc794bf807f566620fbf5200db97df7f32be7fa54de33b29e",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Conjunto%20Bernal%20El%20Fin%20del%20Mundo",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  22799,
+                        "sha256":  "225d34216a661c11f6c9db6d87e68e8784352a22781b73789b3813dc12d5c24b"
+                    },
+                    {
+                        "key":  "59ac65575af64d4452dc8390f90d5dadd70ca2d6a769184a8a8d4e913812b2d2",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Jorge%20Lozano%20%26%20Samuel%20Moena%20Avivamiento%20En%20Mi%20Pa%C3%ADs",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  42,
+                        "sha256":  "7f5ce663b726607eae2fde2a6dc438052ac0d1681e636de7cc3377c0bb77e047"
+                    },
+                    {
+                        "key":  "5a7bf3d3da08ceffc466793c2a0a0c03f1cfa748a45367104eb34334646c4bec",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Jorge%20Lozano%20Celebrad%2FAvivamiento%20en%20mi%20Pa%C3%ADs%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  21,
+                        "sha256":  "93fd5b4feec7a9fd7bd879aabf27c59c8638cfeb001d4a78c2fc033d5b813868"
+                    },
+                    {
+                        "key":  "5ca1a273ef3045d65449edf8e1097a6cc8378fce28dfc1c4c326948502dc696a",
+                        "url":  "https://musicbrainz.org/ws/2/recording?query=recording%3A%22Lev%C3%A1ntate%2C%20Y%20S%C3%A1lvame%22%20AND%20artist%3A%22Jorge%20Lozano%22\u0026fmt=json\u0026limit=12",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  75,
+                        "sha256":  "78f1ab6705e6b9b3e3aff1ecb0b33942e43094e6e2b2894b04676764d13d9c09"
+                    },
+                    {
+                        "key":  "5d5fe87b418b3756eee45086a47b538d83615236aebd62a8cb852de14ebaa2c0",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Jorge%20Lozano%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  42,
+                        "sha256":  "7f5ce663b726607eae2fde2a6dc438052ac0d1681e636de7cc3377c0bb77e047"
+                    },
+                    {
+                        "key":  "600128c47e2a83e93d7ad5b3af8213f1d5bd61a0825763a333166fb84bf207d8",
+                        "url":  "https://musicbrainz.org/ws/2/recording?query=recording%3A%22Lev%C3%A1ntate%2C%20Y%20S%C3%A1lvame%22%20AND%20artist%3A%22Jorge%20Lozano%20%26%20Samuel%20Moena%22\u0026fmt=json\u0026limit=12",
+                        "status":  503,
+                        "reason":  "Service Temporarily Unavailable",
+                        "bytes":  83,
+                        "sha256":  "33767dc9cc0ca702c142c290a0c6cd36949b89d483c79adc2115f80fd59850c4"
+                    },
+                    {
+                        "key":  "62553cff6a1167d66d6f1a220f9e3bf5c2b205d1b8b70962a6de22892d047ffc",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Marcos%20Witt%2003.%20Marcos%20Witt%20-%20Motivo%20de%20mi%20Canci%C3%B3n",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  23008,
+                        "sha256":  "e3c6fc0ffe9bb20000f401fc4629c12dde34bf81499f152038ca56cab70364f7"
+                    },
+                    {
+                        "key":  "63d729576d42ec4093ebd651dec1a682ccda43ac1971e8cbc2fd78838bf49109",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Marcos%20Witt%2002.%20Marcos%20Witt%20-%20Canci%C3%B3n%20a%20Dios",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  21,
+                        "sha256":  "93fd5b4feec7a9fd7bd879aabf27c59c8638cfeb001d4a78c2fc033d5b813868"
+                    },
+                    {
+                        "key":  "64dbfd66682e3277ccd78003080d66db112d837381aebdb70ce19a719fb6a779",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Jorge%20Lozano%20Lev%C3%A1ntate%2C%20Y%20S%C3%A1lvame",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  21,
+                        "sha256":  "93fd5b4feec7a9fd7bd879aabf27c59c8638cfeb001d4a78c2fc033d5b813868"
+                    },
+                    {
+                        "key":  "64ea4af1a594d16bb5b0752963a6fb4f6b44bf4a5621f54695420f175d2e91ac",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Jorge%20Lozano%20El%20Dios%20De%20Israel%20Es%20Poderoso%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  1242,
+                        "sha256":  "7e2c06da4df1850922f2d89e2d163f0e530ac9d6025e9dff780e4d07a3d8dbd0"
+                    },
+                    {
+                        "key":  "66a439a482f51bd0dd4845d6f949ea3f4e0975c0d80613a87f097aafa5d8b9e5",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Conjunto%20Bernal%20El%20Cordero%20Inmolado",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  81,
+                        "sha256":  "f3c558c5e544d0f7bdf846fc71d2a48bc4753f0beb501b34d9ce02576b7d1fb8"
+                    },
+                    {
+                        "key":  "66e0524af2ea0cfe1597d42a43843a474f0797f3534912cb5304e2c3fbcf0c93",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Jorge%20Lozano%20%26%20Samuel%20Moena%20El%20Dios%20De%20Israel%20Es%20Poderoso%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  42,
+                        "sha256":  "7f5ce663b726607eae2fde2a6dc438052ac0d1681e636de7cc3377c0bb77e047"
+                    },
+                    {
+                        "key":  "66ef66777cb7196be23cb6786bf71a33bed4cdfd7d878ccbbbc8baf967dbc90a",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Jorge%20Lozano%20Celebrad%2FAvivamiento%20en%20mi%20Pa%C3%ADs",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  1242,
+                        "sha256":  "7e2c06da4df1850922f2d89e2d163f0e530ac9d6025e9dff780e4d07a3d8dbd0"
+                    },
+                    {
+                        "key":  "6825db4a85ce4ae15c28a123b68fc8f8bd2bd8b187664096cb55d81ca9b27b48",
+                        "url":  "https://api.discogs.com/releases/13956122",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  6317,
+                        "sha256":  "e3f3f166c969f8f04c13068778c2c15c1bd4d13a1911cd7c682c3e4dcfe7da9a"
+                    },
+                    {
+                        "key":  "68e05eab50f15d9b1164195deb8dacd3ad9f55d8ccb29118aacf4c48e3c84d35",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Marcos%20Witt%2002.%20Marcos%20Witt%20-%20Canci%C3%B3n%20a%20Dios%2025%20Conmemorativo%20%28Versi%C3%B3n%20extendida%29",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  21,
+                        "sha256":  "93fd5b4feec7a9fd7bd879aabf27c59c8638cfeb001d4a78c2fc033d5b813868"
+                    },
+                    {
+                        "key":  "6903b64d20b9de88cdc4d6797dbc1b77836c2dcce40fc5dfe26518a6a0bcf75b",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Jorge%20Lozano%20%26%20Samuel%20Moena%20Lev%C3%A1ntate%2C%20Y%20S%C3%A1lvame%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  42,
+                        "sha256":  "7f5ce663b726607eae2fde2a6dc438052ac0d1681e636de7cc3377c0bb77e047"
+                    },
+                    {
+                        "key":  "6b325d58caeaba6dd0cdbae67584cf3113d74e318034d59bdcc19651123ad0fc",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Conjunto%20Bernal%20Cantico%20Nuevo%20El%20Fin%20del%20Mundo",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  2148,
+                        "sha256":  "e2a7f988f12cfdc8433a77ed9ce324bd383166f18a52333793c2ee29a187be36"
+                    },
+                    {
+                        "key":  "6d616f76e1da40c560a40dbecd254b938e43f824dd9384dd5a19e96b5c21a872",
+                        "url":  "https://api.discogs.com/releases/24517934",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  23214,
+                        "sha256":  "1c5a138547931feb66e2b224e8fdae80c423f119e2b2e0a04af846d8a46d9121"
+                    },
+                    {
+                        "key":  "6f5cedf71ee5e75f8572c8627de94d91abb5a3dd1a167b8b8e7a4632a7b4287b",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Marcos%20Witt%2002.%20Marcos%20Witt%20-%20Canci%C3%B3n%20a%20Dios%2025%20Conmemorativo%20%28Versi%C3%B3n%20extendida%29",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  81,
+                        "sha256":  "f3c558c5e544d0f7bdf846fc71d2a48bc4753f0beb501b34d9ce02576b7d1fb8"
+                    },
+                    {
+                        "key":  "723e985e3443db268e46adbe16205358cec31a2806ab3661d9ebc0feb46fff7f",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Conjunto%20Bernal%20A%C3%B1os%20Mi%20Alma%20En%20Vanidad%20Vivio%20El%20Fin%20del%20Mundo",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  1621,
+                        "sha256":  "a567b004407666d421c1f31aa19aaec0fde9e2fa8ad95bc4654088c1acd7177b"
+                    },
+                    {
+                        "key":  "7adc11ce33e7a6fdafb3f406681c3958a9fe6b87ea9d0b3015078f18673eac14",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Jorge%20Lozano%20%26%20Samuel%20Moena%20Lev%C3%A1ntate%2C%20Y%20S%C3%A1lvame%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  21,
+                        "sha256":  "93fd5b4feec7a9fd7bd879aabf27c59c8638cfeb001d4a78c2fc033d5b813868"
+                    },
+                    {
+                        "key":  "7eeb3234629bf7ae46baf46b586de8b8b86bd583b4ec45e6658c1227d2b49de9",
+                        "url":  "https://musicbrainz.org/ws/2/recording?query=recording%3A%22A%C3%B1os%20Mi%20Alma%20En%20Vanidad%20Vivio%22%20AND%20artist%3A%22Conjunto%20Bernal%22\u0026fmt=json\u0026limit=12",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  75,
+                        "sha256":  "60aface1e1b9810470f44eaf9889d6f3314c065d329189ab11e75de294be578d"
+                    },
+                    {
+                        "key":  "7efffa75e412a3c9c0f24822cab90a9e4973110860c261f3ea404a0efaafd64c",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Conjunto%20Bernal%20Con%20Cristo%20En%20La%20Familia%20El%20Fin%20del%20Mundo",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  81,
+                        "sha256":  "f3c558c5e544d0f7bdf846fc71d2a48bc4753f0beb501b34d9ce02576b7d1fb8"
+                    },
+                    {
+                        "key":  "82865a57f9da7dae761e9b4b1b097e3bfcb2c2f1fdeaf7ff5a28e452f8deb489",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Marcos%20Witt%2001.%20Marcos%20Witt%20-%20Preludio%20Conmemorativo%20%28Instrumental%29",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  21,
+                        "sha256":  "93fd5b4feec7a9fd7bd879aabf27c59c8638cfeb001d4a78c2fc033d5b813868"
+                    },
+                    {
+                        "key":  "8489915a813a8ae332801e59adb70c4e85f6b29cc363d78265a7c0084e8a0209",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Jorge%20Lozano%20%26%20Samuel%20Moena%20Que%20Resuenen%20En%20Si%C3%B3n%20Trompetas",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  42,
+                        "sha256":  "7f5ce663b726607eae2fde2a6dc438052ac0d1681e636de7cc3377c0bb77e047"
+                    },
+                    {
+                        "key":  "86e1e192612510a20614a25d74775f43ca7663bc756c1902cd88da2b7a9022de",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Jorge%20Lozano%20%26%20Samuel%20Moena%20Avivamiento%20En%20Mi%20Pa%C3%ADs%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  21,
+                        "sha256":  "93fd5b4feec7a9fd7bd879aabf27c59c8638cfeb001d4a78c2fc033d5b813868"
+                    },
+                    {
+                        "key":  "884b6fda58ce45f4376bd65459f3a62d7e6ba46dab77eee7298ab7f644fdada0",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Conjunto%20Bernal%20A%C3%B1os%20Mi%20Alma%20En%20Vanidad%20Vivio",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  1621,
+                        "sha256":  "a567b004407666d421c1f31aa19aaec0fde9e2fa8ad95bc4654088c1acd7177b"
+                    },
+                    {
+                        "key":  "8b129815a7052b5aae8a0801808fc23b640d2da4312f2448931bf84a4ab8f31b",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Marcos%20Witt%2004.%20Marcos%20Witt%20-%20Es%20por%20Ti",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  10017,
+                        "sha256":  "c90e55fb2d25c9607ac20254046a7ba41a5140e16f56d0358b9f19eb8dbbc3a3"
+                    },
+                    {
+                        "key":  "8e490b9211cd7a46d011093a1aade1c73723d7de9f245ac88fe9ad64845f3786",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Marcos%20Witt%2001.%20Marcos%20Witt%20-%20Preludio%20Conmemorativo%20%28Instrumental%29%2025%20Conmemorativo%20%28Versi%C3%B3n%20extendida%29",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  1734,
+                        "sha256":  "bb9d55279c48e190c3a6be19a69ad3e32e5eaefdef656b5d7b4f7f6e73f04c46"
+                    },
+                    {
+                        "key":  "99a40b08546e910a2ac3d2c2e61155846082a5283879406acd8af27fd2927f88",
+                        "url":  "https://itunes.apple.com/lookup?id=6558137\u0026entity=song\u0026limit=200",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  16149,
+                        "sha256":  "e36ab1c7b103d39b20383b9813382cb425460baa8c877dc00483c64d85e7319a"
+                    },
+                    {
+                        "key":  "99f69666bdd3f258f922fe4c3b9eda3aa03f221a13e3f6effd16b7bc2c01b06b",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Marcos%20Witt%2003.%20Marcos%20Witt%20-%20Motivo%20de%20mi%20Canci%C3%B3n%2025%20Conmemorativo%20%28Versi%C3%B3n%20extendida%29",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  81,
+                        "sha256":  "f3c558c5e544d0f7bdf846fc71d2a48bc4753f0beb501b34d9ce02576b7d1fb8"
+                    },
+                    {
+                        "key":  "9ae0b8ad203f9ebe7e3df574ee97771ad2157c53015642a8729802b7c25562b2",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Jorge%20Lozano%20El%20Dios%20De%20Israel%20Es%20Poderoso",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  1579,
+                        "sha256":  "9d781c6bb967027012b8a25e1ba63dff83a3fdf840dcfa60bab3f35425c77584"
+                    },
+                    {
+                        "key":  "9c7681b5ba98935a6f2ea2c00190321ca4f5a5f9af3d603727db846e82b06e30",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Conjunto%20Bernal%20A%C3%B1os%20Mi%20Alma%20En%20Vanidad%20Vivio",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  81,
+                        "sha256":  "f3c558c5e544d0f7bdf846fc71d2a48bc4753f0beb501b34d9ce02576b7d1fb8"
+                    },
+                    {
+                        "key":  "9d83774b71435bf6aaaedcd456cb7846a0938483671e67e3b3ad0004f7c4ee96",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Marcos%20Witt%2004.%20Marcos%20Witt%20-%20Es%20por%20Ti",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  22610,
+                        "sha256":  "aa837876d1d4ca17c29107a1a8e988fe057ad12b7148339ef1f2b6bd75626a43"
+                    },
+                    {
+                        "key":  "9f19feec9253fcb21abea5891479f50f648c86e67cd8973ca0e08bb806e77c3d",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Jorge%20Lozano%20Lev%C3%A1ntate%2C%20Y%20S%C3%A1lvame%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  42,
+                        "sha256":  "7f5ce663b726607eae2fde2a6dc438052ac0d1681e636de7cc3377c0bb77e047"
+                    },
+                    {
+                        "key":  "9f517efa404ad8c4620359f9f4e07647ec6e7e915fee3478232499132fa1b8d0",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Jorge%20Lozano%20%26%20Samuel%20Moena%20El%20Dios%20De%20Israel%20Es%20Poderoso%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  21,
+                        "sha256":  "93fd5b4feec7a9fd7bd879aabf27c59c8638cfeb001d4a78c2fc033d5b813868"
+                    },
+                    {
+                        "key":  "9f637e50e8833fd4da2ebfd437b85884e44c222699a25fe0ba9b1eace9f45b77",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Conjunto%20Bernal%20Cantico%20Nuevo%20El%20Fin%20del%20Mundo",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  3044,
+                        "sha256":  "89591ea622d9a82fdaafb670808dad79014e00ff865688064ba8d539923145b6"
+                    },
+                    {
+                        "key":  "9fbd5da8fc0da03d85d28b2a2b418925e167518726a65381e900e4d687a4fb67",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Marcos%20Witt%2003.%20Marcos%20Witt%20-%20Motivo%20de%20mi%20Canci%C3%B3n%2025%20Conmemorativo%20%28Versi%C3%B3n%20extendida%29",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  24831,
+                        "sha256":  "90c195b2e388b461896045d7673a9e69158477e0d243d083348f02840eed4b50"
+                    },
+                    {
+                        "key":  "a58f4aa83f818f15fa5e3f66038ea93feffe85e0cef4d3cf72f0f60eaf015083",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Marcos%20Witt%2004.%20Marcos%20Witt%20-%20Es%20por%20Ti%2025%20Conmemorativo%20%28Versi%C3%B3n%20extendida%29",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  24714,
+                        "sha256":  "b648aa74b84a5971d9f39cad5952d5e8e028ca915436892839a9d30bac422462"
+                    },
+                    {
+                        "key":  "a70bb3581fa3552daf46ec47e7b98a4b036b8c198eee99c6915f7d5c2e111518",
+                        "url":  "https://musicbrainz.org/ws/2/recording?query=recording%3A%22El%20Dios%20De%20Israel%20Es%20Poderoso%22%20AND%20artist%3A%22Jorge%20Lozano%22\u0026fmt=json\u0026limit=12",
+                        "status":  503,
+                        "reason":  "Service Temporarily Unavailable",
+                        "bytes":  83,
+                        "sha256":  "33767dc9cc0ca702c142c290a0c6cd36949b89d483c79adc2115f80fd59850c4"
+                    },
+                    {
+                        "key":  "a856075e855864d0b19c66ec79f30a14c9934a14774c5d8d81ddd004b027847c",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Jorge%20Lozano%20%26%20Samuel%20Moena%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  1242,
+                        "sha256":  "7e2c06da4df1850922f2d89e2d163f0e530ac9d6025e9dff780e4d07a3d8dbd0"
+                    },
+                    {
+                        "key":  "a908a1b39509a2c18a07d5f3e6ecd0b848ba3a0928e76c9f7f8d9b99f03d2c37",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Marcos%20Witt%2002.%20Marcos%20Witt%20-%20Canci%C3%B3n%20a%20Dios%2025%20Conmemorativo%20%28Versi%C3%B3n%20extendida%29",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  24930,
+                        "sha256":  "ca64fe2d6c6125591ea5f6ab6aacdd3a155ecf9b9b38d624f9878989b520790a"
+                    },
+                    {
+                        "key":  "a9580b9ec37976df296564c6b6aea3b1ca4ad25fdc4ffc822dc24f55ede8b1e7",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Jorge%20Lozano%20%26%20Samuel%20Moena%20El%20Dios%20De%20Israel%20Es%20Poderoso",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  1242,
+                        "sha256":  "7e2c06da4df1850922f2d89e2d163f0e530ac9d6025e9dff780e4d07a3d8dbd0"
+                    },
+                    {
+                        "key":  "a99d835093d1bb5534439b7647f104972d70fd1906651ffebf611362961fca0c",
+                        "url":  "https://itunes.apple.com/lookup?id=1872814557\u0026entity=song\u0026limit=200",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  60478,
+                        "sha256":  "002d35deb8875cd197d34b7af720a57fcf2f4c4033056b0b5ab4915221cc74b0"
+                    },
+                    {
+                        "key":  "aa8a98cad36839408e8089c42a6b191d02e7667a496488e248b134b86d93b02b",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Jorge%20Lozano%20Celebrad%2FAvivamiento%20en%20mi%20Pa%C3%ADs%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  42,
+                        "sha256":  "7f5ce663b726607eae2fde2a6dc438052ac0d1681e636de7cc3377c0bb77e047"
+                    },
+                    {
+                        "key":  "ac09e2b0acaea3734c559a5d5eb70a11f03a1fb30b7d6ed231c3df8241e17416",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Jorge%20Lozano%20%26%20Samuel%20Moena%20El%20Dios%20De%20Israel%20Es%20Poderoso",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  21,
+                        "sha256":  "93fd5b4feec7a9fd7bd879aabf27c59c8638cfeb001d4a78c2fc033d5b813868"
+                    },
+                    {
+                        "key":  "ae289bece4569501f8f2251d30d4308d156a36dc46b33d1856594f9ee1db651d",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Conjunto%20Bernal%20Con%20Cristo%20En%20La%20Familia%20El%20Fin%20del%20Mundo",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  2159,
+                        "sha256":  "03c2ee42bce72de13ef9370d3d9fb0ff536730ddd1b9cb7d251a71852250ab99"
+                    },
+                    {
+                        "key":  "ae98acea20372d5709c7c82743895acc5b1c11ed690d5257dbdad3970ccd22f5",
+                        "url":  "https://musicbrainz.org/ws/2/recording?query=recording%3A%22Que%20Resuenen%20En%20Si%C3%B3n%20Trompetas%22%20AND%20artist%3A%22Jorge%20Lozano%20%26%20Samuel%20Moena%22\u0026fmt=json\u0026limit=12",
+                        "status":  503,
+                        "reason":  "Service Temporarily Unavailable",
+                        "bytes":  83,
+                        "sha256":  "33767dc9cc0ca702c142c290a0c6cd36949b89d483c79adc2115f80fd59850c4"
+                    },
+                    {
+                        "key":  "af46b963f308fb0d11dc35c431dff61645e52e2dabe57494755d0587dabad546",
+                        "url":  "https://musicbrainz.org/ws/2/recording?query=recording%3A%22Que%20Resuenen%20En%20Si%C3%B3n%20Trompetas%22%20AND%20artist%3A%22Jorge%20Lozano%22\u0026fmt=json\u0026limit=12",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  75,
+                        "sha256":  "b88eb24070695064fc8099fd222503ac13a1caa2733162381d18bf2701021450"
+                    },
+                    {
+                        "key":  "b0da707a6b5d1258304bd858d5951056b7821e2a213d584647f8141c057b9d30",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Jorge%20Lozano%20Que%20Resuenen%20En%20Si%C3%B3n%20Trompetas",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  42,
+                        "sha256":  "7f5ce663b726607eae2fde2a6dc438052ac0d1681e636de7cc3377c0bb77e047"
+                    },
+                    {
+                        "key":  "b2b254055bdf9fbc77a8e893c4702d340a12a22220ea6b0d0dbf9fe7fff51206",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Jorge%20Lozano%20%26%20Samuel%20Moena%20Lev%C3%A1ntate%2C%20Y%20S%C3%A1lvame",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  1242,
+                        "sha256":  "7e2c06da4df1850922f2d89e2d163f0e530ac9d6025e9dff780e4d07a3d8dbd0"
+                    },
+                    {
+                        "key":  "b43dc6f2eb84d027999daa2fcadf211f4829b3efc6be466d5bfaf7820c1846d2",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Marcos%20Witt%2004.%20Marcos%20Witt%20-%20Es%20por%20Ti%2025%20Conmemorativo%20%28Versi%C3%B3n%20extendida%29",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  21,
+                        "sha256":  "93fd5b4feec7a9fd7bd879aabf27c59c8638cfeb001d4a78c2fc033d5b813868"
+                    },
+                    {
+                        "key":  "b65f14e7e75ffc628c712e1bdebe1f6436b542690eeaa49ceae67052277f1aab",
+                        "url":  "https://api.discogs.com/releases/13950448",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  15728,
+                        "sha256":  "48478008c89091d8df478ca371f61b766186d55be29fff6b9c3b6b05bea9cc69"
+                    },
+                    {
+                        "key":  "b77e9db71567e5110ca8044982ec3263a396a9502cf59e8238a9e143fac03c75",
+                        "url":  "https://api.deezer.com/album/773612031",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  20967,
+                        "sha256":  "88dfc89052e54db037099fd7a82fa05361c962391db66deb5d99cab2c0b5d5e8"
+                    },
+                    {
+                        "key":  "bbb73ec011a821914ba828b7d30b39e73d535ea791312ce6170c2f3939392e84",
+                        "url":  "https://musicbrainz.org/ws/2/recording?query=recording%3A%2201.%20Marcos%20Witt%20-%20Preludio%20Conmemorativo%20%28Instrumental%29%22%20AND%20artist%3A%22Marcos%20Witt%22\u0026fmt=json\u0026limit=12",
+                        "status":  503,
+                        "reason":  "Service Temporarily Unavailable",
+                        "bytes":  83,
+                        "sha256":  "33767dc9cc0ca702c142c290a0c6cd36949b89d483c79adc2115f80fd59850c4"
+                    },
+                    {
+                        "key":  "bc5951d52e5cf2eac0e1c09541c2e6f67009e6c01623b324da8871a02ee042c8",
+                        "url":  "https://api.deezer.com/album/907268022",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  41941,
+                        "sha256":  "68272c623a76682f84b73b1e43859f3439d3ae8f63a622e886cf0dae249bb22a"
+                    },
+                    {
+                        "key":  "bdb4870e0671c7908a4e89dbb4514b65a66acc72bd6ec6785e88c5c6c5fa5ae5",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Jorge%20Lozano%20Que%20Resuenen%20En%20Si%C3%B3n%20Trompetas",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  21,
+                        "sha256":  "93fd5b4feec7a9fd7bd879aabf27c59c8638cfeb001d4a78c2fc033d5b813868"
+                    },
+                    {
+                        "key":  "c4fa0faeb5764ac7d62a889e30b5793ae5ec913a3a272e1485cff0948deb78c2",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Jorge%20Lozano%20Que%20Resuenen%20En%20Si%C3%B3n%20Trompetas%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  42,
+                        "sha256":  "7f5ce663b726607eae2fde2a6dc438052ac0d1681e636de7cc3377c0bb77e047"
+                    },
+                    {
+                        "key":  "c813e3c620c2a8819d336ffa81bfdcfedcc755adae3f5856b3b10fc6a8bb4d43",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Jorge%20Lozano%20El%20Dios%20De%20Israel%20Es%20Poderoso%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  21,
+                        "sha256":  "93fd5b4feec7a9fd7bd879aabf27c59c8638cfeb001d4a78c2fc033d5b813868"
+                    },
+                    {
+                        "key":  "cc752b5bb513287424a831cb324f14afc0f22c58290c1c829d9c836761ad011b",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Marcos%20Witt%2002.%20Marcos%20Witt%20-%20Canci%C3%B3n%20a%20Dios",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  9121,
+                        "sha256":  "1de622cc6f7c734ffb33f0fb68f68e4711080bf2e939385df12e18ee60dc5dce"
+                    },
+                    {
+                        "key":  "ced8e889f43d8eb298aa4d5411698895bed87d463aebc413ffca019598953fc6",
+                        "url":  "https://musicbrainz.org/ws/2/recording?query=recording%3A%22Avivamiento%20En%20Mi%20Pa%C3%ADs%22%20AND%20artist%3A%22Jorge%20Lozano%20%26%20Samuel%20Moena%22\u0026fmt=json\u0026limit=12",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  75,
+                        "sha256":  "0c8049551569de96c871d75def8a18a234761ac4e797ef7d0fdb213ecc4430ee"
+                    },
+                    {
+                        "key":  "cefc57a48baa652b323f6b057dbc6fe2d393dad5bc1ad2a37eabb8d0a95c615d",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Conjunto%20Bernal%20El%20Fin%20del%20Mundo",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  32104,
+                        "sha256":  "da6c8c638732390b9f530b20dca627b85d4aab32ea9fe4e8805843f0df20a905"
+                    },
+                    {
+                        "key":  "d0de0b46dc6fb952df468390944f162105dc01ee30793cd0300ddf8bc5ace89b",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Jorge%20Lozano%20%26%20Samuel%20Moena%20El%20Dios%20De%20Israel%20Es%20Poderoso%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  1242,
+                        "sha256":  "7e2c06da4df1850922f2d89e2d163f0e530ac9d6025e9dff780e4d07a3d8dbd0"
+                    },
+                    {
+                        "key":  "d2ec0038278be6aee6c816b677c2482527a3249c4026757b6ce49bb512fb4260",
+                        "url":  "https://itunes.apple.com/lookup?id=1101426405\u0026entity=song\u0026limit=200",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  14825,
+                        "sha256":  "b0afb4eafef7cd07f2acc9e9c24d85139ce93b6a49fc11b45cff04e4785c7dbe"
+                    },
+                    {
+                        "key":  "d49fd42d0142e420f93ca9997cb5345c637ae0010f6f47da9c2d1445a081faa2",
+                        "url":  "https://itunes.apple.com/lookup?id=1800036967\u0026entity=song\u0026limit=200",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  23713,
+                        "sha256":  "62af5556ae59e81f4dcc420695f99e5fdc443b6cfced8552853be4824ed45b0c"
+                    },
+                    {
+                        "key":  "d5ecdde4a9adc39c47706cacaf8f4010a10dd41df7f645efe59514c332928e73",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Marcos%20Witt%2001.%20Marcos%20Witt%20-%20Preludio%20Conmemorativo%20%28Instrumental%29",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  81,
+                        "sha256":  "f3c558c5e544d0f7bdf846fc71d2a48bc4753f0beb501b34d9ce02576b7d1fb8"
+                    },
+                    {
+                        "key":  "d61c0333e9fd54d7f4121d83281f40e5dccf70d41b571b50a871266702d8394b",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Marcos%20Witt%2003.%20Marcos%20Witt%20-%20Motivo%20de%20mi%20Canci%C3%B3n",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  10516,
+                        "sha256":  "e3e8d137a92be4ee90e95cb6c581a8bcf712c3f4ddf02ba6e3f7f29404e53d49"
+                    },
+                    {
+                        "key":  "da246541400684dfe139b93af600fdba988759fe2601808beb4f6bacfc9d5ed6",
+                        "url":  "https://musicbrainz.org/ws/2/recording?query=recording%3A%22El%20Dios%20De%20Israel%20Es%20Poderoso%22%20AND%20artist%3A%22Jorge%20Lozano%20%26%20Samuel%20Moena%22\u0026fmt=json\u0026limit=12",
+                        "status":  503,
+                        "reason":  "Service Temporarily Unavailable",
+                        "bytes":  83,
+                        "sha256":  "33767dc9cc0ca702c142c290a0c6cd36949b89d483c79adc2115f80fd59850c4"
+                    },
+                    {
+                        "key":  "dce07988b8b22f1d49244efdf7d534d3cb495137ced3a79b04c009aaec89d71e",
+                        "url":  "https://api.discogs.com/releases/9576224",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  5739,
+                        "sha256":  "ef0473702965e520f4eb4924cab377a556dfcc7e919c41781b199dc39b768f7f"
+                    },
+                    {
+                        "key":  "dd925d7bcda0a1f29e6f277d71d8ab160be806fe0062597cf31e0db17227298f",
+                        "url":  "https://musicbrainz.org/ws/2/recording?query=recording%3A%2203.%20Marcos%20Witt%20-%20Motivo%20de%20mi%20Canci%C3%B3n%22%20AND%20artist%3A%22Marcos%20Witt%22\u0026fmt=json\u0026limit=12",
+                        "status":  503,
+                        "reason":  "Service Temporarily Unavailable",
+                        "bytes":  83,
+                        "sha256":  "33767dc9cc0ca702c142c290a0c6cd36949b89d483c79adc2115f80fd59850c4"
+                    },
+                    {
+                        "key":  "de780b80be26f95861cb80a39bf3e81468462ba836803ef50661806c1a9a2d26",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Conjunto%20Bernal%20Cantico%20Nuevo",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  81,
+                        "sha256":  "f3c558c5e544d0f7bdf846fc71d2a48bc4753f0beb501b34d9ce02576b7d1fb8"
+                    },
+                    {
+                        "key":  "dfdd1da1492c9e1ecd31d1d6feed14977d81381b33a0737d438abdc06fe0e769",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Jorge%20Lozano%20%26%20Samuel%20Moena%20Lev%C3%A1ntate%2C%20Y%20S%C3%A1lvame",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  42,
+                        "sha256":  "7f5ce663b726607eae2fde2a6dc438052ac0d1681e636de7cc3377c0bb77e047"
+                    },
+                    {
+                        "key":  "e2a70d36d737044fb8b79cb06e726daa462773cdcc58a1a1efe73042d17ec390",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Jorge%20Lozano%20%26%20Samuel%20Moena%20Que%20Resuenen%20En%20Si%C3%B3n%20Trompetas",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  1242,
+                        "sha256":  "7e2c06da4df1850922f2d89e2d163f0e530ac9d6025e9dff780e4d07a3d8dbd0"
+                    },
+                    {
+                        "key":  "e32df1479bc464eecd0550854c6044241f0c207f24de7a27abee24d52bfee482",
+                        "url":  "https://musicbrainz.org/ws/2/recording?query=recording%3A%22Cantico%20Nuevo%22%20AND%20artist%3A%22Conjunto%20Bernal%22\u0026fmt=json\u0026limit=12",
+                        "status":  503,
+                        "reason":  "Service Temporarily Unavailable",
+                        "bytes":  83,
+                        "sha256":  "33767dc9cc0ca702c142c290a0c6cd36949b89d483c79adc2115f80fd59850c4"
+                    },
+                    {
+                        "key":  "e41a8929a67cd72afa4c1e467c11c04fee4624b24405872e87a3d68044cf0950",
+                        "url":  "https://api.deezer.com/search?limit=15\u0026q=Jorge%20Lozano%20El%20Dios%20De%20Israel%20Es%20Poderoso",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  21,
+                        "sha256":  "93fd5b4feec7a9fd7bd879aabf27c59c8638cfeb001d4a78c2fc033d5b813868"
+                    },
+                    {
+                        "key":  "e58fa1e43ee0cc845f063523e634d193a7a6d066b66f7575ea120bdc4bc096fc",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Conjunto%20Bernal%20Cantico%20Nuevo%20El%20Fin%20del%20Mundo",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  81,
+                        "sha256":  "f3c558c5e544d0f7bdf846fc71d2a48bc4753f0beb501b34d9ce02576b7d1fb8"
+                    },
+                    {
+                        "key":  "e6c04fb4407289a0ba2ac6b8f259dc445c9fe28c15b71de2d22ffedcff57fc89",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Jorge%20Lozano%20%26%20Samuel%20Moena%20Que%20Resuenen%20En%20Si%C3%B3n%20Trompetas%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  42,
+                        "sha256":  "7f5ce663b726607eae2fde2a6dc438052ac0d1681e636de7cc3377c0bb77e047"
+                    },
+                    {
+                        "key":  "eaf6fb2344501eeb661bcd77ea803ddc7ecdbde2c5b09e0909d1222f67dc41b7",
+                        "url":  "https://musicbrainz.org/ws/2/recording?query=recording%3A%22El%20Cordero%20Inmolado%22%20AND%20artist%3A%22Conjunto%20Bernal%22\u0026fmt=json\u0026limit=12",
+                        "status":  503,
+                        "reason":  "Service Temporarily Unavailable",
+                        "bytes":  83,
+                        "sha256":  "33767dc9cc0ca702c142c290a0c6cd36949b89d483c79adc2115f80fd59850c4"
+                    },
+                    {
+                        "key":  "eb7d4271d00268df4f3249dc5c530b2f46af638bee514855009157a8775888b8",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Marcos%20Witt%2025%20Conmemorativo%20%28Versi%C3%B3n%20extendida%29",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  24845,
+                        "sha256":  "d573763d75f55d3fa5f2aaf55ec1d49843a3adbbf2a44f1806e0eaa0d4ffd696"
+                    },
+                    {
+                        "key":  "eb91e74e6f53e975c6f8bcd5fc63bbd0bcc9138e134ebb7a7e9736d12803d8be",
+                        "url":  "https://api.discogs.com/releases/28068958",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  62758,
+                        "sha256":  "667faaf7adf5367c12dbca98dfa10e10a06195de78f04367fae05d29fedd4fcb"
+                    },
+                    {
+                        "key":  "ec032b5ec396345a188189fd32d85b3bc46543f30456a5e8f7e572e7ab24ac02",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Jorge%20Lozano%20%26%20Samuel%20Moena%20Avivamiento%20En%20Mi%20Pa%C3%ADs%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  42,
+                        "sha256":  "7f5ce663b726607eae2fde2a6dc438052ac0d1681e636de7cc3377c0bb77e047"
+                    },
+                    {
+                        "key":  "ec43c1e20eed3008a37416ec83ab4ed15e1d8b71b61616dd26d3fb8372930c59",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Conjunto%20Bernal%20Con%20Cristo%20En%20La%20Familia%20El%20Fin%20del%20Mundo",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  22635,
+                        "sha256":  "1c4b03f5b8688a06d5a3b0afcee4c56cbcad2374de618ec672b32ac7f1a11b9c"
+                    },
+                    {
+                        "key":  "ef520fae78aa388bb3cb8d218bce60ceb3aa5503aa3eca587e2482531e4e9419",
+                        "url":  "https://api.discogs.com/releases/24656369",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  6793,
+                        "sha256":  "4738fa483d0a13f12f003b2249626364b3e3ee8341e1a7ba2446ffdc066dd58f"
+                    },
+                    {
+                        "key":  "f220573d431008c6ece43924d8bcb5187ec2c7319e147b02ceecbdd2d143d34e",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Conjunto%20Bernal%20El%20Cordero%20Inmolado%20El%20Fin%20del%20Mundo",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  1557,
+                        "sha256":  "fdfb7495b8343c769a3e6253ef84d2ee9b0a613e2a7f6d4873769c2ca3061954"
+                    },
+                    {
+                        "key":  "f53536fd2223ef30f86f07f2fd82759d1de34239579432a9924ac5a5a79d7e9f",
+                        "url":  "https://api.discogs.com/releases/38247150",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  8371,
+                        "sha256":  "f6fc62d4d49766d85237690b1cf21c9feaf23d1409be588359464ab204f595e2"
+                    },
+                    {
+                        "key":  "f5fb3218a1fb98518e5aa59413cd32622705ca9335c5ac10dfa8cce887b3b800",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Jorge%20Lozano%20%26%20Samuel%20Moena%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  42,
+                        "sha256":  "7f5ce663b726607eae2fde2a6dc438052ac0d1681e636de7cc3377c0bb77e047"
+                    },
+                    {
+                        "key":  "f69f3de48d366869ec4b5b8abc64a48b330c04c3fe6b7432d471b13b12e40cd9",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Jorge%20Lozano%20%26%20Samuel%20Moena%20Que%20Resuenen%20En%20Si%C3%B3n%20Trompetas%20Celebrad",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  1242,
+                        "sha256":  "7e2c06da4df1850922f2d89e2d163f0e530ac9d6025e9dff780e4d07a3d8dbd0"
+                    },
+                    {
+                        "key":  "f779a98592350178c8db9ad701ee37a252774485eb9d925076b5ee595813aeee",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Marcos%20Witt%2004.%20Marcos%20Witt%20-%20Es%20por%20Ti%2025%20Conmemorativo%20%28Versi%C3%B3n%20extendida%29",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  81,
+                        "sha256":  "f3c558c5e544d0f7bdf846fc71d2a48bc4753f0beb501b34d9ce02576b7d1fb8"
+                    },
+                    {
+                        "key":  "fb4c10fbd98302258bf98a195d91c31d524860d3ffb93a03d8a0c5b25177d229",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Conjunto%20Bernal%20Con%20Cristo%20En%20La%20Familia",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  22845,
+                        "sha256":  "f1e47b60bdc842e0171d4f6cff01cf95fed15c72cf893e740c8beb40ed9e5fbb"
+                    },
+                    {
+                        "key":  "fb4f529556e7ba77b1a08cbe557908bcfe26101ff231fd2ba11e934d82eb7bcc",
+                        "url":  "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Conjunto%20Bernal%20A%C3%B1os%20Mi%20Alma%20En%20Vanidad%20Vivio%20El%20Fin%20del%20Mundo",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  81,
+                        "sha256":  "f3c558c5e544d0f7bdf846fc71d2a48bc4753f0beb501b34d9ce02576b7d1fb8"
+                    },
+                    {
+                        "key":  "fcb9f9a0dba3f2836059b763249a84d7f77a0ce55bc83812f19c7ad2ed10b2e4",
+                        "url":  "https://itunes.apple.com/search?entity=song\u0026limit=15\u0026term=Conjunto%20Bernal%20El%20Cordero%20Inmolado",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  1557,
+                        "sha256":  "fdfb7495b8343c769a3e6253ef84d2ee9b0a613e2a7f6d4873769c2ca3061954"
+                    },
+                    {
+                        "key":  "ff4a8f4bdfb0c9809113039df3575b3bf4dab262d414f62cec1e2691fc9e678d",
+                        "url":  "https://itunes.apple.com/lookup?id=684866762\u0026entity=song\u0026limit=200",
+                        "status":  200,
+                        "reason":  "OK",
+                        "bytes":  15913,
+                        "sha256":  "92e67fc516947763e300bbc5930c77d6cc04957f9d6521cc33a2a852fb3c476a"
+                    }
+                ]
+}

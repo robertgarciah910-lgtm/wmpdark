@@ -1,0 +1,8 @@
+{
+  "url": "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Marcos%20Witt%2002.%20Marcos%20Witt%20-%20Canci%C3%B3n%20a%20Dios",
+  "status": 200,
+  "reason": "OK",
+  "bytes": 9121,
+  "sha256": "1de622cc6f7c734ffb33f0fb68f68e4711080bf2e939385df12e18ee60dc5dce",
+  "stamp": "2026-12-12T13:58:59"
+}

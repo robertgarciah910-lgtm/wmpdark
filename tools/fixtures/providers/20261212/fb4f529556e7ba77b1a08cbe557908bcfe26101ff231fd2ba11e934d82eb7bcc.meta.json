@@ -1,0 +1,8 @@
+{
+  "url": "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Conjunto%20Bernal%20A%C3%B1os%20Mi%20Alma%20En%20Vanidad%20Vivio%20El%20Fin%20del%20Mundo",
+  "status": 200,
+  "reason": "OK",
+  "bytes": 81,
+  "sha256": "f3c558c5e544d0f7bdf846fc71d2a48bc4753f0beb501b34d9ce02576b7d1fb8",
+  "stamp": "2026-12-12T13:59:44"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://musicbrainz.org/ws/2/recording?query=recording%3A%2202.%20Marcos%20Witt%20-%20Canci%C3%B3n%20a%20Dios%22%20AND%20artist%3A%22Marcos%20Witt%22\u0026fmt=json\u0026limit=12",
+  "status": 200,
+  "reason": "OK",
+  "bytes": 75,
+  "sha256": "c06e334093052d65c6fee48ee5200e85db675ccca7382ad48cfa00510ffd5cab",
+  "stamp": "2026-12-12T13:59:03"
+}

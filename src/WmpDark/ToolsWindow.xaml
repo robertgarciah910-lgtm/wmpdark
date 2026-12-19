@@ -1,0 +1,1150 @@
+﻿<Window x:Class="WmpDark.ToolsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Tools - Media Player Dark"
+        Height="780" Width="1060"
+        MinHeight="620" MinWidth="920"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        Background="{DynamicResource BgBrush}"
+        Foreground="{DynamicResource TextBrush}"
+        FontFamily="Segoe UI"
+        TextOptions.TextFormattingMode="Display"
+        UseLayoutRounding="True"
+        Closed="Window_Closed">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="38" ResizeBorderThickness="6" GlassFrameThickness="0"
+                      CornerRadius="0" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="38" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border x:Name="TitleBar" Grid.Row="0" Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource BorderBrush2}" BorderThickness="0,0,0,1"
+                MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="14,0,0,0">
+                    <Border Width="3" Height="14" CornerRadius="1.5" Background="{DynamicResource AccentBrush}" />
+                    <TextBlock Text="TOOLS" FontSize="11" FontWeight="SemiBold" Margin="9,0,0,0"
+                               VerticalAlignment="Center" />
+                    <TextBlock Text="METADATA · DSP · LIBRARY" FontSize="10" Foreground="{DynamicResource TextDimBrush}"
+                               Margin="10,0,0,0" VerticalAlignment="Center" />
+                </StackPanel>
+
+                <Button Grid.Column="1" Style="{StaticResource CloseButton}" HorizontalAlignment="Right"
+                        Click="Close_Click" ToolTip="Close"
+                        WindowChrome.IsHitTestVisibleInChrome="True">
+                    <TextBlock Text="&#xE8BB;" FontFamily="{StaticResource IconFont}" FontSize="10" />
+                </Button>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="182" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" BorderBrush="{DynamicResource BorderBrush2}" BorderThickness="0,0,1,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <ListBox x:Name="ToolNav" Background="Transparent" BorderThickness="0"
+                             ItemContainerStyle="{StaticResource NavItemStyle}"
+                             SelectionChanged="ToolNav_SelectionChanged"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             Margin="0,8,0,0">
+                        <ListBoxItem Content="Tag &amp; metadata" />
+                        <ListBoxItem Content="Equalizer" />
+                        <ListBoxItem Content="Auto-organize" />
+                        <ListBoxItem Content="Duplicates" />
+                        <ListBoxItem Content="Volume leveling" />
+                        <ListBoxItem Content="Missing files" />
+                        <ListBoxItem Content="Collections" />
+                        <ListBoxItem Content="Media sharing" />
+                        <ListBoxItem Content="CD metadata (freedb)" />
+                        <ListBoxItem Content="Album check" />
+                        <ListBoxItem Content="Tag assistant" />
+                        <ListBoxItem Content="Settings" />
+                    </ListBox>
+
+                    <TextBlock Grid.Row="1" Text="WmpDark 2.0" FontSize="10" Foreground="{DynamicResource GhostBrush}"
+                               Margin="14,0,0,12" />
+                </Grid>
+            </Border>
+
+            <Grid Grid.Column="1" Margin="22,16,22,18">
+
+                <!-- ==================== TAG ==================== -->
+                <Grid x:Name="TagPanel">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0">
+                        <TextBlock Text="Tags, artwork and metadata sources" FontSize="17" />
+                        <TextBlock Text="Write tags with TagLib#, fetch matches from MusicBrainz, Discogs, the local label catalogue, iTunes, Deezer and AcoustID."
+                                   FontSize="11" Foreground="{DynamicResource TextDimBrush}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <Border Grid.Row="1" Style="{StaticResource CardBorder}" Margin="0,12,0,12" Padding="10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="TagPathText" Text="No file selected" FontSize="11.5"
+                                       Foreground="{DynamicResource TextDimBrush}" VerticalAlignment="Center"
+                                       TextTrimming="CharacterEllipsis" Margin="4,0,10,0" />
+                            <Button Grid.Column="1" Style="{StaticResource ToolButton}" Content="Use playing track"
+                                    Click="TagUseCurrent_Click" />
+                            <Button Grid.Column="2" Style="{StaticResource ToolButton}" Content="Browse file…"
+                                    Click="TagBrowse_Click" />
+                        </Grid>
+                    </Border>
+
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="392" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource CardBorder}">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                <StackPanel>
+                                    <TextBlock Text="FIELDS" FontSize="10" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,10" />
+
+                                    <TextBlock Text="Title" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,3" />
+                                    <TextBox x:Name="TagTitleBox" Style="{StaticResource DarkTextBox}" Height="27" Margin="0,0,0,8" />
+
+                                    <Grid Margin="0,0,0,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="10" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="Artist" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,3" />
+                                            <TextBox x:Name="TagArtistBox" Style="{StaticResource DarkTextBox}" Height="27" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="Album artist" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,3" />
+                                            <TextBox x:Name="TagAlbumArtistBox" Style="{StaticResource DarkTextBox}" Height="27" />
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Grid Margin="0,0,0,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="10" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="Album" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,3" />
+                                            <TextBox x:Name="TagAlbumBox" Style="{StaticResource DarkTextBox}" Height="27" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="Genre" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,3" />
+                                            <TextBox x:Name="TagGenreBox" Style="{StaticResource DarkTextBox}" Height="27" />
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="8" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="8" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="Year" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,3" />
+                                            <TextBox x:Name="TagYearBox" Style="{StaticResource DarkTextBox}" Height="27" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="Track" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,3" />
+                                            <TextBox x:Name="TagTrackBox" Style="{StaticResource DarkTextBox}" Height="27" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="4">
+                                            <TextBlock Text="Disc" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,3" />
+                                            <TextBox x:Name="TagDiscBox" Style="{StaticResource DarkTextBox}" Height="27" />
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <CheckBox x:Name="TagCoverCheck" Style="{StaticResource DarkCheckBox}"
+                                              Content="Save cover as Folder.jpg" IsChecked="False" Margin="0,2,0,12"
+                                              ToolTip="Optional. Writes a cover image next to the music files." />
+
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Style="{StaticResource AccentButton}" Content="Write tags" Click="TagWrite_Click" Height="30" />
+                                        <Button Style="{StaticResource ToolButton}" Content="Reload" Click="TagReload_Click" Margin="8,0,0,0" />
+                                    </StackPanel>
+
+                                    <TextBlock x:Name="TagWriteStatus" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}"
+                                               TextWrapping="Wrap" Margin="0,8,0,0" />
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Border>
+
+                        <Border Grid.Column="2" Style="{StaticResource CardBorder}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Text="SOURCES" FontSize="10" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,8" />
+                                <StackPanel Grid.Row="1" Margin="0,0,0,8">
+                                    <TextBlock x:Name="MetaModeNote" FontSize="10" Foreground="{DynamicResource FaintBrush}"
+                                               TextWrapping="Wrap" Margin="0,0,0,6" Visibility="Collapsed" />
+                                    <WrapPanel>
+                                    <CheckBox x:Name="ProvMb" Style="{StaticResource DarkCheckBox}" Content="MusicBrainz" IsChecked="True" Margin="0,0,14,6" />
+                                    <CheckBox x:Name="ProvItunes" Style="{StaticResource DarkCheckBox}" Content="iTunes" IsChecked="True" Margin="0,0,14,6" />
+                                    <CheckBox x:Name="ProvDeezer" Style="{StaticResource DarkCheckBox}" Content="Deezer" IsChecked="True" Margin="0,0,14,6" />
+                                    <CheckBox x:Name="ProvDiscogs" Style="{StaticResource DarkCheckBox}" Content="Discogs" IsChecked="True" Margin="0,0,14,6" />
+                                    <CheckBox x:Name="ProvAcoustId" Style="{StaticResource DarkCheckBox}" Content="AcoustID" Margin="0,0,14,6" />
+                                    <CheckBox x:Name="ProvCatalog" Style="{StaticResource DarkCheckBox}" Content="Local catalog" IsChecked="True" Margin="0,0,14,6" />
+                                    </WrapPanel>
+                                </StackPanel>
+
+                                <Grid Grid.Row="2" Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Button x:Name="TagSearchBtn" Style="{StaticResource AccentButton}" Content="Search metadata"
+                                            Click="TagSearch_Click" Height="30" />
+                                    <Button x:Name="TagBatchBtn" Grid.Column="1" Style="{StaticResource ToolButton}"
+                                            Content="Auto-tag selection" Click="TagBatch_Click" Margin="8,0,0,0" />
+                                    <Button Grid.Column="2" Style="{StaticResource ToolButton}"
+                                            Content="Missing disc…" Click="OpenMissingDisc_Click" Margin="8,0,0,0"
+                                            ToolTip="Search a disc that is not in the library; nothing is written." />
+                                    <TextBlock x:Name="TagStatusText" Grid.Column="3" FontSize="10.5"
+                                               Foreground="{DynamicResource TextDimBrush}" VerticalAlignment="Center"
+                                               Margin="10,0,0,0" TextTrimming="CharacterEllipsis" />
+                                </Grid>
+
+                                <ListBox x:Name="TagResults" Grid.Row="3" Background="Transparent" BorderThickness="0"
+                                         ItemContainerStyle="{StaticResource ToolListBoxItem}"
+                                         SelectionChanged="TagResults_SelectionChanged"
+                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="64" />
+                                                    <ColumnDefinition Width="78" />
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0">
+                                                    <TextBlock Text="{Binding Display}" FontSize="12"
+                                                               Foreground="{DynamicResource TextBrush}"
+                                                               TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Text="{Binding Detail}" FontSize="10"
+                                                               Foreground="{DynamicResource MetaBrush}" Margin="0,2,0,0" />
+                                                    <TextBlock Text="{Binding FacetLine}" FontSize="9.5"
+                                                               Foreground="{DynamicResource FaintBrush}" Margin="0,1,0,0"
+                                                               TextTrimming="CharacterEllipsis" />
+                                                </StackPanel>
+                                                <TextBlock Grid.Column="1" Text="{Binding ScoreText}" FontSize="10.5"
+                                                           Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"
+                                                           TextAlignment="Right" Margin="0,0,8,0" />
+                                                <TextBlock Grid.Column="2" Text="{Binding Provider}" FontSize="10"
+                                                           Foreground="{DynamicResource TextDimBrush}" VerticalAlignment="Center" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+
+                                <StackPanel Grid.Row="4" Orientation="Horizontal" Margin="0,8,0,0">
+                                    <Button x:Name="TagApplyBtn" Style="{StaticResource ToolButton}"
+                                            Content="Use selected match" Click="TagApply_Click" />
+                                    <TextBlock Text="Selecting a match fills the fields; nothing is written until you save."
+                                               FontSize="10" Foreground="{DynamicResource FaintBrush}" VerticalAlignment="Center"
+                                               Margin="8,0,0,0" TextWrapping="Wrap" MaxWidth="360" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Grid>
+
+                <!-- ==================== EQ ==================== -->
+                <Grid x:Name="EqPanel" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0">
+                        <TextBlock Text="10-band equalizer" FontSize="17" />
+                        <TextBlock Text="Real biquad filters in the native audio path. WMP's hosted control exposes no EQ, so this works when audio plays through the native engine."
+                                   FontSize="11" Foreground="{DynamicResource TextDimBrush}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <Grid Grid.Row="2" Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="190" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource CardBorder}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Text="PRESETS" FontSize="10" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,8" />
+                                <ListBox x:Name="EqPresetList" Grid.Row="1" Background="Transparent" BorderThickness="0"
+                                         ItemContainerStyle="{StaticResource ToolListBoxItem}"
+                                         SelectionChanged="EqPreset_SelectionChanged"
+                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
+
+                                <StackPanel Grid.Row="2" Margin="0,8,0,0">
+                                    <CheckBox x:Name="EqEnabledCheck" Style="{StaticResource DarkCheckBox}"
+                                              Content="Enable equalizer" Margin="0,0,0,10"
+                                              Checked="EqEnabled_Changed" Unchecked="EqEnabled_Changed" />
+                                    <Button Style="{StaticResource ToolButton}" Content="Save current as preset"
+                                            Click="EqSavePreset_Click" HorizontalAlignment="Left" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border Grid.Column="2" Style="{StaticResource CardBorder}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="Preamp" FontSize="11" Foreground="{DynamicResource TextDimBrush}"
+                                               VerticalAlignment="Center" Margin="0,0,12,0" />
+                                    <Slider x:Name="EqPreampSlider" Grid.Column="1" Style="{StaticResource FlatSlider}"
+                                            Minimum="-15" Maximum="15" Value="0" VerticalAlignment="Center"
+                                            ValueChanged="EqPreamp_Changed" Width="240" HorizontalAlignment="Left" />
+                                    <TextBlock x:Name="EqPreampText" Grid.Column="2" Text="0 dB" FontSize="11"
+                                               Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center"
+                                               FontFamily="Consolas" Width="52" TextAlignment="Right" />
+                                </Grid>
+
+                                <UniformGrid x:Name="EqBands" Grid.Row="2" Columns="10" Margin="0,16,0,8"
+                                             VerticalAlignment="Center" />
+
+                                <TextBlock Grid.Row="3" Text="-15 dB … +15 dB. Boosting several bands can clip; lower the preamp to compensate."
+                                           FontSize="10" Foreground="{DynamicResource FaintBrush}" TextWrapping="Wrap" Margin="0,0,0,8" />
+
+                                <Grid Grid.Row="4">
+                                    <Button Style="{StaticResource ToolButton}" Content="Reset to flat" Click="EqReset_Click" HorizontalAlignment="Left" />
+                                    <TextBlock x:Name="EqStatusText" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}"
+                                               HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Grid>
+
+                <!-- ==================== ORGANIZE ==================== -->
+                <Grid x:Name="OrganizePanel" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0">
+                        <TextBlock Text="Auto-organize files" FontSize="17" />
+                        <TextBlock Text="Rename and move files into folders built from their tags. Preview first; the move only happens when you confirm."
+                                   FontSize="11" Foreground="{DynamicResource TextDimBrush}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <Border Grid.Row="1" Style="{StaticResource CardBorder}" Margin="0,12,0,0">
+                        <StackPanel>
+                            <TextBlock Text="FOLDER PATTERN" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,6" />
+                            <TextBox x:Name="OrgTemplateBox" Style="{StaticResource DarkTextBox}" Height="28" />
+
+                            <TextBlock Text="Tokens: {Artist} {AlbumArtist} {Album} {Title} {Genre} {Year} {Track} {Track:00} {Disc} {Disc:00}"
+                                       FontSize="10" Foreground="{DynamicResource FaintBrush}" Margin="0,6,0,10" TextWrapping="Wrap" />
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="DESTINATION ROOT" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,6" />
+                                    <TextBox x:Name="OrgRootBox" Style="{StaticResource DarkTextBox}" Height="28" />
+                                </StackPanel>
+                                <Button Grid.Column="1" Style="{StaticResource ToolButton}" Content="Browse…"
+                                        Click="OrgBrowse_Click" VerticalAlignment="Bottom" Margin="8,0,0,0" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Grid Grid.Row="2" Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Button Style="{StaticResource AccentButton}" Content="Preview" Click="OrgPreview_Click" Height="30" />
+                        <Button x:Name="OrgApplyBtn" Grid.Column="1" Style="{StaticResource ToolButton}" Content="Organize"
+                                Click="OrgApply_Click" IsEnabled="False" Margin="8,0,0,0" />
+                        <CheckBox x:Name="OrgCopyCheck" Grid.Column="2" Style="{StaticResource DarkCheckBox}"
+                                  Content="Copy instead of move" Margin="14,0,0,0" VerticalAlignment="Center" />
+                        <TextBlock x:Name="OrgScopeText" Grid.Column="3" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}"
+                                   HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+
+                    <Border Grid.Row="3" Style="{StaticResource CardBorder}" Margin="0,10,0,10" Padding="8">
+                        <ListBox x:Name="OrgList" Background="Transparent" BorderThickness="0"
+                                 ItemContainerStyle="{StaticResource ToolListBoxItem}"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Display}" FontSize="11" TextTrimming="CharacterEllipsis"
+                                                   Foreground="{DynamicResource TextBrush}" />
+                                        <TextBlock Text="{Binding Note}" FontSize="9.5" Foreground="{DynamicResource MetaBrush}" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Border>
+
+                    <TextBlock x:Name="OrgStatusText" Grid.Row="4" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}"
+                               TextWrapping="Wrap" />
+                </Grid>
+
+                <!-- ==================== DUPLICATES ==================== -->
+                <Grid x:Name="DuplicatesPanel" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0">
+                        <TextBlock Text="Duplicate finder" FontSize="17" />
+                        <TextBlock Text="Compares tags (title, artist, near-identical duration) and audio (length plus a head/tail hash) to find copies of the same track. Anything that spans differently titled albums is listed as a different version and cannot be deleted; duplicates are only counted inside one album, or when both folders hold the same album."
+                                   FontSize="11" Foreground="{DynamicResource TextDimBrush}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <Grid Grid.Row="1" Margin="0,12,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="DupScanBtn" Style="{StaticResource AccentButton}" Content="Scan library" Click="DupScan_Click" Height="30" />
+                        <Button x:Name="DupDeleteBtn" Grid.Column="1" Style="{StaticResource ToolButton}"
+                                Content="Move checked to Recycle Bin" Click="DupDelete_Click" IsEnabled="False" Margin="8,0,0,0" />
+                        <TextBlock x:Name="DupStatusText" Grid.Column="2" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}"
+                                   VerticalAlignment="Center" HorizontalAlignment="Right" />
+                    </Grid>
+
+                    <Border Grid.Row="3" Style="{StaticResource CardBorder}" Padding="8">
+                        <ListBox x:Name="DupList" Background="Transparent" BorderThickness="0"
+                                 ItemContainerStyle="{StaticResource ToolListBoxItem}"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="0,2,0,8">
+                                        <TextBlock Text="{Binding Title}" FontSize="12" Foreground="{DynamicResource TextBrush}" />
+                                        <TextBlock Text="{Binding Detail}" FontSize="9.5" Foreground="{DynamicResource MetaBrush}" Margin="0,2,0,4" />
+                                        <ItemsControl ItemsSource="{Binding Files}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <CheckBox Style="{StaticResource DarkCheckBox}" IsChecked="{Binding Selected, Mode=TwoWay}"
+                                                              IsEnabled="{Binding CanDelete}"
+                                                              Margin="14,3,0,0">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBlock Text="{Binding Path}" FontSize="10.5"
+                                                                       Foreground="{DynamicResource TextDimBrush}"
+                                                                       TextTrimming="CharacterEllipsis" MaxWidth="640" />
+                                                            <TextBlock Text="{Binding SizeText}" FontSize="9.5"
+                                                                       Foreground="{DynamicResource FaintBrush}" Margin="8,0,0,0" />
+                                                        </StackPanel>
+                                                    </CheckBox>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Border>
+                </Grid>
+
+                <!-- ==================== SHARING ==================== -->
+                <!-- ==================== LEVELING ==================== -->
+                <Grid x:Name="LevelingPanel" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0">
+                        <TextBlock Text="Automatic volume leveling" FontSize="17" />
+                        <TextBlock Text="Measures each file's average level and peak, then stores one gain per track in the spirit of ReplayGain. The native engine applies it when the track starts, so quiet rips and loud masters play at the same volume."
+                                   FontSize="11" Foreground="{DynamicResource TextDimBrush}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <Border Grid.Row="1" Style="{StaticResource CardBorder}" Margin="0,12,0,10">
+                        <StackPanel>
+                            <TextBlock Text="PLAYBACK" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,8" />
+                            <CheckBox x:Name="LevelingApplyCheck" Style="{StaticResource DarkCheckBox}"
+                                      Content="Apply leveling during playback"
+                                      Checked="LevelingApply_Changed" Unchecked="LevelingApply_Changed" />
+                            <TextBlock Text="Target is a -18 dBFS average, no peak above -1 dBFS, boost capped at +12 dB and cut at -24 dB. Video and WMP-only formats are not affected."
+                                       FontSize="10" Foreground="{DynamicResource FaintBrush}" Margin="0,8,0,0" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="2" Style="{StaticResource CardBorder}" Margin="0,0,0,10">
+                        <StackPanel>
+                            <TextBlock Text="ANALYSIS" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,8" />
+                            <StackPanel Orientation="Horizontal">
+                                <Button x:Name="LevelingAllBtn" Style="{StaticResource AccentButton}" Content="Analyze library"
+                                        Click="LevelingAnalyzeAll_Click" />
+                                <Button x:Name="LevelingSelectedBtn" Style="{StaticResource ToolButton}" Content="Analyze selected"
+                                        Click="LevelingAnalyzeSelected_Click" Margin="8,0,0,0" />
+                                <Button x:Name="LevelingCancelBtn" Style="{StaticResource ToolButton}" Content="Cancel"
+                                        Click="LevelingCancel_Click" IsEnabled="False" Margin="8,0,0,0" />
+                                <Button Style="{StaticResource ToolButton}" Content="Clear results"
+                                        Click="LevelingClear_Click" Margin="8,0,0,0" />
+                            </StackPanel>
+                            <ProgressBar x:Name="LevelingProgress" Style="{StaticResource ThinProgress}"
+                                         Height="4" Maximum="100" Value="0" Margin="0,12,0,6" />
+                            <TextBlock x:Name="LevelingStatusText" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="3" Style="{StaticResource CardBorder}" Margin="0,0,0,10" Padding="8">
+                        <ListBox x:Name="LevelingList" Background="Transparent" BorderThickness="0"
+                                 ItemContainerStyle="{StaticResource ToolListBoxItem}"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
+                    </Border>
+
+                    <TextBlock x:Name="LevelingSummaryText" Grid.Row="4" FontSize="10.5"
+                               Foreground="{DynamicResource TextDimBrush}" TextWrapping="Wrap" />
+                </Grid>
+
+                <!-- ==================== MISSING FILES ==================== -->
+                <Grid x:Name="MissingPanel" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0">
+                        <TextBlock Text="Locate missing files" FontSize="17" />
+                        <TextBlock Text="Tracks in the index whose file has disappeared. Point the app at the folder the files moved to and it relinks by filename, preferring the same byte size."
+                                   FontSize="11" Foreground="{DynamicResource TextDimBrush}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <Border Grid.Row="1" Style="{StaticResource CardBorder}" Margin="0,12,0,10">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Button x:Name="MissingLocateBtn" Style="{StaticResource AccentButton}" Content="Locate folder…"
+                                        Click="MissingLocate_Click" />
+                                <Button x:Name="MissingRemoveBtn" Style="{StaticResource ToolButton}" Content="Remove from library"
+                                        Click="MissingRemove_Click" Margin="8,0,0,0" />
+                                <Button Style="{StaticResource ToolButton}" Content="Rescan"
+                                        Click="MissingRescan_Click" Margin="8,0,0,0" />
+                            </StackPanel>
+                            <TextBlock x:Name="MissingStatusText" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}"
+                                       Margin="0,10,0,0" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="2" Style="{StaticResource CardBorder}" Margin="0,0,0,10" Padding="8">
+                        <ListBox x:Name="MissingList" Background="Transparent" BorderThickness="0"
+                                 ItemContainerStyle="{StaticResource ToolListBoxItem}"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
+                    </Border>
+
+                    <TextBlock Grid.Row="3" FontSize="10" Foreground="{DynamicResource FaintBrush}" TextWrapping="Wrap"
+                               Text="Removing drops the entry from this app's index only; it never deletes a file. Relinking rewrites the stored path, so no re-scan is needed." />
+                </Grid>
+
+                <!-- ==================== COLLECTIONS ==================== -->
+                <Grid x:Name="CollectionsPanel" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0">
+                        <TextBlock Text="Custom collections" FontSize="17" />
+                        <TextBlock Text="Saved rules that filter the whole library, such as &quot;Genre contains rock&quot; plus &quot;Year at least 1970&quot;. Pick one from the Collection button in the library header."
+                                   FontSize="11" Foreground="{DynamicResource TextDimBrush}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <Border Grid.Row="1" Style="{StaticResource CardBorder}" Margin="0,12,0,10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="NAME" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextDimBrush}"
+                                       VerticalAlignment="Center" Margin="0,0,12,0" />
+                            <TextBox x:Name="ColNameBox" Grid.Column="1" Style="{StaticResource DarkTextBox}" Height="28"
+                                     TextChanged="ColName_TextChanged" />
+                        </Grid>
+                    </Border>
+
+                    <Grid Grid.Row="2" Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="190" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Style="{StaticResource CardBorder}" Padding="8">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <ListBox x:Name="CollectionsList" Background="Transparent" BorderThickness="0"
+                                         ItemContainerStyle="{StaticResource ToolListBoxItem}"
+                                         SelectionChanged="CollectionsList_SelectionChanged"
+                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
+                                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,8,0,0">
+                                    <Button Style="{StaticResource ToolButton}" Content="New" Click="ColNew_Click" />
+                                    <Button Style="{StaticResource ToolButton}" Content="Delete" Click="ColDelete_Click" Margin="6,0,0,0" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border Grid.Column="2" Style="{StaticResource CardBorder}" Padding="10">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                    <StackPanel x:Name="CollectionRulesPanel" />
+                                </ScrollViewer>
+                                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,8,0,0">
+                                    <Button Style="{StaticResource ToolButton}" Content="Add rule" Click="ColAddRule_Click" />
+                                </StackPanel>
+                                <TextBlock x:Name="CollectionSummaryText" Grid.Row="2" FontSize="10.5"
+                                           Foreground="{DynamicResource TextDimBrush}" Margin="0,8,0,0" TextWrapping="Wrap" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+
+                    <Grid Grid.Row="3">
+                        <StackPanel Orientation="Horizontal">
+                            <Button Style="{StaticResource AccentButton}" Content="Save collections" Click="ColSave_Click" Height="30" />
+                            <Button Style="{StaticResource ToolButton}" Content="Use in library" Click="ColApply_Click" Margin="8,0,0,0" />
+                        </StackPanel>
+                        <TextBlock x:Name="ColStatusText" FontSize="10.5" HorizontalAlignment="Right"
+                                   VerticalAlignment="Center" Foreground="{DynamicResource TextDimBrush}" />
+                    </Grid>
+                </Grid>
+
+                <Grid x:Name="SharePanel" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0">
+                        <TextBlock Text="Media sharing (DLNA)" FontSize="17" />
+                        <TextBlock Text="Windows' own UPnP/DLNA server is wmpnetwk.exe behind the WMPNetworkSvc service. This panel drives that service and its official configuration app."
+                                   FontSize="11" Foreground="{DynamicResource TextDimBrush}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <Border Grid.Row="1" Style="{StaticResource CardBorder}" Margin="0,12,0,0">
+                        <StackPanel>
+                            <TextBlock x:Name="ShareStatusText" Text="Checking…" FontSize="12.5" TextWrapping="Wrap" />
+                            <TextBlock x:Name="ShareFirewallText" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}" Margin="0,6,0,0" />
+                            <TextBlock x:Name="ShareNoteText" FontSize="10.5" Foreground="{DynamicResource MetaBrush}" Margin="0,10,0,0"
+                                       TextWrapping="Wrap" LineHeight="16"
+                                       Text="The service streams WMP's own library (the folders in WMP's library settings), not this app's index. Add the same folders in WMP Legacy before sharing." />
+                        </StackPanel>
+                    </Border>
+
+                    <WrapPanel Grid.Row="2" Margin="0,12,0,0">
+                        <Button Style="{StaticResource ToolButton}" Content="Refresh status" Click="ShareRefresh_Click" />
+                        <Button Style="{StaticResource AccentButton}" Content="Start sharing service" Click="ShareStart_Click" Height="30" Margin="6,0,0,0" />
+                        <Button Style="{StaticResource ToolButton}" Content="Sharing settings…" Click="ShareConfig_Click" Margin="6,0,0,0" />
+                        <Button Style="{StaticResource ToolButton}" Content="Network sharing center" Click="ShareNetwork_Click" Margin="6,0,0,0" />
+                        <Button Style="{StaticResource ToolButton}" Content="Open WMP Legacy" Click="ShareWmp_Click" Margin="6,0,0,0" />
+                    </WrapPanel>
+
+                    <Border Grid.Row="3" Style="{StaticResource CardBorder}" Margin="0,12,0,0">
+                        <StackPanel>
+                            <TextBlock Text="ABOUT THIS FEATURE" FontSize="10" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,8" />
+                            <TextBlock FontSize="11" Foreground="{DynamicResource TextDimBrush}" TextWrapping="Wrap" LineHeight="17"
+                                       Text="Starting a service requires administrator rights, so Windows shows its own UAC prompt. The service is stopped again by Windows when the machine idles; use Automatic startup in Services if you want it always on. Firewall rules for wmplayer.exe and wmpnetwk.exe are normally created by WMP; the count above shows whether they exist on this machine." />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- ==================== FREEDB ==================== -->
+                <Grid x:Name="FreedbPanel" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0">
+                        <TextBlock Text="CD metadata from GNUDB / freedb" FontSize="17" />
+                        <TextBlock Text="freedb shut down in 2020; GNUDB runs the same CDDB protocol. It is keyed by the disc's freedb ID, not by artist or title."
+                                   FontSize="11" Foreground="{DynamicResource TextDimBrush}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <Border Grid.Row="1" Style="{StaticResource CardBorder}" Margin="0,12,0,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="190" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="DISC ID (8 HEX)" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,6" />
+                                <TextBox x:Name="FreedbIdBox" Style="{StaticResource DarkTextBox}" Height="28" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="CATEGORY" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,6" />
+                                <TextBox x:Name="FreedbCategoryBox" Style="{StaticResource DarkTextBox}" Height="28" Text="rock" />
+                            </StackPanel>
+                            <Button x:Name="FreedbLookupBtn" Grid.Column="4" Style="{StaticResource AccentButton}" Content="Look up" Height="28"
+                                    Click="FreedbLookup_Click" VerticalAlignment="Bottom" />
+                            <TextBlock x:Name="FreedbStatusText" Grid.Column="5" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}"
+                                       VerticalAlignment="Center" Margin="12,0,0,0" TextWrapping="Wrap" />
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Row="3" Style="{StaticResource CardBorder}" Margin="0,10,0,10" Padding="8">
+                        <ListBox x:Name="FreedbList" Background="Transparent" BorderThickness="0"
+                                 ItemContainerStyle="{StaticResource ToolListBoxItem}"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
+                    </Border>
+
+                    <StackPanel Grid.Row="4" Orientation="Horizontal">
+                        <Button x:Name="FreedbWriteBtn" Style="{StaticResource ToolButton}" IsEnabled="False"
+                                Content="Write disc info to playlist files" Click="FreedbWrite_Click" />
+                        <TextBlock Text="Only when the playlist has exactly the disc's track count."
+                                   FontSize="10" Foreground="{DynamicResource FaintBrush}" VerticalAlignment="Center" Margin="10,0,0,0" />
+                    </StackPanel>
+                </Grid>
+
+                <!-- ==================== ALBUM CHECK ==================== -->
+                <Grid x:Name="AlbumAuditPanel" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0">
+                        <TextBlock Text="Album check (auto-tag)" FontSize="17" />
+                        <TextBlock Text="After every scan each album is checked against MusicBrainz and the iTunes Search API. Both are free and need no account, key or token. Albums that share most of their songs are linked as versions rather than duplicates, and nothing is written until you press Apply."
+                                   FontSize="11" Foreground="{DynamicResource TextDimBrush}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <Grid Grid.Row="1" Margin="0,12,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="AuditRunBtn" Style="{StaticResource AccentButton}" Content="Check albums now"
+                                Click="AuditRun_Click" Height="30" />
+                        <Button x:Name="AuditApplyBtn" Grid.Column="1" Style="{StaticResource ToolButton}"
+                                Content="Apply album details" Click="AuditApply_Click" IsEnabled="False" Margin="8,0,0,0" />
+                        <TextBlock x:Name="AuditCountText" Grid.Column="2" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}"
+                                   VerticalAlignment="Center" HorizontalAlignment="Right" TextWrapping="Wrap" />
+                    </Grid>
+
+                    <Border Grid.Row="2" Style="{StaticResource CardBorder}" Padding="8">
+                        <ListBox x:Name="AuditList" Background="Transparent" BorderThickness="0"
+                                 ItemContainerStyle="{StaticResource ToolListBoxItem}"
+                                 SelectionChanged="AuditList_SelectionChanged"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="0,2,0,8">
+                                        <TextBlock Text="{Binding Title}" FontSize="12" Foreground="{DynamicResource TextBrush}"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding Detail}" FontSize="9.5" Foreground="{DynamicResource MetaBrush}" Margin="0,2,0,3" />
+                                        <TextBlock Text="{Binding CandidateText}" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}"
+                                                   TextTrimming="CharacterEllipsis" TextWrapping="Wrap" />
+                                        <TextBlock Text="{Binding VersionsText}" FontSize="9.5" Foreground="{DynamicResource FaintBrush}"
+                                                   TextWrapping="Wrap" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Border>
+
+                    <TextBlock x:Name="AuditStatusText" Grid.Row="3" FontSize="10.5" Margin="0,10,0,0"
+                               Foreground="{DynamicResource TextDimBrush}" TextWrapping="Wrap"
+                               Text="Album results are cached; an unchanged album is not queried again for 30 days." />
+                </Grid>
+
+                <!-- ==================== TAG ASSISTANT ==================== -->
+                <Grid x:Name="TagAssistPanel" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0">
+                        <TextBlock Text="Tag assistant (local)" FontSize="17" />
+                        <TextBlock Text="Built from your own library and file names only. No server is asked, no source is forced on you: each row says why it was suggested, and nothing is written until you tick it and press Apply."
+                                   FontSize="11" Foreground="{DynamicResource TextDimBrush}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <Grid Grid.Row="1" Margin="0,12,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="TagAssistRunBtn" Style="{StaticResource AccentButton}" Content="Analyze library"
+                                Click="TagAssistRun_Click" Height="30" />
+                        <Button x:Name="TagAssistApplyBtn" Grid.Column="1" Style="{StaticResource ToolButton}"
+                                Content="Apply selected" Click="TagAssistApply_Click" IsEnabled="False" Margin="8,0,0,0" />
+                        <Button x:Name="TagAssistAiBtn" Grid.Column="2" Style="{StaticResource ToolButton}"
+                                Content="Take an album to your AI…" Click="TagAssistAi_Click" Margin="8,0,0,0" />
+                        <StackPanel Grid.Column="3" Orientation="Horizontal" Margin="8,0,0,0">
+                            <Button Style="{StaticResource ToolButton}" Content="All" Click="TagAssistSelectAll_Click" />
+                            <Button Style="{StaticResource ToolButton}" Content="None" Click="TagAssistSelectNone_Click" Margin="6,0,0,0" />
+                        </StackPanel>
+                        <TextBlock x:Name="TagAssistCountText" Grid.Column="4" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}"
+                                   VerticalAlignment="Center" HorizontalAlignment="Right" TextWrapping="Wrap" />
+                    </Grid>
+
+                    <Border x:Name="TagAssistAccessBanner" Grid.Row="2" Visibility="Collapsed"
+                            Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource AccentBrush}"
+                            BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,0,0,10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock FontSize="11" TextWrapping="Wrap" VerticalAlignment="Center"
+                                       Text="Windows is blocking this app from saving tags in your music folders (Controlled folder access). Allow it once and Apply works." />
+                            <Button x:Name="TagAssistAllowBtn" Grid.Column="1" Style="{StaticResource AccentButton}"
+                                    Content="Allow this app" Click="TagAssistAllow_Click" Margin="10,0,0,0" />
+                            <Button Grid.Column="2" Style="{StaticResource ToolButton}" Content="Windows Security"
+                                    Click="TagAssistSecurity_Click" Margin="8,0,0,0" />
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Row="3" Style="{StaticResource CardBorder}" Padding="8">
+                        <ListBox x:Name="TagAssistList" Background="Transparent" BorderThickness="0"
+                                 ItemContainerStyle="{StaticResource ToolListBoxItem}"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,3,0,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <CheckBox Style="{StaticResource DarkCheckBox}" VerticalAlignment="Top" Margin="0,1,10,0"
+                                                  IsChecked="{Binding IsSelected, Mode=TwoWay}" />
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="{Binding Header}" FontSize="11" Foreground="{DynamicResource TextDimBrush}" />
+                                            <TextBlock Text="{Binding Change}" FontSize="12" Foreground="{DynamicResource TextBrush}"
+                                                       TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding Detail}" FontSize="9.5" Foreground="{DynamicResource FaintBrush}"
+                                                       TextWrapping="Wrap" Margin="0,2,0,0" />
+                                            <TextBlock Text="{Binding State}" FontSize="9.5" Foreground="{DynamicResource AccentBrush}"
+                                                       TextWrapping="Wrap" Margin="0,2,0,0" />
+                                        </StackPanel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Border>
+
+                    <TextBlock x:Name="TagAssistStatusText" Grid.Row="4" FontSize="10.5" Margin="0,10,0,0"
+                               Foreground="{DynamicResource TextDimBrush}" TextWrapping="Wrap"
+                               Text="Offline. Nothing is applied without your tick, and no cover file is written from here." />
+                </Grid>
+
+                <!-- ==================== SETTINGS ==================== -->
+                <ScrollViewer x:Name="SettingsPanel" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="Settings" FontSize="17" />
+                        <TextBlock Text="Playback engine, providers, visualisations and library defaults."
+                                   FontSize="11" Foreground="{DynamicResource TextDimBrush}" Margin="0,4,0,12" />
+
+                        <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="APPEARANCE" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,10" />
+                                <TextBlock Text="Player palette" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,4" />
+                                <ListBox x:Name="SetThemeList" Height="208" Background="Transparent" BorderThickness="0"
+                                         ItemContainerStyle="{StaticResource ToolListBoxItem}"
+                                         SelectionChanged="SetTheme_SelectionChanged"
+                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Name}" FontSize="12" ToolTip="{Binding Description}" />
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                                <TextBlock Text="Switches instantly and is remembered. Also available from the palette button in the title bar."
+                                           FontSize="10" Foreground="{DynamicResource FaintBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="LANGUAGE" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,10" />
+                                <TextBlock Text="Interface language" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,4" />
+                                <ListBox x:Name="SetLanguageList" Height="300" Background="Transparent" BorderThickness="0"
+                                         ItemContainerStyle="{StaticResource ToolListBoxItem}"
+                                         SelectionChanged="SetLanguage_SelectionChanged"
+                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Name}" FontSize="12" ToolTip="{Binding Description}" />
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                                <TextBlock Text="Applies instantly and is remembered. Only this app changes: the Windows language stays as it is."
+                                           FontSize="10" Foreground="{DynamicResource FaintBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="PLAYBACK" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,10" />
+                                <CheckBox x:Name="SetNativeCheck" Style="{StaticResource DarkCheckBox}" Content="Native audio engine (enables the equalizer and waveform view)" Margin="0,0,0,8" />
+                                <CheckBox x:Name="SetAutoDjCheck" Style="{StaticResource DarkCheckBox}" Content="Auto-DJ: continue with a similar track from the library" Margin="0,0,0,8" />
+                                <CheckBox x:Name="SetPartyCheck" Style="{StaticResource DarkCheckBox}" Content="Party mode: lock playlist editing" Margin="0,0,0,8" />
+                                <CheckBox x:Name="SetLevelingCheck" Style="{StaticResource DarkCheckBox}" Content="Volume leveling (measured gain per track)" Margin="0,0,0,8" />
+                                <TextBlock Text="Audio host" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}" Margin="0,2,0,4" />
+                                <ListBox x:Name="SetHostList" Height="82" Background="Transparent" BorderThickness="0"
+                                         ItemContainerStyle="{StaticResource ToolListBoxItem}"
+                                         SelectionChanged="SetHost_SelectionChanged"
+                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                         ToolTip="Where the samples go, the same hosts Audacity lists on Windows. WASAPI is the modern endpoint; DirectSound and MME (WinMM) are the legacy ones. Hi-res output is exclusive WASAPI only, so it is disabled with the other two.">
+                                    <ListBoxItem Content="WASAPI (shared)" />
+                                    <ListBoxItem Content="DirectSound" />
+                                    <ListBoxItem Content="MME (WinMM)" />
+                                </ListBox>
+                                <CheckBox x:Name="SetHiResCheck" Style="{StaticResource DarkCheckBox}" Content="Hi-res output: WASAPI exclusive at the file's rate"
+                                          Margin="0,4,0,8"
+                                          Checked="SetHiRes_Changed" Unchecked="SetHiRes_Changed"
+                                          ToolTip="Takes the output device exclusively at the file's own sample rate. The equaliser runs at that rate; leveling is bypassed. The volume slider and mute button still work, applied in software at the file's rate (100% is unity gain, so the samples are unchanged)." />
+                                <CheckBox x:Name="SetCoverCheck" Style="{StaticResource DarkCheckBox}" Content="Save downloaded cover art as Folder.jpg"
+                                          ToolTip="Optional. When off, cover art stays in the library index and no image is written into the music folder." />
+                                <TextBlock FontSize="10" Foreground="{DynamicResource FaintBrush}" Margin="0,10,0,0" TextWrapping="Wrap"
+                                           Text="Video and formats the native engine cannot open still play through the hosted WMP control. Auto-DJ only uses tracks already in this app's library index." />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="SLEEP TIMER" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,10" />
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBox x:Name="SetSleepMinutesBox" Style="{StaticResource DarkTextBox}" Width="64" Height="28" Text="30" />
+                                    <TextBlock Text="minutes" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}"
+                                               VerticalAlignment="Center" Margin="8,0,12,0" />
+                                    <Button Style="{StaticResource AccentButton}" Content="Start" Click="SetSleepStart_Click" />
+                                    <Button Style="{StaticResource ToolButton}" Content="Cancel" Click="SetSleepCancel_Click" Margin="8,0,0,0" />
+                                    <TextBlock x:Name="SetSleepStatusText" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}"
+                                               VerticalAlignment="Center" Margin="12,0,0,0" />
+                                </StackPanel>
+                                <TextBlock Text="Fades the volume over the last ten seconds, then stops playback and restores the volume. The countdown also shows in the status bar."
+                                           FontSize="10" Foreground="{DynamicResource FaintBrush}" Margin="0,8,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="METADATA" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,10" />
+
+                                <TextBlock Text="Metadata mode" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,4" />
+                                <ListBox x:Name="SetModeList" Height="104" Background="Transparent" BorderThickness="0"
+                                         ItemContainerStyle="{StaticResource ToolListBoxItem}"
+                                         SelectionChanged="SetMode_SelectionChanged"
+                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <ListBoxItem Content="Off — no network" Tag="off" />
+                                    <ListBoxItem Content="Search metadata" Tag="search" />
+                                    <ListBoxItem Content="Search + verify on YouTube" Tag="verify" />
+                                    <ListBoxItem Content="Audio fingerprint" Tag="audio" />
+                                </ListBox>
+                                <TextBlock x:Name="SetModeNote" FontSize="10" Foreground="{DynamicResource FaintBrush}"
+                                           Margin="0,6,0,12" TextWrapping="Wrap" />
+
+                                <TextBlock Text="Discogs personal token" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,4" />
+                                <TextBox x:Name="SetDiscogsBox" Style="{StaticResource DarkTextBox}" Height="28" Margin="0,0,0,10" />
+                                <TextBlock Text="Discogs API access requires a free personal token from discogs.com/settings/developers."
+                                           FontSize="10" Foreground="{DynamicResource FaintBrush}" Margin="0,0,0,12" TextWrapping="Wrap" />
+
+                                <TextBlock Text="AcoustID application key" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,4" />
+                                <TextBox x:Name="SetAcoustIdBox" Style="{StaticResource DarkTextBox}" Height="28" />
+                                <TextBlock Text="AcoustID also needs fpcalc.exe from Chromaprint beside the app or on PATH. MusicBrainz, iTunes and Deezer need no key."
+                                           FontSize="10" Foreground="{DynamicResource FaintBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="WINDOWS SECURITY" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,10" />
+                                <TextBlock x:Name="SetCfaStateText" FontSize="10.5" Foreground="{DynamicResource TextBrush}" TextWrapping="Wrap"
+                                           Text="Controlled folder access: unknown" />
+                                <TextBlock FontSize="10" Foreground="{DynamicResource FaintBrush}" Margin="0,6,0,0" TextWrapping="Wrap"
+                                           Text="Windows' Controlled folder access protects Music, Documents, Pictures and Videos, and it quietly refuses this player's tag and cover writes until the app is allowed. Both fixes below ask Windows for administrator approval." />
+                                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                    <Button x:Name="SetCfaAllowBtn" Style="{StaticResource ToolButton}" Content="Allow this app"
+                                            Click="SetCfaAllow_Click"
+                                            ToolTip="Adds this .exe to the allowed list and leaves the protection on for every other program." />
+                                    <Button x:Name="SetCfaOffBtn" Style="{StaticResource ToolButton}" Content="Turn it off"
+                                            Click="SetCfaOff_Click" Margin="8,0,0,0"
+                                            ToolTip="Disables Controlled folder access for the whole PC. Windows asks for confirmation first." />
+                                    <Button Style="{StaticResource ToolButton}" Content="Open Windows Security"
+                                            Click="SetCfaSecurity_Click" Margin="8,0,0,0" />
+                                </StackPanel>
+                                <TextBlock x:Name="SetCfaStatusText" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}"
+                                           Margin="0,8,0,0" TextWrapping="Wrap" />
+                                <TextBlock FontSize="10" Foreground="{DynamicResource FaintBrush}" Margin="0,4,0,0" TextWrapping="Wrap"
+                                           Text="Allow this app keeps the protection and unblocks only this player. Turn it off disables it for every program on this PC; it can be switched back on here or in Windows Security." />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="WMP VISUALISATION" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,10" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="12" />
+                                        <ColumnDefinition Width="120" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="Effect" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,4" />
+                                        <ListBox x:Name="SetEffectList" Height="120" Background="Transparent" BorderThickness="0"
+                                                 ItemContainerStyle="{StaticResource ToolListBoxItem}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="Preset" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,4" />
+                                        <ListBox x:Name="SetPresetList" Height="120" Background="Transparent" BorderThickness="0"
+                                                 ItemContainerStyle="{StaticResource ToolListBoxItem}" />
+                                    </StackPanel>
+                                </Grid>
+                                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                    <Button Style="{StaticResource ToolButton}" Content="Apply visualisation" Click="SetVizApply_Click" />
+                                    <TextBlock x:Name="SetVizStatusText" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}"
+                                               VerticalAlignment="Center" Margin="10,0,0,0" />
+                                </StackPanel>
+                                <TextBlock FontSize="10" Foreground="{DynamicResource FaintBrush}" Margin="0,8,0,0" TextWrapping="Wrap"
+                                           Text="Written to HKCU\Software\Microsoft\MediaPlayer\Preferences before the WMP control starts. The control is recreated immediately so the effect changes." />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="LIBRARY REPORTS" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,8" />
+                                <TextBlock Text="Export this app's index as a CSV spreadsheet or a dark HTML page."
+                                           FontSize="11" Foreground="{DynamicResource TextDimBrush}" TextWrapping="Wrap" />
+                                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                    <Button Style="{StaticResource ToolButton}" Content="Export CSV…" Click="ExportCsv_Click" />
+                                    <Button Style="{StaticResource ToolButton}" Content="Export HTML…" Click="ExportHtml_Click" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Grid>
+                            <Button Style="{StaticResource AccentButton}" Content="Save settings" Click="SettingsSave_Click" Height="32"
+                                    HorizontalAlignment="Left" />
+                            <TextBlock x:Name="SettingsStatusText" FontSize="10.5" Foreground="{DynamicResource TextDimBrush}"
+                                       HorizontalAlignment="Right" VerticalAlignment="Center" />
+                        </Grid>
+
+                        <!-- ==================== ABOUT ==================== -->
+                        <!-- Last block of Settings: the place people look for the version. -->
+                        <Border Style="{StaticResource CardBorder}" Margin="0,16,0,0">
+                            <StackPanel>
+                                <TextBlock Text="ABOUT" FontSize="10" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,8" />
+                                <TextBlock x:Name="SetAboutVersionText" FontSize="12.5" TextWrapping="Wrap" />
+                                <TextBlock x:Name="SetAboutDataText" FontSize="10" Foreground="{DynamicResource FaintBrush}"
+                                           TextWrapping="Wrap" Margin="0,4,0,0" />
+                                <Button Style="{StaticResource ToolButton}" Content="About WmpDark"
+                                        Click="SettingsAbout_Click" HorizontalAlignment="Left" Margin="0,10,0,0"
+                                        ToolTip="Version, data folder and licence. The same dialog as the info button in the title bar." />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

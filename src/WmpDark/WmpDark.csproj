@@ -1,0 +1,107 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <Platforms>x64</Platforms>
+    <AssemblyName>WmpDark</AssemblyName>
+    <RootNamespace>WmpDark</RootNamespace>
+    <!--
+      Version rule for the whole beta:
+        Version          semver, 1.0.0-beta.N
+        FileVersion      1.0.0.N  (monotonic; beta.4 -> 1.0.0.4)
+        AssemblyVersion  1.0.0.0  (fixed for the whole 1.x line)
+      The installer and the update in Paso 2 read these three.
+    -->
+    <Version>1.0.0-beta.13</Version>
+    <FileVersion>1.0.0.13</FileVersion>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <Company>Roberto García Pacheco</Company>
+    <Product>WmpDark</Product>
+    <Description>Media Player - Dark</Description>
+    <Copyright>© 2026 Roberto García Pacheco</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <ApplicationIcon>Assets\WmpDark.ico</ApplicationIcon>
+    <LangVersion>latest</LangVersion>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="LLamaSharp" Version="0.30.0" />
+    <PackageReference Include="LLamaSharp.Backend.Cpu" Version="0.30.0" />
+    <PackageReference Include="NAudio" Version="3.3.0" />
+    <PackageReference Include="NAudio.Vorbis" Version="3.0.0" />
+    <PackageReference Include="TagLibSharp" Version="2.3.0" />
+    <!-- UVR/MDX-Net stem separation, run on this machine. -->
+    <PackageReference Include="org.k2fsa.sherpa.onnx" Version="2.0.3" />
+  </ItemGroup>
+
+  <!--
+    sherpa-onnx ships native libraries for every platform as one package. Only the x64
+    Windows build is ever loaded here, so the other runtimes are dropped from the output
+    instead of adding ~230 MB to the app folder.
+  -->
+  <ItemGroup>
+    <!-- The platforms sherpa-onnx ships for and this app never loads. -->
+    <ForeignRuntime Include="android-arm64;android-x64;linux-arm64;linux-musl-x64;linux-x64;osx-arm64;osx-x64;win-arm64;win-x86" />
+  </ItemGroup>
+
+  <Target Name="DropForeignRuntimes" AfterTargets="Build;Publish">
+    <RemoveDir ContinueOnError="true" Directories="@(ForeignRuntime->'$(OutDir)runtimes\%(Identity)')" />
+  </Target>
+
+  <!--
+    Chromaprint's fpcalc travels with the app so AcoustID and the local A/B
+    comparison work on a clean install. The binary is unmodified, LGPL-2.1, and
+    invoked as a separate process: FindFpcalc looks beside the executable first.
+  -->
+  <!--
+    The bundled binary is pinned. A different fpcalc.exe in ThirdParty\chromaprint fails
+    the build with both hashes, so the LGPL binary that ships is always the unmodified
+    Chromaprint 1.6.2 windows-x86_64 release the licences in that folder describe.
+  -->
+  <PropertyGroup>
+    <ChromaprintFpcalcSha256>1fff0e00387ae96eb461f9913511e3adfd4f634cf80c67c761fc88f69027251e</ChromaprintFpcalcSha256>
+  </PropertyGroup>
+
+  <Target Name="VerifyChromaprintFpcalc" BeforeTargets="BeforeBuild" Condition="'$(DesignTimeBuild)' != 'true'">
+    <PropertyGroup>
+      <_ChromaprintFpcalc>$(MSBuildProjectDirectory)\ThirdParty\chromaprint\fpcalc.exe</_ChromaprintFpcalc>
+    </PropertyGroup>
+
+    <Error Condition="!Exists('$(_ChromaprintFpcalc)')"
+           Text="Chromaprint fpcalc.exe is missing at $(_ChromaprintFpcalc). Restore the unmodified Chromaprint 1.6.2 windows-x86_64 binary before building." />
+
+    <GetFileHash Files="$(_ChromaprintFpcalc)" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_ChromaprintFpcalcFile" />
+    </GetFileHash>
+
+    <Error Condition="'@(_ChromaprintFpcalcFile->'%(FileHash)')' != '$(ChromaprintFpcalcSha256)'"
+           Text="Chromaprint fpcalc.exe SHA-256 mismatch: expected $(ChromaprintFpcalcSha256), got @(_ChromaprintFpcalcFile->'%(FileHash)'). The bundled binary must be the unmodified Chromaprint 1.6.2 windows-x86_64 build; do not patch or repack it." />
+  </Target>
+
+  <ItemGroup>
+    <!-- The window icon and the About dialog read this resource; ApplicationIcon puts
+         the same multi-resolution file in the exe. -->
+    <Resource Include="Assets\WmpDark.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="ThirdParty\chromaprint\fpcalc.exe" Link="fpcalc.exe"
+             CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="ThirdParty\chromaprint\LICENSE-chromaprint.md" Link="LICENSE-chromaprint.md"
+             CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="ThirdParty\chromaprint\LICENSE-LGPL-2.1.txt" Link="LICENSE-LGPL-2.1.txt"
+             CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="ThirdParty\chromaprint\NOTICE.txt" Link="NOTICE.txt"
+             CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Metadata\facet.csv" Link="facet.csv"
+             CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

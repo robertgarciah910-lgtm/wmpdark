@@ -1,0 +1,8 @@
+{
+  "url": "https://api.discogs.com/database/search?type=release\u0026per_page=8\u0026q=Marcos%20Witt%2004.%20Marcos%20Witt%20-%20Es%20por%20Ti",
+  "status": 200,
+  "reason": "OK",
+  "bytes": 10017,
+  "sha256": "c90e55fb2d25c9607ac20254046a7ba41a5140e16f56d0358b9f19eb8dbbc3a3",
+  "stamp": "2026-12-12T13:59:49"
+}

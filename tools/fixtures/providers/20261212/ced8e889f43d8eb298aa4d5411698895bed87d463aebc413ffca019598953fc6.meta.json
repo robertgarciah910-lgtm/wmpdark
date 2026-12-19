@@ -1,0 +1,8 @@
+{
+  "url": "https://musicbrainz.org/ws/2/recording?query=recording%3A%22Avivamiento%20En%20Mi%20Pa%C3%ADs%22%20AND%20artist%3A%22Jorge%20Lozano%20%26%20Samuel%20Moena%22\u0026fmt=json\u0026limit=12",
+  "status": 200,
+  "reason": "OK",
+  "bytes": 75,
+  "sha256": "0c8049551569de96c871d75def8a18a234761ac4e797ef7d0fdb213ecc4430ee",
+  "stamp": "2026-12-12T13:59:16"
+}

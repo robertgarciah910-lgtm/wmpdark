@@ -1,0 +1,8 @@
+{
+  "url": "https://api.deezer.com/search?limit=15\u0026q=Conjunto%20Bernal%20El%20Cordero%20Inmolado",
+  "status": 200,
+  "reason": "OK",
+  "bytes": 2150,
+  "sha256": "a43bfcee642bf1f4f151d3172fa9daa9aff3deef987af9aadbcbf3604ccb5be3",
+  "stamp": "2026-12-12T13:59:38"
+}

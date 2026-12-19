@@ -1,0 +1,8 @@
+{
+  "url": "https://musicbrainz.org/ws/2/recording?query=recording%3A%22Que%20Resuenen%20En%20Si%C3%B3n%20Trompetas%22%20AND%20artist%3A%22Jorge%20Lozano%20%26%20Samuel%20Moena%22\u0026fmt=json\u0026limit=12",
+  "status": 503,
+  "reason": "Service Temporarily Unavailable",
+  "bytes": 83,
+  "sha256": "33767dc9cc0ca702c142c290a0c6cd36949b89d483c79adc2115f80fd59850c4",
+  "stamp": "2026-12-12T13:58:28"
+}

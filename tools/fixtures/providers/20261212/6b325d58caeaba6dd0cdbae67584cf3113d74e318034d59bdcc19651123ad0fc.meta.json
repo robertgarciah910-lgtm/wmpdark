@@ -1,0 +1,8 @@
+{
+  "url": "https://api.deezer.com/search?limit=15\u0026q=Conjunto%20Bernal%20Cantico%20Nuevo%20El%20Fin%20del%20Mundo",
+  "status": 200,
+  "reason": "OK",
+  "bytes": 2148,
+  "sha256": "e2a7f988f12cfdc8433a77ed9ce324bd383166f18a52333793c2ee29a187be36",
+  "stamp": "2026-12-12T13:59:36"
+}
