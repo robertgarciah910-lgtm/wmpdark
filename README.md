@@ -120,11 +120,12 @@ La ruta del encabezado (`Library › Albums › Search “rock” › <álbum>`)
 
 ## Efecto FM (FM KPAS, opcional)
 
-WmpDark incluye un efecto **FM** (port en C# del “FM Radio Simulator” de EffeTune), desactivado por defecto:
+WmpDark incluye un efecto **FM** (port en C# del “FM Radio Simulator” de EffeTune), desactivado por defecto. Es un efecto de escucha pensado para evocar la **nostalgia de la radio FM** de los **70s hasta principios de los 2000s**: ese color y textura de “sonó en la radio” (con su carácter de transmisión), sin pretender ser una simulación técnica exacta de una emisora.
+
 - Se activa/desactiva desde el menú contextual (toggle FM KPAS) y el ajuste se guarda.
 - Parámetros fijos: pre-énfasis 75 µs, nivel 30 dBµV, estéreo, mezcla 100%.
 - Solo aplica cuando la salida/cadena de audio lo soporta (tasas/canales compatibles); si no, no altera la reproducción.
-- Está pensado como efecto de escucha opcional, no como procesamiento de masterización.
+- Es opcional y estético: no es procesamiento de masterización ni reemplaza la señal original.
 
 ## Ecualizador y visualizaciones
 
@@ -243,6 +244,7 @@ lang ar:  157 keys, 0 missing
 - Las portadas salen de la imagen embebida en las etiquetas del archivo y de archivos de portada en la carpeta (Folder.jpg, Cover.jpg, ront.jpg, o la imagen más grande junto a las pistas). Si existen ambas, gana la escrita más recientemente (útil tras cambiar portada en un tagger como foobar2000; aparece después de **Reconstruir biblioteca**). No se usan miniaturas del catálogo de WMP.
 - Compartir medios necesita aprobación de administrador (UAC) para iniciar el servicio.
 - La superficie de video es una ventana nativa, por lo que WPF no puede dibujar encima.
+
 
 
 
