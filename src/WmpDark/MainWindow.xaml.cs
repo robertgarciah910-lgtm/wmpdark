@@ -42,6 +42,7 @@ namespace WmpDark
         private bool _fullscreen;
         private WindowState _restoreState = WindowState.Normal;
         private Rect _restoreBounds;
+        private ChromeMetrics _normalMetrics;
 
         public MainWindow()
         {
@@ -50,6 +51,12 @@ namespace WmpDark
             RefreshThemeChrome();
 
             _normalChrome = WindowChrome.GetWindowChrome(this);
+            _normalMetrics = new ChromeMetrics(
+                TitleRowDef.Height,
+                ToolbarRowDef.Height,
+                TransportRowDef.Height,
+                StatusRowDef.Height,
+                PlaylistColDef.Width);
             PlaylistList.ItemsSource = _tracks;
 
             InitializeProFeatures();
@@ -189,6 +196,12 @@ namespace WmpDark
             if (!string.IsNullOrEmpty(App.NowPlayingTestPath))
             {
                 RunNowPlayingHighlightTest(App.NowPlayingTestPath);
+                return;
+            }
+
+            if (!string.IsNullOrEmpty(App.FullscreenTestPath))
+            {
+                RunFullscreenCheck(App.FullscreenTestPath);
                 return;
             }
 
@@ -1364,6 +1377,20 @@ namespace WmpDark
             UpdateMuteVisual();
         }
 
+        /// <summary>
+        /// Writes the captured normal chrome metrics to the root rows and the playlist
+        /// column. Fullscreen zeroes them: collapsing the borders alone leaves the fixed
+        /// rows (38/46/24) and the 332 px playlist column behind as empty bands.
+        /// </summary>
+        private void ApplyChromeMetrics(ChromeMetrics metrics)
+        {
+            TitleRowDef.Height = metrics.TitleRow;
+            ToolbarRowDef.Height = metrics.ToolbarRow;
+            TransportRowDef.Height = metrics.TransportRow;
+            StatusRowDef.Height = metrics.StatusRow;
+            PlaylistColDef.Width = metrics.PlaylistColumn;
+        }
+
         private void ToggleFullscreen()
         {
             _fullscreen = !_fullscreen;
@@ -1382,6 +1409,7 @@ namespace WmpDark
                 TransportRow.Visibility = Visibility.Collapsed;
                 StatusRow.Visibility = Visibility.Collapsed;
                 PlaylistPane.Visibility = Visibility.Collapsed;
+                ApplyChromeMetrics(_normalMetrics.For(fullscreen: true));
 
                 WindowChrome.SetWindowChrome(this, new WindowChrome
                 {
@@ -1403,10 +1431,17 @@ namespace WmpDark
                 Height = bounds.Height / dpi.DpiScaleY;
 
                 FullscreenGlyph.Text = "\uE73F";
+                FullscreenHint.Visibility = Visibility.Visible;
+
+                // The transport bar that owned the keyboard focus is gone; hand the focus
+                // to the visible exit button so keyboard users are never left without one.
+                UpdateLayout();
+                FullscreenExitBtn.Focus();
             }
             else
             {
                 Topmost = false;
+                FullscreenHint.Visibility = Visibility.Collapsed;
                 WindowChrome.SetWindowChrome(this, _normalChrome);
 
                 TitleBar.Visibility = Visibility.Visible;
@@ -1414,6 +1449,7 @@ namespace WmpDark
                 TransportRow.Visibility = Visibility.Visible;
                 StatusRow.Visibility = Visibility.Visible;
                 PlaylistPane.Visibility = Visibility.Visible;
+                ApplyChromeMetrics(_normalMetrics.For(fullscreen: false));
 
                 Left = _restoreBounds.Left;
                 Top = _restoreBounds.Top;
@@ -1708,6 +1744,14 @@ namespace WmpDark
 
         private void Fullscreen_Click(object sender, RoutedEventArgs e) => ToggleFullscreen();
 
+        private void FullscreenExit_Click(object sender, RoutedEventArgs e)
+        {
+            if (_fullscreen)
+            {
+                ToggleFullscreen();
+            }
+        }
+
         private void VolumeSlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
         {
             // The slider drives the native engine as well as WMP, so it must keep working
@@ -1850,12 +1894,32 @@ namespace WmpDark
 
         private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
         {
+            ModifierKeys mods = Keyboard.Modifiers;
+            Key key = e.Key == Key.System ? e.SystemKey : e.Key;
+
+            // Fullscreen entries and exits are resolved before the TextBox guard: a search
+            // box that keeps the focus must not be able to swallow F11 or the only way out
+            // of a fullscreen window. Esc while fullscreen also wins over the drill-down
+            // "go back" rule, which otherwise traps the user inside an album.
+            FullscreenKeyAction fullscreenAction = FullscreenRules.Resolve(
+                key,
+                mods,
+                _fullscreen,
+                LibrarySurface.Visibility == Visibility.Visible,
+                _drillKey is not null);
+
+            if (fullscreenAction == FullscreenKeyAction.ToggleFullscreen
+                || fullscreenAction == FullscreenKeyAction.ExitFullscreen)
+            {
+                ToggleFullscreen();
+                e.Handled = true;
+                return;
+            }
+
             if (Keyboard.FocusedElement is TextBox)
             {
                 return;
             }
-
-            ModifierKeys mods = Keyboard.Modifiers;
 
             if (mods == ModifierKeys.Control && e.Key == Key.O)
             {
@@ -1893,11 +1957,7 @@ namespace WmpDark
             }
 
             // Alt+Left is the usual "up one level"; Escape leaves a drill-down too.
-            Key key = e.Key == Key.System ? e.SystemKey : e.Key;
-
-            if (LibrarySurface.Visibility == Visibility.Visible
-                && (mods == ModifierKeys.Alt && key == Key.Left
-                    || mods == ModifierKeys.None && key == Key.Escape && _drillKey is not null))
+            if (fullscreenAction == FullscreenKeyAction.GoBack)
             {
                 GoBack();
                 e.Handled = true;
@@ -1937,14 +1997,6 @@ namespace WmpDark
                     break;
                 case Key.M:
                     ToggleMute();
-                    e.Handled = true;
-                    break;
-                case Key.F11:
-                    ToggleFullscreen();
-                    e.Handled = true;
-                    break;
-                case Key.Escape when _fullscreen:
-                    ToggleFullscreen();
                     e.Handled = true;
                     break;
                 case Key.Delete:

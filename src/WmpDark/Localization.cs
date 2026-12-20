@@ -569,6 +569,8 @@ namespace WmpDark
             { "Play / Pause (Space)", "Wiedergabe / Pause (Leertaste)", "Lecture / Pause (Espace)", "Reproducir / Pausar (Espacio)", "Riproduci / Pausa (Spazio)", "Reproduzir / Pausar (Espaço)" },
             { "Mute (M)", "Stumm (M)", "Muet (M)", "Silenciar (M)", "Muto (M)", "Mudo (M)" },
             { "Fullscreen (F11)", "Vollbild (F11)", "Plein écran (F11)", "Pantalla completa (F11)", "Schermo intero (F11)", "Tela cheia (F11)" },
+            { "Press Esc or F11 to exit fullscreen", "Esc oder F11 zum Verlassen des Vollbilds", "Appuyez sur Échap ou F11 pour quitter le plein écran", "Pulsa Esc o F11 para salir de pantalla completa", "Premi Esc o F11 per uscire da schermo intero", "Pressione Esc ou F11 para sair da tela cheia" },
+            { "Exit fullscreen", "Vollbild beenden", "Quitter le plein écran", "Salir de pantalla completa", "Esci da schermo intero", "Sair da tela cheia" },
             { "Equalizer and tools", "Equalizer und Werkzeuge", "Égaliseur et outils", "Ecualizador y herramientas", "Equalizzatore e strumenti", "Equalizador e ferramentas" },
 
             // ---- library ----

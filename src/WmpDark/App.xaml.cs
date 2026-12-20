@@ -218,6 +218,14 @@ namespace WmpDark
         public static string? NowPlayingTestPath { get; private set; }
 
         /// <summary>
+        /// <c>--fullscreentest &lt;report&gt;</c> reproduces the beta.13 fullscreen bug inside an
+        /// album drill-down, checks that the chrome collapses, the library fills the monitor,
+        /// the exit affordance stays visible and Esc leaves fullscreen first, writes a PNG
+        /// next to the report and exits 0 only when every check passes.
+        /// </summary>
+        public static string? FullscreenTestPath { get; private set; }
+
+        /// <summary>
         /// <c>--hosttest &lt;report&gt;</c> opens one generated WAV through each audio host
         /// (WASAPI, DirectSound, MME) and exits with 1 if the chosen host did not take it.
         /// </summary>
@@ -378,7 +386,7 @@ namespace WmpDark
         {
             "--selftest", "--probe", "--library", "--library-ui", "--library-rebuild", "--reel",
             "--metadata", "--tagtest", "--toolstest", "--hiratestest", "--hosttest", "--cfatest",
-            "--fmtest", "--fm-in", "--fm-ref", "--nowplayingtest",
+            "--fmtest", "--fm-in", "--fm-ref", "--nowplayingtest", "--fullscreentest",
             "--devicetest", "--volumetest",
             "--transporttest",
             "--playbacktrace",
@@ -587,6 +595,10 @@ namespace WmpDark
                 else if (string.Equals(e.Args[i], "--nowplayingtest", StringComparison.OrdinalIgnoreCase))
                 {
                     NowPlayingTestPath = e.Args[i + 1];
+                }
+                else if (string.Equals(e.Args[i], "--fullscreentest", StringComparison.OrdinalIgnoreCase))
+                {
+                    FullscreenTestPath = e.Args[i + 1];
                 }
                 else if (string.Equals(e.Args[i], "--about", StringComparison.OrdinalIgnoreCase))
                 {

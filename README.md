@@ -41,6 +41,12 @@ Capturas reales de **WmpDark beta.13** (interfaz en español, tema Midnight) usa
 
 Las capturas anteriores (UI 2.0, noviembre de 2026) se conservan en `docs/capturas/`.
 
+**Pantalla completa (corregida en beta.14):** la biblioteca ocupa todo el monitor, sin franjas negras ni una columna vacía a la derecha, y la salida queda siempre visible arriba a la derecha (`Esc`, `F11` o el botón **Salir de pantalla completa**), incluso con un álbum abierto.
+
+| Vista | Captura |
+| --- | --- |
+| Pantalla completa con un álbum abierto (beta.14) | ![Pantalla completa](docs/capturas/beta14/01-pantalla-completa.png) |
+
 ## Qué se agregó de cada producto
 
 ### Windows Media Player Legacy
@@ -186,6 +192,7 @@ WmpDark.exe --rowmenu report.txt                   # abrir menús contextuales d
 WmpDark.exe --queuemenu report.txt                 # abrir menú de fila de lista y hacer clic en sus items
 WmpDark.exe --windowshot shot.png [--searchtext "..."]   # renderizar la ventana completa a PNG
 WmpDark.exe --layouttest report.txt                # maximizado: transporte y estado quedan dentro del área
+WmpDark.exe --fullscreentest report.txt            # pantalla completa: filas/columna a 0, salida visible, Esc sale primero
 WmpDark.exe --audiotest report.txt                 # barra de estado muestra contenedor/codec/bit depth/rate/canales/bitrate
 WmpDark.exe --separatetest report.txt --separate-file "song.mp3"  # instalar modelo, separar, medir stems
 WmpDark.exe --hiratestest report.txt               # salida hi-res: formato exclusivo, bypass DSP, fallback
