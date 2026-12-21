@@ -45,6 +45,7 @@ function Fail([string]$Message) {
     exit 1
 }
 
+$Source = (Resolve-Path -LiteralPath $Source).Path
 if (-not (Test-Path -LiteralPath $Source)) { Fail "the payload source is missing: $Source" }
 if (-not (Test-Path -LiteralPath (Join-Path $Source "WmpDark.exe"))) {
     Fail "the payload has no WmpDark.exe, run build.cmd first: $Source"
@@ -227,3 +228,4 @@ Write-Host ("VERDICT: PASS  installer  {0}  {1} bytes  staged {2} files  compres
     $installer, $bytes, $staged, $compressed, $variant)
 Write-Host ("installer: " + $installer)
 exit 0
+

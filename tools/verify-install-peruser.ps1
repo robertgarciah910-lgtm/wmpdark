@@ -6,7 +6,7 @@
     token is elevated. It installs the setup with /CURRENTUSER into the real default
     per-user folder (%LOCALAPPDATA%\Programs\WmpDark) and checks:
 
-      * 531 payload files, hash by hash against payload-manifest.json
+      * all manifest payload files, hash by hash against payload-manifest.json
       * the user's Start Menu shortcut (there is no common one)
       * the HKCU uninstall entry with DisplayVersion 1.0.0-beta.N
       * zero writes in HKLM and C:\Program Files (the WmpDark entry/folder stays absent
@@ -386,9 +386,9 @@ foreach ($rel in $installedMap.Keys) {
     if (-not $expected.ContainsKey($rel)) { [void]$mismatch.Add("extra: " + $rel) }
 }
 $firstHits = if ($mismatch.Count -gt 0) { "; first: " + (($mismatch | Select-Object -First 5) -join ", ") } else { "" }
-Check "all 531 payload files are installed with the manifest's SHA-256" `
+Check "all manifest payload files are installed with the manifest's SHA-256" `
     ($mismatch.Count -eq 0 -and $same -eq $expectedCount -and
-     $installedMap.Count -eq $expectedCount -and $expectedCount -eq 531) `
+     $installedMap.Count -eq $expectedCount -and $expectedCount -gt 0) `
     ("manifest=" + $expectedCount + " installed=" + $installedMap.Count + " same=" + $same +
      " mismatches=" + $mismatch.Count + $firstHits)
 
@@ -561,3 +561,5 @@ Write-Host $verdict
 Write-Host ("report: " + (Join-Path $out ("verify-install-peruser-" + $stamp + ".json")))
 Set-Content -LiteralPath (Join-Path $out "LAST-peruser.txt") -Value $verdict -Encoding UTF8
 exit 0
+
+

@@ -18,9 +18,10 @@
         AssemblyVersion  1.0.0.0  (fixed for the whole 1.x line)
       The installer and the update in Paso 2 read these three.
     -->
-    <Version>1.0.0-beta.14</Version>
-    <FileVersion>1.0.0.14</FileVersion>
+    <Version>1.0.0-beta.15</Version>
+    <FileVersion>1.0.0.15</FileVersion>
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Company>Roberto García Pacheco</Company>
     <Product>WmpDark</Product>
     <Description>Media Player - Dark</Description>
@@ -105,3 +106,5 @@
   </ItemGroup>
 
 </Project>
+
+

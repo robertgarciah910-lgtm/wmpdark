@@ -63,3 +63,5 @@ LICENSE     text
 
 # Que GitHub no cuente la documentación en las estadísticas de lenguajes
 docs/** linguist-documentation
+# Provider cassette fixtures: exact bytes must match manifest SHA-256
+tools/fixtures/providers/** binary
