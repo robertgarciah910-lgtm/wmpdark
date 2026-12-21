@@ -532,7 +532,7 @@
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="{Binding TotalWidth, Source={x:Static local:LibraryColumns.Current}, Converter={StaticResource LibraryColumnWidth}, ConverterParameter=Number}" />
                                         <ColumnDefinition Width="40" />
-                                        <ColumnDefinition Width="200" />
+                                        <ColumnDefinition Width="{Binding TotalWidth, Source={x:Static local:LibraryColumns.Current}, Converter={StaticResource LibraryColumnWidth}, ConverterParameter=Title}" />
                                         <ColumnDefinition Width="{Binding TotalWidth, Source={x:Static local:LibraryColumns.Current}, Converter={StaticResource LibraryColumnWidth}, ConverterParameter=Length}" />
                                         <ColumnDefinition Width="{Binding TotalWidth, Source={x:Static local:LibraryColumns.Current}, Converter={StaticResource LibraryColumnWidth}, ConverterParameter=Rating}" />
                                         <ColumnDefinition Width="{Binding TotalWidth, Source={x:Static local:LibraryColumns.Current}, Converter={StaticResource LibraryColumnWidth}, ConverterParameter=Artist}" />
@@ -592,6 +592,50 @@
                                     <Button Grid.Column="14" Style="{StaticResource HeaderButton}" Content="Channels"
                                             Tag="Channels" Click="SortHeader_Click"
                                             Visibility="{Binding TotalWidth, Source={x:Static local:LibraryColumns.Current}, Converter={StaticResource LibraryColumnVisibility}, ConverterParameter=Channels}" />
+
+                                    <!-- Drag handles on each header's right edge. They sit above the
+                                         header buttons so a drag resizes instead of sorting. -->
+                                    <Thumb Grid.Column="0" Style="{StaticResource ColumnResizeGrip}" Tag="Number"
+                                           DragDelta="ColumnResize_DragDelta"
+                                           Visibility="{Binding TotalWidth, Source={x:Static local:LibraryColumns.Current}, Converter={StaticResource LibraryColumnVisibility}, ConverterParameter=Number}" />
+                                    <Thumb Grid.Column="2" Style="{StaticResource ColumnResizeGrip}" Tag="Title"
+                                           DragDelta="ColumnResize_DragDelta" />
+                                    <Thumb Grid.Column="3" Style="{StaticResource ColumnResizeGrip}" Tag="Length"
+                                           DragDelta="ColumnResize_DragDelta"
+                                           Visibility="{Binding TotalWidth, Source={x:Static local:LibraryColumns.Current}, Converter={StaticResource LibraryColumnVisibility}, ConverterParameter=Length}" />
+                                    <Thumb Grid.Column="4" Style="{StaticResource ColumnResizeGrip}" Tag="Rating"
+                                           DragDelta="ColumnResize_DragDelta"
+                                           Visibility="{Binding TotalWidth, Source={x:Static local:LibraryColumns.Current}, Converter={StaticResource LibraryColumnVisibility}, ConverterParameter=Rating}" />
+                                    <Thumb Grid.Column="5" Style="{StaticResource ColumnResizeGrip}" Tag="Artist"
+                                           DragDelta="ColumnResize_DragDelta"
+                                           Visibility="{Binding TotalWidth, Source={x:Static local:LibraryColumns.Current}, Converter={StaticResource LibraryColumnVisibility}, ConverterParameter=Artist}" />
+                                    <Thumb Grid.Column="6" Style="{StaticResource ColumnResizeGrip}" Tag="Album"
+                                           DragDelta="ColumnResize_DragDelta"
+                                           Visibility="{Binding TotalWidth, Source={x:Static local:LibraryColumns.Current}, Converter={StaticResource LibraryColumnVisibility}, ConverterParameter=Album}" />
+                                    <Thumb Grid.Column="7" Style="{StaticResource ColumnResizeGrip}" Tag="Composer"
+                                           DragDelta="ColumnResize_DragDelta"
+                                           Visibility="{Binding TotalWidth, Source={x:Static local:LibraryColumns.Current}, Converter={StaticResource LibraryColumnVisibility}, ConverterParameter=Composer}" />
+                                    <Thumb Grid.Column="8" Style="{StaticResource ColumnResizeGrip}" Tag="Size"
+                                           DragDelta="ColumnResize_DragDelta"
+                                           Visibility="{Binding TotalWidth, Source={x:Static local:LibraryColumns.Current}, Converter={StaticResource LibraryColumnVisibility}, ConverterParameter=Size}" />
+                                    <Thumb Grid.Column="9" Style="{StaticResource ColumnResizeGrip}" Tag="Parental"
+                                           DragDelta="ColumnResize_DragDelta"
+                                           Visibility="{Binding TotalWidth, Source={x:Static local:LibraryColumns.Current}, Converter={StaticResource LibraryColumnVisibility}, ConverterParameter=Parental}" />
+                                    <Thumb Grid.Column="10" Style="{StaticResource ColumnResizeGrip}" Tag="Type"
+                                           DragDelta="ColumnResize_DragDelta"
+                                           Visibility="{Binding TotalWidth, Source={x:Static local:LibraryColumns.Current}, Converter={StaticResource LibraryColumnVisibility}, ConverterParameter=Type}" />
+                                    <Thumb Grid.Column="11" Style="{StaticResource ColumnResizeGrip}" Tag="BitRate"
+                                           DragDelta="ColumnResize_DragDelta"
+                                           Visibility="{Binding TotalWidth, Source={x:Static local:LibraryColumns.Current}, Converter={StaticResource LibraryColumnVisibility}, ConverterParameter=BitRate}" />
+                                    <Thumb Grid.Column="12" Style="{StaticResource ColumnResizeGrip}" Tag="SampleRate"
+                                           DragDelta="ColumnResize_DragDelta"
+                                           Visibility="{Binding TotalWidth, Source={x:Static local:LibraryColumns.Current}, Converter={StaticResource LibraryColumnVisibility}, ConverterParameter=SampleRate}" />
+                                    <Thumb Grid.Column="13" Style="{StaticResource ColumnResizeGrip}" Tag="Bits"
+                                           DragDelta="ColumnResize_DragDelta"
+                                           Visibility="{Binding TotalWidth, Source={x:Static local:LibraryColumns.Current}, Converter={StaticResource LibraryColumnVisibility}, ConverterParameter=Bits}" />
+                                    <Thumb Grid.Column="14" Style="{StaticResource ColumnResizeGrip}" Tag="Channels"
+                                           DragDelta="ColumnResize_DragDelta"
+                                           Visibility="{Binding TotalWidth, Source={x:Static local:LibraryColumns.Current}, Converter={StaticResource LibraryColumnVisibility}, ConverterParameter=Channels}" />
                                 </Grid>
                             </Grid>
 
@@ -636,7 +680,7 @@
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="{Binding TotalWidth, Source={x:Static local:LibraryColumns.Current}, Converter={StaticResource LibraryColumnWidth}, ConverterParameter=Number}" />
                                                 <ColumnDefinition Width="40" />
-                                                <ColumnDefinition Width="200" />
+                                                <ColumnDefinition Width="{Binding TotalWidth, Source={x:Static local:LibraryColumns.Current}, Converter={StaticResource LibraryColumnWidth}, ConverterParameter=Title}" />
                                                 <ColumnDefinition Width="{Binding TotalWidth, Source={x:Static local:LibraryColumns.Current}, Converter={StaticResource LibraryColumnWidth}, ConverterParameter=Length}" />
                                                 <ColumnDefinition Width="{Binding TotalWidth, Source={x:Static local:LibraryColumns.Current}, Converter={StaticResource LibraryColumnWidth}, ConverterParameter=Rating}" />
                                                 <ColumnDefinition Width="{Binding TotalWidth, Source={x:Static local:LibraryColumns.Current}, Converter={StaticResource LibraryColumnWidth}, ConverterParameter=Artist}" />

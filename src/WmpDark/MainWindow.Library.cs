@@ -1762,6 +1762,41 @@ namespace WmpDark
             RefreshLibraryView();
         }
 
+        /// <summary>
+        /// Dragging the right edge of a column header resizes that column in the header and
+        /// in every row at once; the shared width book keeps both in step.
+        /// </summary>
+        private void ColumnResize_DragDelta(object sender, DragDeltaEventArgs e)
+        {
+            if (sender is FrameworkElement grip && grip.Tag is string column)
+            {
+                LibraryColumns.Current.SetWidth(column,
+                    LibraryColumns.Current.WidthValue(column) + e.HorizontalChange);
+            }
+        }
+
+        /// <summary>Finds the row's table grid by its column count, for the resize check.</summary>
+        private static Grid? FindRowGrid(DependencyObject root, int columnCount)
+        {
+            int count = VisualTreeHelper.GetChildrenCount(root);
+            for (int i = 0; i < count; i++)
+            {
+                DependencyObject child = VisualTreeHelper.GetChild(root, i);
+                if (child is Grid grid && grid.ColumnDefinitions.Count == columnCount)
+                {
+                    return grid;
+                }
+
+                Grid? nested = FindRowGrid(child, columnCount);
+                if (nested is not null)
+                {
+                    return nested;
+                }
+            }
+
+            return null;
+        }
+
         private void LibraryList_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
             if (sender is not ListBox list || list.SelectedItem is not LibraryRow row)
@@ -2935,6 +2970,92 @@ namespace WmpDark
                                       " anyBits=" + anyBits +
                                       " anyChannels=" + anyChannels);
 
+                    // Column resizing: every header edge carries a drag grip, and dragging it
+                    // widens or narrows that column in the header and in every row at once.
+                    var grips = ColumnHeaderGrid.Children.OfType<Thumb>()
+                        .Where(grip => grip.Tag is string)
+                        .ToDictionary(grip => (string)grip.Tag, grip => grip, StringComparer.Ordinal);
+                    int taggedHeaders = headerButtons.Count(button => button.Tag is string);
+                    bool gripsOk = taggedHeaders > 0 && grips.Count == taggedHeaders;
+
+                    Thumb? titleGrip = grips.TryGetValue("Title", out Thumb? foundTitle) ? foundTitle : null;
+                    Thumb? lengthGrip = grips.TryGetValue("Length", out Thumb? foundLength) ? foundLength : null;
+
+                    double titleDefault = LibraryColumns.Current.WidthValue("Title");
+                    double lengthDefault = LibraryColumns.Current.WidthValue("Length");
+                    bool lengthShown = LibraryColumns.Current.IsVisible("Length");
+
+                    double titleWide = 0, titleNarrow = 0, titleFloor = 0, titleRowWide = 0, titleRowNarrow = 0;
+                    double lengthWide = 0, lengthRowWide = 0;
+                    int headerColumnCount = ColumnHeaderGrid.ColumnDefinitions.Count;
+
+                    if (titleGrip is not null)
+                    {
+                        titleGrip.RaiseEvent(new DragDeltaEventArgs(80, 0) { RoutedEvent = Thumb.DragDeltaEvent });
+                        UpdateLayout();
+                        LibraryList.UpdateLayout();
+                        titleWide = LibraryColumns.Current.WidthValue("Title");
+                        Grid? wideRow = LibraryList.ItemContainerGenerator.ContainerFromIndex(0) is ListBoxItem wideItem
+                            ? FindRowGrid(wideItem, headerColumnCount) : null;
+                        titleRowWide = wideRow is null ? -1 : wideRow.ColumnDefinitions[2].ActualWidth;
+                        RenderLibrarySurface(Path.ChangeExtension(path, ".resized.png"));
+
+                        titleGrip.RaiseEvent(new DragDeltaEventArgs(-120, 0) { RoutedEvent = Thumb.DragDeltaEvent });
+                        UpdateLayout();
+                        LibraryList.UpdateLayout();
+                        titleNarrow = LibraryColumns.Current.WidthValue("Title");
+                        Grid? narrowRow = LibraryList.ItemContainerGenerator.ContainerFromIndex(0) is ListBoxItem narrowItem
+                            ? FindRowGrid(narrowItem, headerColumnCount) : null;
+                        titleRowNarrow = narrowRow is null ? -1 : narrowRow.ColumnDefinitions[2].ActualWidth;
+
+                        titleGrip.RaiseEvent(new DragDeltaEventArgs(-1000, 0) { RoutedEvent = Thumb.DragDeltaEvent });
+                        UpdateLayout();
+                        titleFloor = LibraryColumns.Current.WidthValue("Title");
+
+                        LibraryColumns.Current.SetWidth("Title", titleDefault);
+                        UpdateLayout();
+                    }
+
+                    if (lengthGrip is not null && lengthShown)
+                    {
+                        lengthGrip.RaiseEvent(new DragDeltaEventArgs(30, 0) { RoutedEvent = Thumb.DragDeltaEvent });
+                        UpdateLayout();
+                        LibraryList.UpdateLayout();
+                        lengthWide = LibraryColumns.Current.WidthValue("Length");
+                        Grid? lengthRow = LibraryList.ItemContainerGenerator.ContainerFromIndex(0) is ListBoxItem lengthItem
+                            ? FindRowGrid(lengthItem, headerColumnCount) : null;
+                        lengthRowWide = lengthRow is null ? -1 : lengthRow.ColumnDefinitions[3].ActualWidth;
+
+                        LibraryColumns.Current.SetWidth("Length", lengthDefault);
+                        UpdateLayout();
+                    }
+
+                    bool titleResizeOk = titleGrip is not null
+                        && Math.Abs(titleWide - (titleDefault + 80)) < 0.5
+                        && Math.Abs(titleRowWide - titleWide) < 0.5
+                        && Math.Abs(titleNarrow - (titleDefault - 40)) < 0.5
+                        && Math.Abs(titleRowNarrow - titleNarrow) < 0.5
+                        && Math.Abs(titleFloor - 80) < 0.5;
+                    bool lengthResizeOk = lengthGrip is not null && lengthShown
+                        && Math.Abs(lengthWide - (lengthDefault + 30)) < 0.5
+                        && Math.Abs(lengthRowWide - lengthWide) < 0.5;
+                    bool widthRestoredOk = Math.Abs(LibraryColumns.Current.WidthValue("Title") - titleDefault) < 0.5
+                        && Math.Abs(ColumnHeaderGrid.Width - LibraryColumns.Current.TotalWidth) < 0.5;
+                    bool resizeOk = gripsOk && titleResizeOk && lengthResizeOk && widthRestoredOk;
+
+                    report.AppendLine("columnResize=" + (resizeOk ? "PASS" : "FAILED") +
+                                      " grips=" + grips.Count + "/" + taggedHeaders +
+                                      " title=" + titleDefault.ToString("0", CultureInfo.InvariantCulture) +
+                                      "->" + titleWide.ToString("0", CultureInfo.InvariantCulture) +
+                                      "->" + titleNarrow.ToString("0", CultureInfo.InvariantCulture) +
+                                      "->" + titleFloor.ToString("0", CultureInfo.InvariantCulture) +
+                                      " rowWide=" + titleRowWide.ToString("0", CultureInfo.InvariantCulture) +
+                                      " rowNarrow=" + titleRowNarrow.ToString("0", CultureInfo.InvariantCulture) +
+                                      " length=" + lengthDefault.ToString("0", CultureInfo.InvariantCulture) +
+                                      "->" + lengthWide.ToString("0", CultureInfo.InvariantCulture) +
+                                      " rowLength=" + lengthRowWide.ToString("0", CultureInfo.InvariantCulture) +
+                                      " restored=" + widthRestoredOk);
+
                     RenderLibrarySurface(System.IO.Path.ChangeExtension(path, ".album.png"));
 
                     GoBack();
@@ -3122,12 +3243,14 @@ namespace WmpDark
                     report.AppendLine("stage=settled");
                     SaveReport(path, report);
 
-                    // A column that disagrees with the track it describes is a failed check,
-                    // so the gate can go red instead of only printing a line.
-                    bool audioBroken = report.ToString()
-                        .Contains("audioColumns=FAILED", StringComparison.Ordinal);
+                    // A column that disagrees with the track it describes, or a header edge
+                    // that does not resize its column, is a failed check, so the gate can go
+                    // red instead of only printing a line.
+                    string finalText = report.ToString();
+                    bool uiBroken = finalText.Contains("audioColumns=FAILED", StringComparison.Ordinal)
+                                    || finalText.Contains("columnResize=FAILED", StringComparison.Ordinal);
 
-                    Application.Current.Shutdown(audioBroken ? 1 : 0);
+                    Application.Current.Shutdown(uiBroken ? 1 : 0);
                 };
                 settle.Start();
             };
