@@ -263,6 +263,33 @@ namespace WmpDark
                 }
 
                 {
+                    // The floating exit hint must not block the search/collection controls
+                    // (user report: maximized/fullscreen, could not search "up top by the balloon").
+                    var hint = FindName("FullscreenHint") as FrameworkElement;
+                    Rect hintRect = hint is not null && hint.IsVisible
+                        ? new Rect(hint.TranslatePoint(new Point(0, 0), this),
+                                   new Size(hint.ActualWidth, hint.ActualHeight))
+                        : Rect.Empty;
+                    Rect searchRect = SearchBox.IsVisible
+                        ? new Rect(SearchBox.TranslatePoint(new Point(0, 0), this),
+                                   new Size(SearchBox.ActualWidth, SearchBox.ActualHeight))
+                        : Rect.Empty;
+                    var coll = FindName("CollectionBtn") as FrameworkElement;
+                    Rect collRect = coll is not null && coll.IsVisible
+                        ? new Rect(coll.TranslatePoint(new Point(0, 0), this),
+                                   new Size(coll.ActualWidth, coll.ActualHeight))
+                        : Rect.Empty;
+                    bool searchBlocked = hintRect != Rect.Empty && searchRect != Rect.Empty && hintRect.IntersectsWith(searchRect);
+                    bool collBlocked = hintRect != Rect.Empty && collRect != Rect.Empty && hintRect.IntersectsWith(collRect);
+                    string fmt(Rect r) => r == Rect.Empty ? "Empty" : $"{r.X:0},{r.Y:0} {r.Width:0}x{r.Height:0}";
+                    Check("searchNotBlockedByFullscreenHint",
+                        hintRect != Rect.Empty && searchRect != Rect.Empty && !searchBlocked && !collBlocked,
+                        "hint=" + fmt(hintRect) + " search=" + fmt(searchRect) +
+                        " collection=" + fmt(collRect) +
+                        " searchBlocked=" + searchBlocked + " collBlocked=" + collBlocked);
+                }
+
+                {
                     string focusDetail;
                     bool focusVisible = FocusedIsVisible(out focusDetail);
                     Check("focusOnVisibleControl", focusVisible, focusDetail);

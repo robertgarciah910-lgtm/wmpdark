@@ -18,8 +18,8 @@
         AssemblyVersion  1.0.0.0  (fixed for the whole 1.x line)
       The installer and the update in Paso 2 read these three.
     -->
-    <Version>1.0.0-beta.15</Version>
-    <FileVersion>1.0.0.15</FileVersion>
+    <Version>1.0.0-beta.16</Version>
+    <FileVersion>1.0.0.16</FileVersion>
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Company>Roberto García Pacheco</Company>
