@@ -146,6 +146,11 @@ function Click-About([string]$ExePath) {
         clicked = $false; about_window = $false; version_text = ""; detail = ""
     }
 
+    $previousDotnetRoot = $env:DOTNET_ROOT
+    $previousDotnetRootX64 = $env:DOTNET_ROOT_X64
+    # Hide any shared .NET runtime: the self-contained installed app must still open.
+    $env:DOTNET_ROOT = $script:noSharedDotnet
+    $env:DOTNET_ROOT_X64 = $script:noSharedDotnet
     $process = Start-Process -FilePath $ExePath -PassThru
     try {
         $processCondition = New-Object System.Windows.Automation.PropertyCondition(
@@ -215,6 +220,10 @@ function Click-About([string]$ExePath) {
     }
     finally {
         if (-not $process.HasExited) { Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue }
+        if ($null -eq $previousDotnetRoot) { Remove-Item Env:\DOTNET_ROOT -ErrorAction SilentlyContinue }
+        else { $env:DOTNET_ROOT = $previousDotnetRoot }
+        if ($null -eq $previousDotnetRootX64) { Remove-Item Env:\DOTNET_ROOT_X64 -ErrorAction SilentlyContinue }
+        else { $env:DOTNET_ROOT_X64 = $previousDotnetRootX64 }
     }
 }
 
@@ -241,8 +250,9 @@ if (Test-Path -LiteralPath $userUninstallRegPath) {
 $profileKeep = Join-Path $script:work "profile"
 $profileRun = Join-Path $script:work "appdata"
 $profileFirstLaunch = Join-Path $script:work "appdata-first"
+$script:noSharedDotnet = Join-Path $script:work "no-shared-dotnet"
 $installLog = Join-Path $script:work "install.log"
-New-Item -ItemType Directory -Force -Path $app, $profileKeep, $profileRun, $profileFirstLaunch | Out-Null
+New-Item -ItemType Directory -Force -Path $app, $profileKeep, $profileRun, $profileFirstLaunch, $script:noSharedDotnet | Out-Null
 
 # The fixture library.json is a copy of the owner's file, or a minimal one the gate creates
 # with -SyntheticProfile on a machine that never ran WmpDark. Its SHA-256 is the proof that
@@ -436,6 +446,27 @@ Check "the app files are installed" `
     ($missing.Count -eq 0) `
     ("{0} files under {1}; missing: {2}" -f $appFiles.Count, $app, ($missing -join ", "))
 
+# --- self-contained: the installed app carries its own .NET runtime -----------
+$runtimeFiles = @("coreclr.dll", "hostfxr.dll", "hostpolicy.dll", "System.Private.CoreLib.dll")
+$missingRuntime = @($runtimeFiles | Where-Object { -not (Test-Path -LiteralPath (Join-Path $app $_)) })
+$rtPath = Join-Path $app "WmpDark.runtimeconfig.json"
+$rtIncluded = ""
+$rtShared = $true
+$rtOk = $false
+if (Test-Path -LiteralPath $rtPath) {
+    try {
+        $rt = Get-Content -LiteralPath $rtPath -Raw -Encoding UTF8 | ConvertFrom-Json
+        $included = @($rt.runtimeOptions.includedFrameworks | Where-Object { $_ } | ForEach-Object { [string]$_.name })
+        $rtIncluded = ($included -join "+")
+        $rtShared = ($null -ne $rt.runtimeOptions.PSObject.Properties['framework']) -or (@($rt.runtimeOptions.frameworks | Where-Object { $_ }).Count -gt 0)
+        $rtOk = (-not $rtShared) -and ($included -contains "Microsoft.NETCore.App") -and ($included -contains "Microsoft.WindowsDesktop.App")
+    }
+    catch { $rtIncluded = "unreadable: " + $_.Exception.Message }
+}
+Check "the installed app carries its own .NET runtime (runs without .NET installed)" `
+    ($missingRuntime.Count -eq 0 -and $rtOk) `
+    ("runtime files missing=[" + ($missingRuntime -join ", ") + "] includedFrameworks=" + $rtIncluded + " sharedFrameworkRef=" + $rtShared + " DOTNET_ROOT hidden=" + $script:noSharedDotnet)
+
 # --- hash equality: the install tree is the expected payload, file by file -----
 # 531 files, not 533: unins000.exe and unins000.dat belong to the uninstaller.
 $expected = @{}
@@ -557,7 +588,12 @@ function First-Launch-About([string]$ExePath, [string]$ProfileDir) {
     }
 
     $previous = $env:WMPDARK_PROFILE
+    $previousDotnetRoot = $env:DOTNET_ROOT
+    $previousDotnetRootX64 = $env:DOTNET_ROOT_X64
     $env:WMPDARK_PROFILE = $ProfileDir
+    # Hide any shared .NET runtime: the self-contained installed app must still open.
+    $env:DOTNET_ROOT = $script:noSharedDotnet
+    $env:DOTNET_ROOT_X64 = $script:noSharedDotnet
     try {
         $process = Start-Process -FilePath $ExePath -PassThru
         try {
@@ -613,6 +649,10 @@ function First-Launch-About([string]$ExePath, [string]$ProfileDir) {
     finally {
         if ($null -eq $previous) { Remove-Item Env:\WMPDARK_PROFILE -ErrorAction SilentlyContinue }
         else { $env:WMPDARK_PROFILE = $previous }
+        if ($null -eq $previousDotnetRoot) { Remove-Item Env:\DOTNET_ROOT -ErrorAction SilentlyContinue }
+        else { $env:DOTNET_ROOT = $previousDotnetRoot }
+        if ($null -eq $previousDotnetRootX64) { Remove-Item Env:\DOTNET_ROOT_X64 -ErrorAction SilentlyContinue }
+        else { $env:DOTNET_ROOT_X64 = $previousDotnetRootX64 }
     }
 }
 
@@ -700,7 +740,7 @@ finally {
 
 Check "the About button is clicked in the running app" `
     ($click.clicked -and $click.about_window) `
-    ("clicked=" + $click.clicked + " window=" + $click.about_window + " " + $click.detail)
+    ("clicked=" + $click.clicked + " window=" + $click.about_window + " " + $click.detail + " (DOTNET_ROOT hidden)")
 
 Check ("the About dialog shows Version " + $ExpectedVersion) `
     ($click.version_text -eq ("Version " + $ExpectedVersion)) `

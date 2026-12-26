@@ -259,7 +259,14 @@ function Click-About([string]$ExePath, [string]$ProfileDir) {
     $result = [pscustomobject]@{ clicked = $false; about_window = $false; version_text = ""; detail = "" }
 
     $previous = $env:WMPDARK_PROFILE
+    $previousDotnetRoot = $env:DOTNET_ROOT
+    $previousDotnetRootX64 = $env:DOTNET_ROOT_X64
+    $noSharedDotnet = Join-Path $script:work "no-shared-dotnet"
+    New-Item -ItemType Directory -Force -Path $noSharedDotnet | Out-Null
     $env:WMPDARK_PROFILE = $ProfileDir
+    # Hide any shared .NET runtime: the self-contained installed app must still open.
+    $env:DOTNET_ROOT = $noSharedDotnet
+    $env:DOTNET_ROOT_X64 = $noSharedDotnet
     $process = Start-Process -FilePath $ExePath -PassThru
     try {
         $processCondition = New-Object System.Windows.Automation.PropertyCondition(
@@ -307,6 +314,10 @@ function Click-About([string]$ExePath, [string]$ProfileDir) {
         if (-not $process.HasExited) { Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue }
         if ($null -eq $previous) { Remove-Item Env:\WMPDARK_PROFILE -ErrorAction SilentlyContinue }
         else { $env:WMPDARK_PROFILE = $previous }
+        if ($null -eq $previousDotnetRoot) { Remove-Item Env:\DOTNET_ROOT -ErrorAction SilentlyContinue }
+        else { $env:DOTNET_ROOT = $previousDotnetRoot }
+        if ($null -eq $previousDotnetRootX64) { Remove-Item Env:\DOTNET_ROOT_X64 -ErrorAction SilentlyContinue }
+        else { $env:DOTNET_ROOT_X64 = $previousDotnetRootX64 }
     }
 }
 
@@ -396,6 +407,27 @@ $models = @($installedFiles | Where-Object { $_.Extension -in @(".gguf", ".onnx"
 Check "the installed tree has no .gguf and no .onnx" ($models.Count -eq 0) `
     ("0 model files in " + $installedFiles.Count + " installed files")
 
+# --- self-contained: the per-user install carries its own .NET runtime --------
+$runtimeFiles = @("coreclr.dll", "hostfxr.dll", "hostpolicy.dll", "System.Private.CoreLib.dll")
+$missingRuntime = @($runtimeFiles | Where-Object { -not (Test-Path -LiteralPath (Join-Path $localPrograms $_)) })
+$rtPath = Join-Path $localPrograms "WmpDark.runtimeconfig.json"
+$rtIncluded = ""
+$rtShared = $true
+$rtOk = $false
+if (Test-Path -LiteralPath $rtPath) {
+    try {
+        $rt = Get-Content -LiteralPath $rtPath -Raw -Encoding UTF8 | ConvertFrom-Json
+        $included = @($rt.runtimeOptions.includedFrameworks | Where-Object { $_ } | ForEach-Object { [string]$_.name })
+        $rtIncluded = ($included -join "+")
+        $rtShared = ($null -ne $rt.runtimeOptions.PSObject.Properties['framework']) -or (@($rt.runtimeOptions.frameworks | Where-Object { $_ }).Count -gt 0)
+        $rtOk = (-not $rtShared) -and ($included -contains "Microsoft.NETCore.App") -and ($included -contains "Microsoft.WindowsDesktop.App")
+    }
+    catch { $rtIncluded = "unreadable: " + $_.Exception.Message }
+}
+Check "the per-user install carries its own .NET runtime (runs without .NET installed)" `
+    ($missingRuntime.Count -eq 0 -and $rtOk) `
+    ("runtime files missing=[" + ($missingRuntime -join ", ") + "] includedFrameworks=" + $rtIncluded + " sharedFrameworkRef=" + $rtShared)
+
 $linkOk = $false
 $linkDetail = "no shortcut at " + $userStartMenu
 if (Test-Path -LiteralPath $userStartMenu) {
@@ -437,7 +469,7 @@ Set-Content -LiteralPath (Join-Path $profileRun "settings.json") `
 $click = Click-About $exePath $profileRun
 Check "the About button is clicked in the installed app and shows the beta version" `
     ($click.clicked -and $click.about_window -and $click.version_text -eq ("Version " + $ExpectedVersion)) `
-    ("clicked=" + $click.clicked + " window=" + $click.about_window + " text='" + $click.version_text + "' " + $click.detail)
+    ("clicked=" + $click.clicked + " window=" + $click.about_window + " text='" + $click.version_text + "' " + $click.detail + " (DOTNET_ROOT hidden)")
 
 # --- silent uninstall keeps the sentinel library.json -------------------------
 $profileKeep = New-SentinelProfile "profile-keep"

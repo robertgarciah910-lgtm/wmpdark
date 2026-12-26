@@ -2,7 +2,14 @@
 <#
     Builds the WmpDark installer with Inno Setup 6.
 
-      1. Stages the build output (no .pdb, no .gguf, no .onnx) in a folder of its own.
+      0. With no -Source, publishes the app self-contained (win-x64, .NET 10 runtime
+         beside WmpDark.exe) into -PublishDir (default: <OutDir>\publish), so the
+         installed app runs on a PC that has no .NET runtime installed. A caller that
+         passes -Source must already give that self-contained publish; staging fails
+         otherwise.
+      1. Stages the build output (no .pdb, no .gguf, no .onnx) in a folder of its own
+         and checks that the payload carries its own runtime (coreclr/hostfxr/
+         hostpolicy/System.Private.CoreLib and includedFrameworks in runtimeconfig).
       2. Refuses to go on when the staging folder still carries a model file.
       3. Reads Version and FileVersion from WmpDark.csproj, so the installer and the
          assembly cannot disagree: Version 1.0.0-beta.N, FileVersion 1.0.0.N.
@@ -19,6 +26,7 @@ param(
     [string]$Source = "",
     [string]$StageDir = "",
     [string]$OutDir = "",
+    [string]$PublishDir = "",
     [string]$DropFile = "",
     [switch]$IncludeAiModel,
     [string]$ModelPath = ""
@@ -30,9 +38,6 @@ try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch { }
 $root = Split-Path -Parent $PSScriptRoot
 $csproj = Join-Path $root "src\WmpDark\WmpDark.csproj"
 
-if ([string]::IsNullOrWhiteSpace($Source)) {
-    $Source = Join-Path $root "src\WmpDark\bin\x64\Release\net10.0-windows"
-}
 if ([string]::IsNullOrWhiteSpace($StageDir)) {
     $StageDir = Join-Path $root "installer\out\payload"
 }
@@ -45,10 +50,33 @@ function Fail([string]$Message) {
     exit 1
 }
 
+if ([string]::IsNullOrWhiteSpace($Source)) {
+    # Self-contained: the installer bundles the .NET runtime so a PC with no .NET works.
+    if ([string]::IsNullOrWhiteSpace($PublishDir)) { $PublishDir = Join-Path $OutDir "publish" }
+    New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
+    if (Test-Path -LiteralPath $PublishDir) { Remove-Item -LiteralPath $PublishDir -Recurse -Force }
+    New-Item -ItemType Directory -Force -Path $PublishDir | Out-Null
+    $dotnet = Get-Command dotnet -ErrorAction SilentlyContinue
+    if (-not $dotnet) { Fail "dotnet was not found on PATH; the self-contained publish needs the .NET 10 SDK" }
+    $publishLog = Join-Path $OutDir "publish.log"
+    Push-Location $root
+    try {
+        $publishOutput = & dotnet publish $csproj -c Release -p:Platform=x64 -r win-x64 --self-contained true -p:DebugType=None -p:DebugSymbols=false -o $PublishDir 2>&1 | ForEach-Object { $_.ToString() }
+        $publishCode = $LASTEXITCODE
+    }
+    finally {
+        Pop-Location
+    }
+    $publishOutput | Set-Content -LiteralPath $publishLog -Encoding UTF8
+    if ($publishCode -ne 0) { Fail ("dotnet publish --self-contained exited " + $publishCode + ", see " + $publishLog) }
+    $Source = $PublishDir
+}
+elseif (-not (Test-Path -LiteralPath $Source)) {
+    Fail "the payload source is missing: $Source"
+}
 $Source = (Resolve-Path -LiteralPath $Source).Path
-if (-not (Test-Path -LiteralPath $Source)) { Fail "the payload source is missing: $Source" }
 if (-not (Test-Path -LiteralPath (Join-Path $Source "WmpDark.exe"))) {
-    Fail "the payload has no WmpDark.exe, run build.cmd first: $Source"
+    Fail "the payload has no WmpDark.exe: $Source"
 }
 
 $iscc = Join-Path $env:LOCALAPPDATA "Programs\Inno Setup 6\ISCC.exe"
@@ -91,6 +119,27 @@ foreach ($file in Get-ChildItem -LiteralPath $Source -Recurse -File) {
     if (-not (Test-Path -LiteralPath $folder)) { New-Item -ItemType Directory -Force -Path $folder | Out-Null }
     Copy-Item -LiteralPath $file.FullName -Destination $target -Force
     $staged++
+}
+
+# The installed app must not depend on a separate .NET install: the payload carries the runtime.
+$runtimeFiles = @("coreclr.dll", "hostfxr.dll", "hostpolicy.dll", "System.Private.CoreLib.dll")
+$missingRuntime = @($runtimeFiles | Where-Object { -not (Test-Path -LiteralPath (Join-Path $StageDir $_)) })
+$rtConfigPath = Join-Path $StageDir "WmpDark.runtimeconfig.json"
+$rtIncluded = ""
+$rtShared = $true
+$rtSelfContained = $false
+if (Test-Path -LiteralPath $rtConfigPath) {
+    try {
+        $rtConfig = Get-Content -LiteralPath $rtConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
+        $included = @($rtConfig.runtimeOptions.includedFrameworks | Where-Object { $_ } | ForEach-Object { [string]$_.name })
+        $rtIncluded = ($included -join "+")
+        $rtShared = ($null -ne $rtConfig.runtimeOptions.PSObject.Properties['framework']) -or (@($rtConfig.runtimeOptions.frameworks | Where-Object { $_ }).Count -gt 0)
+        $rtSelfContained = (-not $rtShared) -and ($included -contains "Microsoft.NETCore.App") -and ($included -contains "Microsoft.WindowsDesktop.App")
+    }
+    catch { $rtIncluded = "unreadable: " + $_.Exception.Message }
+}
+if ($missingRuntime.Count -gt 0 -or -not $rtSelfContained) {
+    Fail ("the payload is not self-contained (the installed app would need .NET installed): missing runtime files [" + ($missingRuntime -join ", ") + "] includedFrameworks=" + $rtIncluded + " sharedFrameworkRef=" + $rtShared + "; run without -Source so the script publishes it")
 }
 
 $models = @(Get-ChildItem -LiteralPath $StageDir -Recurse -File |
@@ -195,6 +244,8 @@ $manifest = [pscustomobject]@{
     installer         = (Split-Path -Leaf $installer)
     installer_bytes   = $bytes
     installer_sha256  = (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash.ToLowerInvariant()
+    self_contained    = $true
+    included_frameworks = $rtIncluded
     staged_files      = $staged
     files             = $manifestFiles
 }
@@ -206,6 +257,8 @@ $record = [pscustomobject]@{
     version           = $version
     file_version      = $fileVersion
     variant           = $variant
+    self_contained    = $true
+    included_frameworks = $rtIncluded
     installer         = $installer
     installer_bytes   = $bytes
     source            = $Source

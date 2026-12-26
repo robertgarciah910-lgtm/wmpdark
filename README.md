@@ -177,6 +177,8 @@ dotnet build src\WmpDark\WmpDark.csproj -c Release -p:Platform=x64
 
 El exe queda en `src\WmpDark\bin\x64\Release\net10.0-windows\WmpDark.exe`. Mantén junto a él `WmpDark.dll` y `WmpDark.runtimeconfig.json`. x64 coincide con el `C:\Windows\System32\wmp.dll` de 64 bits.
 
+Para el instalador, `tools\build-installer.ps1` publica la app **self-contained** (`dotnet publish -c Release -r win-x64 --self-contained true`): el setup incluye el runtime .NET 10 x64 junto a `WmpDark.exe`, así que en la PC del usuario no hace falta instalar .NET por separado. El script se niega a compilar un payload que todavía dependa del runtime compartido.
+
 ## Diagnóstico
 
 ```text
