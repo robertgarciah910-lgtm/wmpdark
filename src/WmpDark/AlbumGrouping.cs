@@ -29,7 +29,7 @@ namespace WmpDark
         // "Disc 1" / "CD2" / "Disco 3", and also "Album, Disc 1", which is how the
         // Glorificate rip names its disc folders.
         private static readonly Regex DiscFolderName = new Regex(
-            @"^(?:.*[,\-–—]\s*)?(?:disc|disk|cd|disco)\s*[-_.# ]?\s*\d{1,2}$",
+            @"^(?:.*[,\-–—]\s*)?(?:disc|disk|cd|disco)\s*[-_.# ]?\s*(\d{1,2})$",
             RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
         // Some taggers copy the file's track number into the album artist.
@@ -106,6 +106,36 @@ namespace WmpDark
         /// folder is a "Disc N" / "CD N" / "Disco N" container.
         /// </summary>
         public static string GroupFolder(string path) => ReleaseFolder(path);
+
+        /// <summary>
+        /// The disc number carried by the file's "Disc N" / "CD N" / "Disco N" folder, or 0
+        /// when the file is not inside one. WAV rips often leave the disc tag empty while
+        /// their folder still knows which disc of the set they belong to.
+        /// </summary>
+        public static int FolderDiscNumber(string path)
+        {
+            string folder = DirectoryOf(path);
+
+            for (int guard = 0; guard < 6 && folder.Length > 0; guard++)
+            {
+                string name = Path.GetFileName(folder).Trim();
+                Match match = DiscFolderName.Match(name);
+                if (!match.Success)
+                {
+                    break;
+                }
+
+                if (int.TryParse(match.Groups[1].Value, NumberStyles.None, CultureInfo.InvariantCulture, out int number)
+                    && number > 0)
+                {
+                    return number;
+                }
+
+                folder = DirectoryOf(folder);
+            }
+
+            return 0;
+        }
 
         /// <summary>
         /// Climbs out of disc containers. Rips often nest the disc folder inside a folder of

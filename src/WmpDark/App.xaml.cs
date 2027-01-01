@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -210,6 +210,9 @@ namespace WmpDark
         /// <summary>Reference output WAV for <c>--fmtest</c>.</summary>
         public static string? FmTestReference { get; private set; }
 
+        /// <summary>Self-contained AM Radio diagnostic report path.</summary>
+        public static string? AmTestPath { get; private set; }
+
         /// <summary>
         /// <c>--nowplayingtest &lt;report&gt;</c> checks that the library table on the left marks
         /// the track selected in the playlist pane on the right, follows the selection and the
@@ -386,7 +389,7 @@ namespace WmpDark
         {
             "--selftest", "--probe", "--library", "--library-ui", "--library-rebuild", "--reel",
             "--metadata", "--tagtest", "--toolstest", "--hiratestest", "--hosttest", "--cfatest",
-            "--fmtest", "--fm-in", "--fm-ref", "--nowplayingtest", "--fullscreentest",
+            "--fmtest", "--fm-in", "--fm-ref", "--amtest", "--nowplayingtest", "--fullscreentest",
             "--devicetest", "--volumetest",
             "--transporttest",
             "--playbacktrace",
@@ -583,6 +586,10 @@ namespace WmpDark
                 else if (string.Equals(e.Args[i], "--fmtest", StringComparison.OrdinalIgnoreCase))
                 {
                     FmTestPath = e.Args[i + 1];
+                }
+                else if (string.Equals(e.Args[i], "--amtest", StringComparison.OrdinalIgnoreCase))
+                {
+                    AmTestPath = e.Args[i + 1];
                 }
                 else if (string.Equals(e.Args[i], "--fm-in", StringComparison.OrdinalIgnoreCase))
                 {

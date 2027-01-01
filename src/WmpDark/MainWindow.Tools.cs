@@ -97,8 +97,12 @@ namespace WmpDark
             _native.TrackAdvanced += Native_TrackAdvanced;
             _native.Volume = _volume;
             _native.ApplyEqualizer(_settings.Equalizer);
+            // Mutual exclusion: FM and AM are independent original effects; keep one active to avoid muddled output.
+            if (_settings.FmKpasEnabled && _settings.AmRadioEnabled) _settings.AmRadioEnabled = false;
             _native.ApplyFmKpas(_settings.FmKpasEnabled);
+            _native.ApplyAmRadio(_settings.AmRadioEnabled, BuildAmRadioOptions());
             UpdateFmKpasVisual();
+            UpdateAmRadioVisual();
 
             BuildWaveform();
 
@@ -1601,6 +1605,182 @@ namespace WmpDark
             Application.Current.Shutdown(pass ? 0 : 1);
         }
 
+        // ==================== AM Radio diagnostics ====================
+        /// <summary>
+        /// Self-contained AM Radio check (original feature): proves DSP invariants and UI toggle.
+        /// No third-party assets/reference files.
+        /// </summary>
+        private void RunAmRadioTest(string reportPath)
+        {
+            var report = new StringBuilder();
+            bool pass = true;
+            void Check(string name, bool ok, string detail)
+            {
+                report.AppendLine(name + "=" + (ok ? "PASS" : "FAILED") + " " + detail);
+                if (!ok) pass = false;
+            }
+
+            try
+            {
+                UpdateLayout();
+                bool inToolbar = AmRadioBtn is not null && ToolbarRow.IsAncestorOf(AmRadioBtn) &&
+                                 AmRadioBtn.IsVisible && AmRadioBtn.ActualWidth > 0 && AmRadioBtn.ActualHeight > 0;
+                string label = (AmRadioBtn?.Content as System.Windows.Controls.TextBlock)?.Text ?? "?";
+                Check("buttonInToolbar", inToolbar && label == "AM",
+                    "visible=" + (AmRadioBtn?.IsVisible ?? false) + " width=" + (AmRadioBtn?.ActualWidth ?? 0).ToString("0.0") + " label='" + label + "'");
+
+                bool initialAm = _settings.AmRadioEnabled;
+                bool initialFm = _settings.FmKpasEnabled;
+                try
+                {
+                    _settings.AmRadioEnabled = false;
+                    _settings.FmKpasEnabled = false;
+                    _native?.ApplyFmKpas(false);
+                    _native?.ApplyAmRadio(false, BuildAmRadioOptions());
+                    UpdateFmKpasVisual(); UpdateAmRadioVisual(); UpdateLayout();
+
+                    Brush? textBrush = AmRadioBtn.Foreground;
+                    AmRadioBtn.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+                    UpdateLayout();
+                    bool onState = _settings.AmRadioEnabled && (_native?.AmRadioEnabled ?? false) && !_settings.FmKpasEnabled &&
+                                   !SameBrush(AmRadioBtn.Foreground, textBrush) && StatusText.Text.Contains("AM Radio on");
+                    Check("buttonOn", onState, "settings=" + _settings.AmRadioEnabled + " native=" + (_native?.AmRadioEnabled ?? false) + " status='" + StatusText.Text + "'");
+
+                    AmRadioBtn.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+                    UpdateLayout();
+                    bool offState = !_settings.AmRadioEnabled && !(_native?.AmRadioEnabled ?? false) && SameBrush(AmRadioBtn.Foreground, textBrush) && StatusText.Text.Contains("AM Radio off");
+                    Check("buttonOff", offState, "settings=" + _settings.AmRadioEnabled + " native=" + (_native?.AmRadioEnabled ?? false) + " status='" + StatusText.Text + "'");
+                }
+                finally
+                {
+                    _settings.AmRadioEnabled = initialAm;
+                    _settings.FmKpasEnabled = initialFm;
+                    _native?.ApplyFmKpas(_settings.FmKpasEnabled);
+                    _native?.ApplyAmRadio(_settings.AmRadioEnabled, BuildAmRadioOptions());
+                    UpdateFmKpasVisual(); UpdateAmRadioVisual();
+                }
+
+                const int sr = 48000;
+                const int frames = sr; // 1 second
+                float[] left = new float[frames];
+                float[] right = new float[frames];
+                for (int i = 0; i < frames; i++)
+                {
+                    double t = (double)i / sr;
+                    float v = (float)(0.35 * Math.Sin(2 * Math.PI * 440.0 * t) + 0.20 * Math.Sin(2 * Math.PI * 2200.0 * t));
+                    left[i] = v; right[i] = v * 0.9f;
+                }
+
+                float[] dryL = (float[])left.Clone();
+                float[] dryR = (float[])right.Clone();
+                // passthrough when disabled
+                var offProc = new AmRadioProcessor(sr, new AmRadioOptions { TuningOffset = 0, Mix = 100, NoiseSeed = 123 });
+                var offOutL = (float[])left.Clone();
+                var offOutR = (float[])right.Clone();
+                // Disabled path is handled by provider; processor itself is only used when enabled.
+                // So verify enabled processor changes signal but preserves count/range.
+                var tuned = new AmRadioOptions { TuningOffset = 0.0, Mix = 100, NoiseSeed = 123, Preset = AmRadioPreset.Table, Room = 10 };
+                var detuned = new AmRadioOptions { TuningOffset = 1.0, Mix = 100, NoiseSeed = 123, Preset = AmRadioPreset.Table, Room = 10 };
+                float[] tunedL = (float[])left.Clone(); float[] tunedR = (float[])right.Clone();
+                float[] tunedL2 = (float[])left.Clone(); float[] tunedR2 = (float[])right.Clone();
+                float[] detunedL = (float[])left.Clone(); float[] detunedR = (float[])right.Clone();
+                new AmRadioProcessor(sr, tuned).ProcessBlock(tunedL, tunedR, tunedL, tunedR);
+                new AmRadioProcessor(sr, tuned).ProcessBlock(tunedL2, tunedR2, tunedL2, tunedR2);
+                new AmRadioProcessor(sr, detuned).ProcessBlock(detunedL, detunedR, detunedL, detunedR);
+
+                double diffDryTuned = MaxAbsDiff(left, right, tunedL, tunedR);
+                double diffDetunedDry = MaxAbsDiff(left, right, detunedL, detunedR);
+                double diffTunedDetuned = MaxAbsDiff(tunedL, tunedR, detunedL, detunedR);
+                double deterministic = MaxAbsDiff(tunedL, tunedR, tunedL2, tunedR2);
+                bool finite = AllFinite(tunedL) && AllFinite(tunedR) && AllFinite(detunedL) && AllFinite(detunedR);
+                bool inRange = MaxAbs(tunedL, tunedR) <= 1.6 && MaxAbs(detunedL, detunedR) <= 1.6;
+
+                Check("dspChangesWhenTuned", diffDryTuned > 0.001, "maxDiffVsDry=" + diffDryTuned.ToString("0.000000"));
+                Check("dspDetunedDiffersFromTuned", diffTunedDetuned > 0.01, "maxDiff=" + diffTunedDetuned.ToString("0.000000"));
+                Check("deterministic", deterministic == 0.0, "maxDiff=" + deterministic.ToString("0.000000"));
+                Check("finite", finite, "finite=" + finite);
+                Check("range", inRange, "maxAbsTuned=" + MaxAbs(tunedL, tunedR).ToString("0.000") + " maxAbsDetuned=" + MaxAbs(detunedL, detunedR).ToString("0.000"));
+
+                // block-split stability (whole buffer processed in MaxBlockFrames chunks vs arbitrary chunks)
+                float[] wholeL = (float[])left.Clone(); float[] wholeR = (float[])right.Clone();
+                var pWhole = new AmRadioProcessor(sr, tuned);
+                for (int pos = 0; pos < frames; pos += AmRadioProcessor.MaxBlockFrames)
+                {
+                    int n = Math.Min(AmRadioProcessor.MaxBlockFrames, frames - pos);
+                    pWhole.ProcessBlock(wholeL.AsSpan(pos, n), wholeR.AsSpan(pos, n), wholeL.AsSpan(pos, n), wholeR.AsSpan(pos, n));
+                }
+                float[] splitL = (float[])left.Clone(); float[] splitR = (float[])right.Clone();
+                var p2 = new AmRadioProcessor(sr, tuned);
+                int pos2 = 0;
+                int[] chunks = new[] { 3001, 8192, 17, 4096, 1024, 2048, 7777, 8192, 8192, 999 };
+                int ci = 0;
+                while (pos2 < frames)
+                {
+                    int n = Math.Min(chunks[ci % chunks.Length], frames - pos2);
+                    p2.ProcessBlock(splitL.AsSpan(pos2, n), splitR.AsSpan(pos2, n), splitL.AsSpan(pos2, n), splitR.AsSpan(pos2, n));
+                    pos2 += n; ci++;
+                }
+                double splitDiff = MaxAbsDiff(wholeL, wholeR, splitL, splitR);
+                Check("blockSplitStable", splitDiff <= 0.0001, "maxDiff=" + splitDiff.ToString("0.000000"));
+
+                // detuned should be noisier (higher residual vs dry high-frequency/noise proxy) and less correlated
+                double corrTuned = Correlation(left, tunedL);
+                double corrDetuned = Correlation(left, detunedL);
+                Check("detunedLessCorrelatedThanTuned", corrDetuned < corrTuned - 0.01, "corrTuned=" + corrTuned.ToString("0.0000") + " corrDetuned=" + corrDetuned.ToString("0.0000"));
+
+                // provider passthrough when disabled
+                var src = new StaticSampleProvider(left, right, sr);
+                var prov = new AmRadioSampleProvider(src);
+                prov.Update(false, tuned);
+                float[] buf = new float[frames * 2];
+                int read = prov.Read(buf);
+                bool passthrough = read == frames * 2 && BufferEqualsInterleaved(left, right, buf, read);
+                Check("providerPassthroughWhenOff", passthrough, "read=" + read + " equals=" + passthrough);
+
+                report.AppendLine("amradio=" + (pass ? "PASS" : "FAILED"));
+            }
+            catch (Exception ex)
+            {
+                pass = false;
+                report.AppendLine("amtest=FAILED " + ex.Message);
+            }
+
+            try { File.WriteAllText(reportPath, report.ToString()); } catch { }
+            Application.Current.Shutdown(pass ? 0 : 1);
+        }
+
+        private static double MaxAbsDiff(float[] aL, float[] aR, float[] bL, float[] bR)
+        {
+            double m = 0;
+            for (int i = 0; i < aL.Length && i < bL.Length; i++) { m = Math.Max(m, Math.Abs(aL[i] - bL[i])); m = Math.Max(m, Math.Abs(aR[i] - bR[i])); }
+            return m;
+        }
+        private static double MaxAbs(float[] l, float[] r)
+        {
+            double m = 0; for (int i = 0; i < l.Length; i++) { m = Math.Max(m, Math.Abs(l[i])); m = Math.Max(m, Math.Abs(r[i])); } return m;
+        }
+        private static bool AllFinite(float[] a) { for (int i = 0; i < a.Length; i++) if (!float.IsFinite(a[i])) return false; return true; }
+        private static double Correlation(float[] a, float[] b)
+        {
+            double ma=0,mb=0; int n=Math.Min(a.Length,b.Length); for(int i=0;i<n;i++){ma+=a[i];mb+=b[i];} ma/=n; mb/=n;
+            double num=0,da=0,db=0; for(int i=0;i<n;i++){ double x=a[i]-ma,y=b[i]-mb; num+=x*y; da+=x*x; db+=y*y; }
+            return da<=0||db<=0 ? 0 : num/Math.Sqrt(da*db);
+        }
+        private static bool BufferEqualsInterleaved(float[] l, float[] r, float[] interleaved, int count)
+        {
+            int frames = count/2; for(int i=0;i<frames;i++){ if(interleaved[i*2]!=l[i] || interleaved[i*2+1]!=r[i]) return false; } return true;
+        }
+
+        private sealed class StaticSampleProvider : ISampleProvider
+        {
+            private readonly float[] _l; private readonly float[] _r; private int _pos;
+            public StaticSampleProvider(float[] l, float[] r, int sr) { _l=l; _r=r; WaveFormat=WaveFormat.CreateIeeeFloatWaveFormat(sr,2); }
+            public WaveFormat WaveFormat { get; }
+            public int Read(Span<float> buffer)
+            {
+                int frames = Math.Min(buffer.Length/2, _l.Length-_pos); for(int i=0;i<frames;i++){ buffer[i*2]=_l[_pos+i]; buffer[i*2+1]=_r[_pos+i]; } _pos+=frames; return frames*2;
+            }
+        }
         private static bool SameBrush(Brush? first, Brush? second)
         {
             if (first is null || second is null) return false;
@@ -2569,9 +2749,12 @@ namespace WmpDark
         private void FmKpas_Click(object sender, RoutedEventArgs e)
         {
             _settings.FmKpasEnabled = !_settings.FmKpasEnabled;
+            if (_settings.FmKpasEnabled) _settings.AmRadioEnabled = false;
             SettingsStore.Save(_settings);
             _native?.ApplyFmKpas(_settings.FmKpasEnabled);
+            _native?.ApplyAmRadio(_settings.AmRadioEnabled, BuildAmRadioOptions());
             UpdateFmKpasVisual();
+            UpdateAmRadioVisual();
 
             StatusText.Text = _settings.FmKpasEnabled
                 ? "FM KPAS on - Signal 30 dBuV, Emphasis 75 us, Stereo, Mix 100%"
@@ -2581,6 +2764,56 @@ namespace WmpDark
         private void UpdateFmKpasVisual()
         {
             FmKpasBtn.SetResourceReference(ForegroundProperty, _settings.FmKpasEnabled ? "AccentBrush" : "TextBrush");
+        }
+
+        private void AmRadio_Click(object sender, RoutedEventArgs e)
+        {
+            _settings.AmRadioEnabled = !_settings.AmRadioEnabled;
+            if (_settings.AmRadioEnabled) _settings.FmKpasEnabled = false;
+            SettingsStore.Save(_settings);
+            _native?.ApplyFmKpas(_settings.FmKpasEnabled);
+            _native?.ApplyAmRadio(_settings.AmRadioEnabled, BuildAmRadioOptions());
+            UpdateFmKpasVisual();
+            UpdateAmRadioVisual();
+
+            StatusText.Text = _settings.AmRadioEnabled
+                ? $"AM Radio on - tuning {_settings.AmRadioTuning:0.00}, mix {_settings.AmRadioMix:0}%, preset {(AmRadioPreset)Math.Clamp(_settings.AmRadioPreset,0,2)}, room {_settings.AmRadioRoom:0}%"
+                : "AM Radio off";
+        }
+
+        private void AmRadio_RightClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            e.Handled = true;
+            var dlg = new AmRadioWindow(_settings) { Owner = this };
+            if (dlg.ShowDialog() == true)
+            {
+                SettingsStore.Save(_settings);
+                if (_settings.AmRadioEnabled) _settings.FmKpasEnabled = false;
+                _native?.ApplyFmKpas(_settings.FmKpasEnabled);
+                _native?.ApplyAmRadio(_settings.AmRadioEnabled, BuildAmRadioOptions());
+                UpdateFmKpasVisual();
+                UpdateAmRadioVisual();
+                StatusText.Text = _settings.AmRadioEnabled
+                    ? $"AM Radio on - tuning {_settings.AmRadioTuning:0.00}, mix {_settings.AmRadioMix:0}%, preset {(AmRadioPreset)Math.Clamp(_settings.AmRadioPreset,0,2)}, room {_settings.AmRadioRoom:0}%"
+                    : "AM Radio off";
+            }
+        }
+
+        private void UpdateAmRadioVisual()
+        {
+            AmRadioBtn.SetResourceReference(ForegroundProperty, _settings.AmRadioEnabled ? "AccentBrush" : "TextBrush");
+        }
+
+        private AmRadioOptions BuildAmRadioOptions()
+        {
+            return new AmRadioOptions
+            {
+                TuningOffset = Math.Clamp(_settings.AmRadioTuning, 0, 1),
+                Mix = Math.Clamp(_settings.AmRadioMix, 0, 100),
+                Preset = (AmRadioPreset)Math.Clamp(_settings.AmRadioPreset, 0, 2),
+                Room = Math.Clamp(_settings.AmRadioRoom, 0, 100),
+                Drive = 1.0
+            };
         }
 
         private void OpenTools(int panel)

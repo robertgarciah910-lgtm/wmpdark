@@ -190,6 +190,13 @@ namespace WmpDark
         /// </summary>
         public bool FmKpasEnabled { get; set; }
 
+        /// <summary>Original AM radio mode (tunable dial, procedural static/room). Off by default.</summary>
+        public bool AmRadioEnabled { get; set; }
+        public double AmRadioTuning { get; set; } = 0.0;
+        public double AmRadioMix { get; set; } = 100.0;
+        public int AmRadioPreset { get; set; } = 0;
+        public double AmRadioRoom { get; set; } = 15.0;
+
         /// <summary>
         /// Shell palette: "Midnight", "iTunes Light", "iTunes Silver", "iTunes Aqua",
         /// "iTunes Dark", "RealPlayer" or "Winamp".

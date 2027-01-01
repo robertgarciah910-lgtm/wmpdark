@@ -1371,34 +1371,7 @@ namespace WmpDark
         /// of falling to the front of the album as if it were track 0.
         /// </summary>
         private static IEnumerable<LibraryTrack> AlbumTrackOrder(IEnumerable<LibraryTrack> tracks) =>
-            tracks
-                .OrderBy(track => track.DiscNumber > 0 ? track.DiscNumber : 1)
-                .ThenBy(TrackNumberOrFileName)
-                .ThenBy(track => track.Title, StringComparer.CurrentCultureIgnoreCase);
-
-        private static int TrackNumberOrFileName(LibraryTrack track)
-        {
-            if (track.TrackNumber > 0)
-            {
-                return track.TrackNumber;
-            }
-
-            string name = Path.GetFileNameWithoutExtension(track.Path).TrimStart();
-            int digits = 0;
-
-            while (digits < name.Length && digits < 3 && char.IsDigit(name[digits]))
-            {
-                digits++;
-            }
-
-            if (digits > 0 && (digits == name.Length || name[digits] == ' ' || name[digits] == '.'
-                               || name[digits] == '-' || name[digits] == '_'))
-            {
-                return int.Parse(name.Substring(0, digits), CultureInfo.InvariantCulture);
-            }
-
-            return int.MaxValue;
-        }
+            AlbumOrdering.Order(tracks);
 
         private void AddSongRows(IEnumerable<LibraryTrack> tracks, bool albumOrder = false)
         {

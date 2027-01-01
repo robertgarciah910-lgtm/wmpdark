@@ -118,6 +118,7 @@ Un álbum es **una carpeta de rip**, nunca el artista de la pista. Agrupar por i
 - **Intérprete bajo el álbum**: el artista del álbum que nombra la mayoría de los archivos (se quita un número de pista inicial); si no, `Various artists` cuando la bandera de compilación está activa (ID3v2 `TCMP`, Vorbis `COMPILATION`, MP4 `cpil`, ASF `WM/IsCompilation`) o las pistas nombran más de un intérprete; si no, ese único intérprete.
 - **Dos carpetas son dos álbumes**, aunque tengan el mismo título y artista de álbum: un `Con Manos Vacías` junto a `Con Manos Vacías (1)` son dos rips, y la revisión de álbum los enlaza como versiones cuando comparten la mayoría de sus canciones.
 - **Multi-disco**: el número de disco no forma parte de la clave, y una pista dentro de una carpeta `Disc N` toma el nombre de la carpeta de lanzamiento como título de álbum, así que un set cuyos discos están etiquetados distinto igual queda en un solo álbum. Títulos que difieren solo por un sufijo `, Disc N` dentro de una misma carpeta también se reportan por `--albumreport`, para poder limpiar etiquetas aunque las tarjetas ya estén unidas.
+- **Orden de pistas**: la tabla del álbum, su grupo y la cola usan el mismo orden. Respeta el disco por etiqueta o por carpeta `Disc N` cuando falta la etiqueta, los lados de casete `A1`/`B1` aunque los tags reinicien o falten, la secuencia numérica de los nombres cuando los tags chocan y, en una carpeta compartida por varios artistas que numeran desde `01`, agrupa la secuencia de cada artista.
 
 **Agregar carpeta** indexa una raíz más. **Administrar carpetas** lista cada raíz con su conteo de pistas y un botón **Quitar**; quitar una raíz elimina sus pistas de la biblioteca (los archivos quedan en disco, y un archivo cubierto por otra raíz sigue indexado). La biblioteca inicia vacía en una instalación nueva, así que lo primero es agregar las carpetas que realmente quieres — nada bajo `Music` se toma por sí solo.
 
@@ -151,6 +152,15 @@ WmpDark incluye un efecto **FM** (port en C# del “FM Radio Simulator” de Eff
 - Parámetros fijos: pre-énfasis 75 µs, nivel 30 dBµV, estéreo, mezcla 100%.
 - Solo aplica cuando la salida/cadena de audio lo soporta (tasas/canales compatibles); si no, no altera la reproducción.
 - Es opcional y estético: no es procesamiento de masterización ni reemplaza la señal original.
+
+## Efecto AM Radio (opcional)
+
+WmpDark incluye un efecto **AM Radio** original (DSP propio en C#), desactivado por defecto y pensado para evocar la escucha de una radio AM de mesa, portátil o auto. No usa código, presets, muestras, IRs ni interfaz de terceros: el ruido, zumbido, desvanecimientos y la deriva de sintonía son procedurales y deterministas.
+
+- Se activa/desactiva con el botón **AM** de la barra superior; el ajuste se guarda y el botón se marca en color de acento. Clic derecho abre sus ajustes.
+- Ajustes: sintonía (`0` centrado, `1` fuera de estación), mezcla, sala/distancia y perfil **Table**, **Portable** o **Car**.
+- Es mutuamente excluyente con el efecto FM KPAS: activar uno apaga el otro.
+- Solo aplica en el motor nativo cuando la salida soporta la tasa de muestreo; si no, no altera la reproducción.
 
 ## Ecualizador y visualizaciones
 
@@ -210,6 +220,7 @@ WmpDark.exe --langtest report.txt                  # cambiar todos los idiomas e
 WmpDark.exe --tagdump report.txt --roots "C:\a|C:\b"      # bloques de etiquetas y campos de álbum por archivo
 WmpDark.exe --albumreport report.txt --roots "C:\a|C:\b"  # álbumes por carpeta: clave vieja vs nueva
 WmpDark.exe --albumaudit report.txt [--roots "C:\a|C:\b"] [--limit N]  # auditoría de álbum
+WmpDark.exe --amtest report.txt                    # botón AM, exclusión con FM, DSP procedural y troceado
 ```
 
 `--roots` acepta varias carpetas separadas por `|` (no `;`).

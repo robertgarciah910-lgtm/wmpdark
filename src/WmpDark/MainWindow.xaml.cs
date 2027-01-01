@@ -192,6 +192,11 @@ namespace WmpDark
                 RunFmKpasTest(App.FmTestPath, App.FmTestInput ?? string.Empty, App.FmTestReference ?? string.Empty);
                 return;
             }
+            if (!string.IsNullOrEmpty(App.AmTestPath))
+            {
+                RunAmRadioTest(App.AmTestPath);
+                return;
+            }
 
             if (!string.IsNullOrEmpty(App.NowPlayingTestPath))
             {

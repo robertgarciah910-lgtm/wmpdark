@@ -34,6 +34,7 @@ namespace WmpDark.Playback
         private GaplessSampleProvider? _chain;
         private EqualizerSampleProvider? _eq;
         private FmKpasSampleProvider? _fm;
+        private AmRadioSampleProvider? _am;
         private FadeInOutSampleProvider? _fade;
         private VolumeSampleProvider? _volume;
         private WaveformTapSampleProvider? _tap;
@@ -62,6 +63,8 @@ namespace WmpDark.Playback
         private readonly EqualizerState _equalizer = new EqualizerState();
         private bool _fmEnabled;
         private FmKpasOptions _fmOptions = new FmKpasOptions();
+        private bool _amEnabled;
+        private AmRadioOptions _amOptions = new AmRadioOptions();
 
         public event EventHandler? Ended;
 
@@ -129,6 +132,12 @@ namespace WmpDark.Playback
 
         /// <summary>True while the FM KPAS simulator is switched on.</summary>
         public bool FmKpasEnabled => _fmEnabled;
+
+        /// <summary>True when the running chain has the AM Radio stage in it.</summary>
+        public bool AmRadioInPath => _am is not null;
+
+        /// <summary>True while the AM Radio mode is switched on.</summary>
+        public bool AmRadioEnabled => _amEnabled;
 
         /// <summary>Why the hi-res path gave up, when it did (exclusive mode refused, etc.).</summary>
         public string HiResFallbackReason { get; private set; } = string.Empty;
@@ -303,11 +312,33 @@ namespace WmpDark.Playback
 
             if (_hiResActive)
             {
-                DspActive = EqualizerShaping || (_fmEnabled && FmKpasProcessor.IsSupportedSampleRate(_outputRate));
+                DspActive = EqualizerShaping || (_fmEnabled && FmKpasProcessor.IsSupportedSampleRate(_outputRate))
+                    || (_amEnabled && AmRadioProcessor.IsSupportedSampleRate(_outputRate));
             }
 
             TraceLine("fmkpas enabled=" + _fmEnabled + " inPath=" + FmKpasInPath +
                       " signal=" + _fmOptions.Signal + " dsp=" + DspActive);
+        }
+
+        /// <summary>Publishes the AM Radio switch and parameters to the running chain.</summary>
+        public void ApplyAmRadio(bool enabled, AmRadioOptions? options = null)
+        {
+            _amEnabled = enabled;
+            if (options is not null)
+            {
+                _amOptions = options.Clone();
+            }
+
+            _am?.Update(_amEnabled, _amOptions);
+
+            if (_hiResActive)
+            {
+                DspActive = EqualizerShaping || (_amEnabled && AmRadioProcessor.IsSupportedSampleRate(_outputRate))
+                    || (_fmEnabled && FmKpasProcessor.IsSupportedSampleRate(_outputRate));
+            }
+
+            TraceLine("amradio enabled=" + _amEnabled + " inPath=" + AmRadioInPath +
+                      " tuning=" + _amOptions.TuningOffset.ToString("0.00") + " mix=" + _amOptions.Mix.ToString("0") + " dsp=" + DspActive);
         }
 
         /// <summary>Opens and starts a file. Returns false when the format has no decoder here.</summary>
@@ -382,6 +413,12 @@ namespace WmpDark.Playback
                                           " Hz; using the 48 kHz shared chain";
                     return false;
                 }
+                if (_amEnabled && !AmRadioProcessor.IsSupportedSampleRate(source.WaveFormat.SampleRate))
+                {
+                    HiResFallbackReason = "AM Radio has no core for " + source.WaveFormat.SampleRate +
+                                          " Hz; using the 48 kHz shared chain";
+                    return false;
+                }
 
                 _chain = new GaplessSampleProvider(source);
                 _chain.Advanced += Chain_Advanced;
@@ -397,7 +434,10 @@ namespace WmpDark.Playback
                 _fm = new FmKpasSampleProvider(_eq);
                 _fm.Update(_fmEnabled, _fmOptions);
 
-                _tap = new WaveformTapSampleProvider(_fm);
+                _am = new AmRadioSampleProvider(_fm);
+                _am.Update(_amEnabled, _amOptions);
+
+                _tap = new WaveformTapSampleProvider(_am);
                 WaveFormat format = _tap.WaveFormat;
 
                 // Exclusive mode leaves the transport without Windows' per-app volume, so the
@@ -412,10 +452,11 @@ namespace WmpDark.Playback
                 _output.Play();
 
                 _outputRate = format.SampleRate;
-                DspActive = EqualizerShaping || (_fmEnabled && _fm.Supported);
+                DspActive = EqualizerShaping || (_fmEnabled && _fm.Supported) || (_amEnabled && _am.Supported);
                 TraceLine("hires ok exclusive=" + _exclusive + " rate=" + _outputRate +
                           " dsp=" + DspActive + " eq=" + EqualizerInPath +
-                          " fm=" + FmKpasInPath + " fmOn=" + _fmEnabled);
+                          " fm=" + FmKpasInPath + " fmOn=" + _fmEnabled +
+                          " am=" + AmRadioInPath + " amOn=" + _amEnabled);
                 return true;
             }
             catch (Exception ex)
@@ -443,7 +484,10 @@ namespace WmpDark.Playback
                 _fm = new FmKpasSampleProvider(_eq);
                 _fm.Update(_fmEnabled, _fmOptions);
 
-                _fade = new FadeInOutSampleProvider(_fm, fadeIn);
+                _am = new AmRadioSampleProvider(_fm);
+                _am.Update(_amEnabled, _amOptions);
+
+                _fade = new FadeInOutSampleProvider(_am, fadeIn);
                 _volume = new VolumeSampleProvider(_fade);
                 ApplyVolume();
 
@@ -461,7 +505,9 @@ namespace WmpDark.Playback
                 _outputRate = wave.WaveFormat.SampleRate;
                 _hiResActive = false;
                 DspActive = true;
-                TraceLine("studio ok host=" + Host + " rate=" + _outputRate + " dsp=True");
+                TraceLine("studio ok host=" + Host + " rate=" + _outputRate + " dsp=True" +
+                          " fm=" + FmKpasInPath + " fmOn=" + _fmEnabled +
+                          " am=" + AmRadioInPath + " amOn=" + _amEnabled);
                 return true;
             }
             catch (Exception ex)
@@ -1009,6 +1055,7 @@ namespace WmpDark.Playback
             _tap = null;
             _eq = null;
             _fm = null;
+            _am = null;
             _fade = null;
             _volume = null;
             _hiResActive = false;
